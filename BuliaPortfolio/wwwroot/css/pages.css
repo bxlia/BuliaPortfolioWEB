@@ -1,0 +1,534 @@
+/* ==========================================================
+   BuliaPortfolio — общий слой для внутренних страниц.
+   Подключается после site.css и offer.css и ничего не меняет
+   на существующих страницах, пока на них нет этих классов.
+   ========================================================== */
+
+/* ---------- Первый экран ---------- */
+.page-hero {
+    position: relative;
+    padding: clamp(64px, 9vw, 128px) 0 clamp(40px, 6vw, 80px);
+}
+
+.page-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+}
+
+/* Если визуальной панели нет — текст занимает всю ширину. */
+.page-hero-grid > :only-child {
+    grid-column: 1 / -1;
+    max-width: 860px;
+}
+
+.page-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: var(--accent-soft);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.page-kicker::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+}
+
+.page-title {
+    max-width: 15ch;
+    margin: 0 0 20px;
+    font-size: clamp(40px, 6.2vw, 78px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.page-title em {
+    color: var(--accent);
+    font-style: normal;
+}
+
+.page-lead {
+    max-width: 60ch;
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: clamp(17px, 1.9vw, 21px);
+    line-height: 1.6;
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.page-hero-visual {
+    position: relative;
+    min-height: 320px;
+    padding: clamp(18px, 2.6vw, 28px);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 6px);
+    background:
+        radial-gradient(420px 260px at 80% 0%, rgba(255, 106, 26, 0.16), transparent 72%),
+        linear-gradient(160deg, var(--panel-2), var(--panel));
+    box-shadow: 0 40px 90px -60px rgba(0, 0, 0, 0.9);
+}
+
+.page-hero-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image:
+        linear-gradient(rgba(245, 245, 245, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 245, 245, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(circle at 60% 40%, #000, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 60% 40%, #000, transparent 78%);
+    pointer-events: none;
+}
+
+/* ---------- Секции ---------- */
+.page-section {
+    padding: clamp(64px, 9vw, 128px) 0;
+}
+
+.page-section-head {
+    max-width: 760px;
+    margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+.page-section-head h2 {
+    margin-bottom: 14px;
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.page-section-head p {
+    max-width: 60ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(16px, 1.7vw, 19px);
+}
+
+/* ---------- Чипы ---------- */
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.chip::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: 0 0 auto;
+}
+
+.chip.is-muted::before {
+    background: var(--muted);
+}
+
+.chip.is-accent {
+    border-color: rgba(255, 106, 26, 0.42);
+    color: var(--text);
+}
+
+/* ---------- Bento-сетка ---------- */
+.bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.bento-card {
+    position: relative;
+    grid-column: span 4;
+    padding: clamp(20px, 3vw, 32px);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    transition: transform 0.35s var(--ease), border-color 0.35s ease, background 0.35s ease;
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    background: linear-gradient(180deg, var(--surface-2), rgba(245, 245, 245, 0.04));
+}
+
+.bento-card.wide {
+    grid-column: span 8;
+}
+
+.bento-card.full {
+    grid-column: 1 / -1;
+}
+
+.bento-card.tall {
+    grid-row: span 2;
+}
+
+.bento-card h3 {
+    margin-bottom: 10px;
+    font-size: clamp(20px, 2.2vw, 26px);
+    letter-spacing: -0.02em;
+}
+
+.bento-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.bento-card .page-kicker {
+    margin-bottom: 12px;
+    font-size: 11px;
+}
+
+/* ---------- Карточки преимуществ и шагов ---------- */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.feature-card {
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.3s ease, transform 0.35s var(--ease);
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+    font-size: clamp(19px, 2vw, 23px);
+    letter-spacing: -0.02em;
+}
+
+.feature-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+}
+
+.step-card {
+    position: relative;
+    padding: clamp(20px, 2.6vw, 28px) 0 0 clamp(22px, 3vw, 34px);
+    border-left: 1px solid var(--line-strong);
+}
+
+.step-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 106, 26, 0.16);
+}
+
+.step-card h3 {
+    margin-bottom: 8px;
+    font-size: clamp(18px, 2vw, 22px);
+    letter-spacing: -0.02em;
+}
+
+.step-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+}
+
+.step-list {
+    display: grid;
+    gap: clamp(20px, 3vw, 32px);
+}
+
+/* ---------- Цитата ---------- */
+.quote-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 4vw, 40px);
+    padding: clamp(24px, 4vw, 40px);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--surface);
+}
+
+.quote-strip blockquote {
+    max-width: 62ch;
+    margin: 0;
+    font-size: clamp(20px, 2.6vw, 30px);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+}
+
+.quote-strip cite {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-style: normal;
+}
+
+/* ---------- Финальный блок ---------- */
+.page-cta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(22px, 4vw, 40px);
+    padding: clamp(30px, 5vw, 64px);
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--radius) + 8px);
+    background:
+        radial-gradient(480px 300px at 88% 0%, rgba(255, 106, 26, 0.18), transparent 72%),
+        linear-gradient(150deg, var(--panel-2), var(--panel));
+}
+
+.page-cta h2 {
+    max-width: 18ch;
+    margin-bottom: 12px;
+    font-size: clamp(28px, 4vw, 46px);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.page-cta p {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--muted);
+}
+
+.page-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ---------- Липкая колонка ---------- */
+.sticky-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
+    align-self: start;
+}
+
+/* ---------- Сноска ---------- */
+.page-footnote {
+    margin-top: clamp(28px, 4vw, 48px);
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.page-footnote p {
+    margin: 0 0 8px;
+}
+
+.page-footnote p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Появление при прокрутке ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Без JS контент должен быть виден всегда. */
+html:not(.js) .reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.38s ease, transform 0.38s var(--ease);
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Переходы между страницами ---------- */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: ease;
+}
+
+::view-transition-old(root) {
+    animation-name: bulynx-page-out;
+}
+
+::view-transition-new(root) {
+    animation-name: bulynx-page-in;
+}
+
+@keyframes bulynx-page-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes bulynx-page-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 900px) {
+    .page-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-title {
+        max-width: 18ch;
+    }
+
+    .bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bento-card,
+    .bento-card.wide {
+        grid-column: auto;
+    }
+
+    .bento-card.tall {
+        grid-row: auto;
+    }
+
+    .sticky-aside {
+        position: static;
+        top: auto;
+    }
+}
+
+@media (max-width: 620px) {
+    .page-hero {
+        padding-top: clamp(48px, 12vw, 72px);
+    }
+
+    .page-title {
+        max-width: none;
+        font-size: clamp(34px, 10vw, 48px);
+    }
+
+    .bento {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-actions,
+    .page-cta-actions {
+        width: 100%;
+    }
+
+    .page-actions .main-button,
+    .page-actions .secondary-button,
+    .page-cta-actions .main-button,
+    .page-cta-actions .secondary-button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+/* ---------- Уважение к настройкам движения ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .reveal.is-visible,
+    .js .reveal,
+    .js .reveal.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .bento-card,
+    .bento-card:hover,
+    .feature-card,
+    .feature-card:hover,
+    .page-cta,
+    .page-hero-visual {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+}

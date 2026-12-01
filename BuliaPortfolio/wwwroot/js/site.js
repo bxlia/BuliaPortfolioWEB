@@ -8,27 +8,7 @@
 
 	document.documentElement.classList.add("js");
 
-	// ---------- Появление блоков при прокрутке ----------
-	var revealItems = document.querySelectorAll(".reveal");
-
-	if ("IntersectionObserver" in window && revealItems.length > 0) {
-		var revealObserver = new IntersectionObserver(function (entries) {
-			entries.forEach(function (entry) {
-				if (entry.isIntersecting) {
-					entry.target.classList.add("is-visible");
-					revealObserver.unobserve(entry.target);
-				}
-			});
-		}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-
-		revealItems.forEach(function (item) {
-			revealObserver.observe(item);
-		});
-	} else {
-		revealItems.forEach(function (item) {
-			item.classList.add("is-visible");
-		});
-	}
+	// Появление блоков и переходы между страницами живут в motion.js.
 
 	// ---------- Мобильное меню ----------
 	var menuToggle = document.querySelector(".menu-toggle");
