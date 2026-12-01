@@ -66,6 +66,17 @@
     color: var(--lp-text);
 }
 
+/* На светлой шапке и подвале — светлая версия логотипа (тёмное «bul») */
+.site-header .brand-logo-dark,
+.site-footer .brand-logo-dark {
+    display: none;
+}
+
+.site-header .brand-logo-light,
+.site-footer .brand-logo-light {
+    display: block;
+}
+
 .site-header .nav-link:hover {
     background: var(--lp-accent-soft);
     color: var(--lp-accent);
