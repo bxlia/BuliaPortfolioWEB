@@ -1,11 +1,23 @@
 ﻿using System.Text;
+using System.Threading.RateLimiting;
 using BuliaPortfolio.Data;
 using BuliaPortfolio.Services;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Убираем заголовок Server: он подсказывает версию веб-сервера.
+// Заодно ограничиваем размер тела запроса: формы принимают текст,
+// файлов на сайте нет, гигабайты в память не нужны.
+builder.WebHost.ConfigureKestrel(options =>
+{
+	options.AddServerHeader = false;
+	options.Limits.MaxRequestBodySize = 1024 * 1024;
+	options.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(30);
+});
 
 // Локальная строка подключения лежит в appsettings.Development.json.
 // Этот файл читается только в режиме Development и на сервер не публикуется.
@@ -34,10 +46,86 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 	options.Password.RequireLowercase = true;
 	options.Password.RequireUppercase = true;
 	options.Password.RequireNonAlphanumeric = true;
+
+	// Перебор пароля: после пяти ошибок вход блокируется на 15 минут.
+	options.Lockout.AllowedForNewUsers = true;
+	options.Lockout.MaxFailedAccessAttempts = 5;
+	options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+
+	options.User.RequireUniqueEmail = true;
 })
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<PortfolioDbContext>()
 .AddDefaultUI();
+
+// На сервере куки отдаём только по HTTPS, локально — как есть,
+// иначе вход на http://localhost перестанет работать.
+var secureCookies = builder.Environment.IsDevelopment()
+	? CookieSecurePolicy.SameAsRequest
+	: CookieSecurePolicy.Always;
+
+// Кука входа: недоступна из скриптов, не уходит на чужие сайты,
+// живёт два часа и не продлевается сама после каждого запроса.
+builder.Services.ConfigureApplicationCookie(options =>
+{
+	options.Cookie.Name = ".bulynx.auth";
+	options.Cookie.HttpOnly = true;
+	options.Cookie.SameSite = SameSiteMode.Lax;
+	options.Cookie.SecurePolicy = secureCookies;
+	options.ExpireTimeSpan = TimeSpan.FromHours(2);
+	options.SlidingExpiration = false;
+	options.LoginPath = "/Identity/Account/Login";
+	options.LogoutPath = "/Identity/Account/Logout";
+	options.AccessDeniedPath = "/Identity/Account/AccessDenied";
+});
+
+// Кука antiforgery: обязательна для всех POST, включая форму заявки.
+builder.Services.AddAntiforgery(options =>
+{
+	options.Cookie.Name = ".bulynx.antiforgery";
+	options.Cookie.HttpOnly = true;
+	options.Cookie.SameSite = SameSiteMode.Strict;
+	options.Cookie.SecurePolicy = secureCookies;
+	options.HeaderName = "X-CSRF-TOKEN";
+});
+
+// Ограничение частоты запросов для входа в админку и её POST-действий.
+// Форма на главной защищена отдельно в SpamGuard.
+builder.Services.AddRateLimiter(options =>
+{
+	options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+	options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+	{
+		var path = context.Request.Path;
+
+		var isSensitive = HttpMethods.IsPost(context.Request.Method)
+			&& (path.StartsWithSegments("/Identity/Account/Login")
+				|| path.StartsWithSegments("/Admin"));
+
+		if (!isSensitive)
+		{
+			return RateLimitPartition.GetNoLimiter("common");
+		}
+
+		var client = SpamGuard.GetConnectionKey(context);
+
+		return RateLimitPartition.GetFixedWindowLimiter(
+			"login:" + client,
+			_ => new FixedWindowRateLimiterOptions
+			{
+				PermitLimit = 10,
+				Window = TimeSpan.FromMinutes(5),
+				QueueLimit = 0
+			});
+	});
+
+	options.OnRejected = (context, _) =>
+	{
+		context.HttpContext.Response.Headers.RetryAfter = "300";
+		return ValueTask.CompletedTask;
+	};
+});
 
 builder.Services.AddRazorPages();
 
@@ -61,6 +149,11 @@ builder.Services.AddScoped<MaxBot>();
 
 var app = builder.Build();
 
+// Заголовки безопасности ставим первыми, чтобы они попали и на страницы
+// ошибок. Кэширование отключаем точечно — только для админки и входа.
+app.UseBulynxSecurityHeaders();
+app.UseNoStoreForSensitivePages();
+
 // Страница ошибки и 404 работают одинаково и при разработке, и на сервере.
 app.UseStatusCodePagesWithReExecute("/Error", "?code={0}");
 
@@ -83,6 +176,8 @@ app.UseWhen(
 	}));
 
 app.UseRouting();
+
+app.UseRateLimiter();
 
 app.UseAuthentication();
 
