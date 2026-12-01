@@ -11,11 +11,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Убираем заголовок Server: он подсказывает версию веб-сервера.
 // Заодно ограничиваем размер тела запроса: формы принимают текст,
-// файлов на сайте нет, гигабайты в память не нужны.
+// файлов на сайте нет, 32 КБ хватает с запасом.
 builder.WebHost.ConfigureKestrel(options =>
 {
 	options.AddServerHeader = false;
-	options.Limits.MaxRequestBodySize = 1024 * 1024;
+	options.Limits.MaxRequestBodySize = 32 * 1024;
 	options.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(30);
 });
 
@@ -58,21 +58,15 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 .AddEntityFrameworkStores<PortfolioDbContext>()
 .AddDefaultUI();
 
-// На сервере куки отдаём только по HTTPS, локально — как есть,
-// иначе вход на http://localhost перестанет работать.
-var secureCookies = builder.Environment.IsDevelopment()
-	? CookieSecurePolicy.SameAsRequest
-	: CookieSecurePolicy.Always;
-
 // Кука входа: недоступна из скриптов, не уходит на чужие сайты,
-// живёт два часа и не продлевается сама после каждого запроса.
+// живёт восемь часов и не продлевается сама после каждого запроса.
 builder.Services.ConfigureApplicationCookie(options =>
 {
-	options.Cookie.Name = ".bulynx.auth";
+	options.Cookie.Name = "bulynx.auth";
 	options.Cookie.HttpOnly = true;
 	options.Cookie.SameSite = SameSiteMode.Lax;
-	options.Cookie.SecurePolicy = secureCookies;
-	options.ExpireTimeSpan = TimeSpan.FromHours(2);
+	options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+	options.ExpireTimeSpan = TimeSpan.FromHours(8);
 	options.SlidingExpiration = false;
 	options.LoginPath = "/Identity/Account/Login";
 	options.LogoutPath = "/Identity/Account/Logout";
@@ -85,17 +79,64 @@ builder.Services.AddAntiforgery(options =>
 	options.Cookie.Name = ".bulynx.antiforgery";
 	options.Cookie.HttpOnly = true;
 	options.Cookie.SameSite = SameSiteMode.Strict;
-	options.Cookie.SecurePolicy = secureCookies;
+	options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 	options.HeaderName = "X-CSRF-TOKEN";
 });
 
-// Ограничение частоты запросов для входа в админку и её POST-действий.
-// Форма на главной защищена отдельно в SpamGuard.
+// Политика для закрытой папки /Admin. Правило вынесено отдельно,
+// чтобы его можно было переиспользовать для новых страниц.
+builder.Services.AddAuthorization(options =>
+{
+	options.AddPolicy("AdminOnly", policy => policy.RequireRole(SeedData.AdminRole));
+});
+
+// Ограничение частоты запросов:
+//  - весь сайт — не больше 60 запросов в минуту с одного адреса;
+//  - форма заявки — не больше 5 POST в минуту с одного адреса;
+//  - вход и действия в админке — не больше 10 POST за 5 минут.
+// Обычные адреса берём через SpamGuard: он проверяет X-Forwarded-For.
+// Для входа и админки используем адрес подключения — там один пользователь.
 builder.Services.AddRateLimiter(options =>
 {
 	options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
-	options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+	var general = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+	{
+		var client = SpamGuard.GetClientKey(context) ?? "unknown";
+
+		return RateLimitPartition.GetFixedWindowLimiter(
+			"all:" + client,
+			_ => new FixedWindowRateLimiterOptions
+			{
+				PermitLimit = 60,
+				Window = TimeSpan.FromMinutes(1),
+				QueueLimit = 0
+			});
+	});
+
+	var form = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+	{
+		var isFormPost = HttpMethods.IsPost(context.Request.Method)
+			&& context.Request.Path.Equals("/");
+
+		if (!isFormPost)
+		{
+			return RateLimitPartition.GetNoLimiter("form:none");
+		}
+
+		var client = SpamGuard.GetClientKey(context) ?? "unknown";
+
+		return RateLimitPartition.GetFixedWindowLimiter(
+			"form:" + client,
+			_ => new FixedWindowRateLimiterOptions
+			{
+				PermitLimit = 5,
+				Window = TimeSpan.FromMinutes(1),
+				QueueLimit = 0
+			});
+	});
+
+	var login = PartitionedRateLimiter.Create<HttpContext, string>(context =>
 	{
 		var path = context.Request.Path;
 
@@ -105,7 +146,7 @@ builder.Services.AddRateLimiter(options =>
 
 		if (!isSensitive)
 		{
-			return RateLimitPartition.GetNoLimiter("common");
+			return RateLimitPartition.GetNoLimiter("login:none");
 		}
 
 		var client = SpamGuard.GetConnectionKey(context);
@@ -120,14 +161,25 @@ builder.Services.AddRateLimiter(options =>
 			});
 	});
 
+	options.GlobalLimiter = PartitionedRateLimiter.CreateChained(general, form, login);
+
 	options.OnRejected = (context, _) =>
 	{
-		context.HttpContext.Response.Headers.RetryAfter = "300";
+		context.HttpContext.Response.Headers.RetryAfter = "60";
 		return ValueTask.CompletedTask;
 	};
 });
 
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options =>
+{
+	// Закрываем всю папку, а не только текущую страницу: новые страницы
+	// в Pages/Admin получат ту же защиту автоматически.
+	options.Conventions.AuthorizeFolder("/Admin", "AdminOnly");
+
+	// Antiforgery для POST включён в Razor Pages по умолчанию.
+	// Отдельный глобальный фильтр не добавляем: он перебивает
+	// [IgnoreAntiforgeryToken] на странице /Error.
+});
 
 // Ключи шифрования (куки входа и защита форм) храним в файлах.
 // Без этого после каждого перезапуска сайта они создаются заново:
