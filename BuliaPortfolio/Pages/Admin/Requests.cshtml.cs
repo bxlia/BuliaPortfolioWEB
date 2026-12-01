@@ -9,6 +9,8 @@ using Microsoft.AspNetCore.Authorization;
 namespace BuliaPortfolio.Pages.Admin;
 
 [Authorize(Roles = "Admin")]
+// Заявки не кэшируем: в них личные данные клиентов.
+[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 // Страница просмотра и обработки заявок клиентов.
 public class RequestsModel : PageModel
 {

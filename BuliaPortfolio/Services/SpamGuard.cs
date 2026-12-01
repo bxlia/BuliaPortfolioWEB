@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using System.Net;
 
 namespace BuliaPortfolio.Services;
 
@@ -78,21 +79,55 @@ public static class SpamGuard
     }
 
     // Адрес посетителя: сначала заголовок от туннеля, потом подключение.
+    // Значение проверяем как IP: в заголовок можно прислать произвольную
+    // строку, а ключ лимита должен быть предсказуемой длины.
     public static string? GetClientKey(HttpContext http)
     {
         var forwarded = http.Request.Headers["X-Forwarded-For"].ToString();
 
         if (!string.IsNullOrWhiteSpace(forwarded))
         {
-            // Может быть список через запятую — нужен первый.
+            // Может быть список через запятую — нужен первый (реальный клиент).
             var first = forwarded.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
-            if (first.Length > 0)
+            if (first.Length > 0 && TryNormalize(first[0], out var fromHeader))
             {
-                return first[0];
+                return fromHeader;
             }
         }
 
-        return http.Connection.RemoteIpAddress?.ToString();
+        return http.Connection.RemoteIpAddress is { } remote && TryNormalize(remote.ToString(), out var fromConnection)
+            ? fromConnection
+            : null;
+    }
+
+    // Ключ для ограничителя частоты запросов. Берём только адрес
+    // подключения: X-Forwarded-For подделывается, а ограничитель хранит
+    // запись на каждый новый ключ и не чистит её сам.
+    public static string GetConnectionKey(HttpContext http)
+    {
+        return http.Connection.RemoteIpAddress is { } remote
+            && TryNormalize(remote.ToString(), out var address)
+            ? address
+            : "unknown";
+    }
+
+    // Приводим адрес к каноническому виду: ::ffff:127.0.0.1 и 127.0.0.1
+    // должны считаться одним посетителем.
+    private static bool TryNormalize(string value, out string address)
+    {
+        if (IPAddress.TryParse(value, out var parsed))
+        {
+            if (parsed.IsIPv4MappedToIPv6)
+            {
+                parsed = parsed.MapToIPv4();
+            }
+
+            address = parsed.ToString();
+            return true;
+        }
+
+        address = string.Empty;
+        return false;
     }
 }
