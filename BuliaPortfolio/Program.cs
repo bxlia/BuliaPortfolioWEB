@@ -119,6 +119,7 @@ app.MapGet("/sitemap.xml", (HttpRequest request) =>
 		"/",
 		"/Landing",
 		"/Case",
+		"/Destroyer",
 		"/SaitDlyaAvtoservisa",
 		"/SaitDlyaHimii",
 		"/SaitDlyaSelhoztehniki",

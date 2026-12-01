@@ -4,8 +4,8 @@
 @using BuliaPortfolio.Services
 
 @{
-    ViewData["Title"] = "Сайты для бизнеса под ключ — визитки, лендинги, каталоги | bulia";
-    ViewData["Description"] = "Делаю сайты вручную на чистом коде: визитки от 15 000 ₽ за 5–7 дней, каталоги от 30 000 ₽. Адаптив, быстрая загрузка, заявки в MAX. Примеры и цены на сайте.";
+    ViewData["Title"] = "Сайт для бизнеса под ключ за 5–7 дней — от 15 000 ₽ | bulynx";
+    ViewData["Description"] = "Сайт-визитка за 5–7 дней от 15 000 ₽: вручную, без конструкторов. Адаптив, форма заявки, понятные цены. Смотрите примеры и пишите.";
 
     // Ссылки на мессенджер с готовым первым сообщением.
     var quizTgUrl = SiteInfo.TelegramUrl("Здравствуйте! Посчитал цену на сайте — подскажите точнее.");
@@ -19,12 +19,15 @@
                 .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .ToList());
 
-    // Навыки группируем по категориям: Backend, Frontend, Database.
-    var skillGroups = Model.Skills
-        .GroupBy(skill => string.IsNullOrWhiteSpace(skill.Category) ? "Другое" : skill.Category)
-        .ToList();
+    // Навыки: простой список технологий без процентов.
+    var skillGroups = new (string Title, string[] Items)[]
+    {
+        ("Backend", ["ASP.NET Core / C#"]),
+        ("Frontend", ["HTML", "CSS", "JavaScript"]),
+        ("Database", ["SQL Server"])
+    };
 
-    var techCount = Model.Skills.Select(skill => skill.Name).Distinct().Count();
+    var techCount = skillGroups.Sum(group => group.Items.Length);
 }
 
 @section Head {
@@ -34,7 +37,7 @@
         {
             ["@context"] = "https://schema.org",
             ["@type"] = "ProfessionalService",
-            ["name"] = "bulia — сайты для бизнеса",
+            ["name"] = "bulynx — сайты для бизнеса",
             ["description"] = "Разработка сайтов-визиток, лендингов и каталогов на чистом коде. Адаптив, быстрая загрузка, формы заявок.",
             ["url"] = siteUrl + "/",
             ["image"] = siteUrl + "/images/og-preview.jpg",
@@ -110,7 +113,7 @@
             <div class="hv-window">
                 <div class="hv-bar">
                     <i></i><i></i><i></i>
-                    <em>bulia — новый проект</em>
+                    <em>bulynx — новый проект</em>
                 </div>
 
                 <div class="hv-screen">
@@ -180,7 +183,7 @@
     <div class="about-grid">
         <div class="about-text reveal">
             <p>
-                Программирую четвёртый год. Начинал с C# и C++ в Visual Studio,
+                Программирую четвёртый год. Начинал с C# в Visual Studio,
                 сейчас основная работа — веб на ASP.NET Core и базы данных.
                 Учусь на практике: делаю проекты, показываю их и разбираю ошибки.
             </p>
@@ -208,29 +211,14 @@
     @foreach (var group in skillGroups)
     {
         <div class="skill-group">
-            <h3 class="skill-group-title">@group.Key</h3>
+            <h3 class="skill-group-title">@group.Title</h3>
 
-            <div class="skill-list">
-                @foreach (var skill in group)
+            <ul class="skill-chips">
+                @foreach (var skill in group.Items)
                 {
-                    <article class="skill-card reveal">
-                        <div class="skill-header">
-                            <h4>@skill.Name</h4>
-                            <span class="skill-percent">@skill.LevelPercent%</span>
-                        </div>
-
-                        <div class="skill-progress"
-                             role="progressbar"
-                             aria-label="@skill.Name"
-                             aria-valuemin="0"
-                             aria-valuemax="100"
-                             aria-valuenow="@skill.LevelPercent">
-                            @* --p нужна, чтобы полоска плавно доезжала до нужной ширины *@
-                            <div class="skill-progress-bar" style="--p: @(skill.LevelPercent)%"></div>
-                        </div>
-                    </article>
+                    <li>@skill</li>
                 }
-            </div>
+            </ul>
         </div>
     }
 </section>
@@ -421,8 +409,8 @@
     @* Гарантия заменяет отзывы, пока их нет. *@
     <div class="guarantee">
         <div class="guarantee-item reveal">
-            <strong>Месяц правок бесплатно</strong>
-            <p>После сдачи месяц правлю тексты, цены и мелочи без доплаты.</p>
+            <strong>2 недели правок бесплатно</strong>
+            <p>После сдачи две недели правлю тексты, цены и мелочи без доплаты.</p>
         </div>
 
         <div class="guarantee-item reveal reveal-d1">
@@ -584,7 +572,7 @@
         <div class="quiz-result" id="quizResult" hidden>
             <p>Примерная стоимость:</p>
             <p class="quiz-price" id="quizPrice">0 ₽</p>
-            <p id="quizHint">Точную цену скажу после короткого разговора — она может быть ниже.</p>
+            <p id="quizHint">Цена фиксируется в договоре до начала работы.</p>
 
             <div class="quiz-actions">
                 <a class="main-button" href="#contact">Отправить заявку</a>
@@ -738,6 +726,17 @@
                     <span>
                         Telegram
                         <small>@@@SiteInfo.Telegram</small>
+                    </span>
+                </a>
+
+                <a class="messenger-button max"
+                   href="@SiteInfo.MaxUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span class="dot" aria-hidden="true"></span>
+                    <span>
+                        MAX
+                        <small>написать в MAX</small>
                     </span>
                 </a>
             </div>
