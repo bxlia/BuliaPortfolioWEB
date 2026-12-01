@@ -40,12 +40,29 @@
     <link rel="icon" type="image/png" sizes="32x32" href="~/images/bulynx/bulynx-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="~/images/bulynx/bulynx-favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="~/images/bulynx/bulynx-icon-180.png" />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+        document.documentElement.classList.add("js");
+
+        // Страховка: если motion.js не загрузится, через пару секунд
+        // показываем контент. Скрипт анимаций отменяет этот таймер.
+        window.__revealFallback = window.setTimeout(function () {
+            document.documentElement.classList.remove("js");
+        }, 2500);
+    </script>
     <title>@pageTitle</title>
     @await RenderSectionAsync("Head", required: false)
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/offer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
+
+    <noscript>
+        <style>
+            .reveal { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
+
+    <script src="~/js/motion.js" asp-append-version="true" defer></script>
 
     <partial name="_Metrika" />
 </head>
