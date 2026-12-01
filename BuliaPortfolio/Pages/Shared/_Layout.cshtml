@@ -6,7 +6,7 @@
     @{
         var pageTitle = ViewData["Title"] as string ?? "Сайты для бизнеса";
         var pageDescription = ViewData["Description"] as string
-            ?? "Портфолио bulia: сайты-визитки, лендинги и каталоги на чистом коде. Примеры, цены и сроки.";
+            ?? "Портфолио bulynx: сайты-визитки, лендинги и каталоги на чистом коде. Примеры, цены и сроки.";
         var robots = ViewData["Robots"] as string ?? "index, follow";
         var baseUrl = $"{ViewContext.HttpContext.Request.Scheme}://{ViewContext.HttpContext.Request.Host}";
         var canonicalPath = ViewData["CanonicalPath"] as string ?? ViewContext.HttpContext.Request.Path.Value ?? "/";
@@ -22,9 +22,9 @@
     <meta name="description" content="@pageDescription" />
     <meta name="robots" content="@robots" />
     <link rel="canonical" href="@canonicalUrl" />
-    <meta name="theme-color" content="#0b1220" />
+    <meta name="theme-color" content="#232529" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="bulia" />
+    <meta property="og:site_name" content="bulynx" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content="@pageTitle" />
     <meta property="og:description" content="@pageDescription" />
@@ -32,13 +32,14 @@
     <meta property="og:image" content="@ogImageUrl" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="bulia — сайты для бизнеса" />
+    <meta property="og:image:alt" content="bulynx — сайты для бизнеса" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@pageTitle" />
     <meta name="twitter:description" content="@pageDescription" />
     <meta name="twitter:image" content="@ogImageUrl" />
-    <link rel="icon" href="~/images/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="~/images/bulia-logo.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/images/bulynx/bulynx-favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="~/images/bulynx/bulynx-favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="~/images/bulynx/bulynx-icon-180.png" />
     <script>document.documentElement.classList.add("js");</script>
     <title>@pageTitle</title>
     @await RenderSectionAsync("Head", required: false)
@@ -55,7 +56,7 @@
 
     <header class="site-header">
         <div class="container site-header-inner">
-            <a class="navbar-brand" asp-area="" asp-page="/Index">bulia<span class="brand-dot">.</span></a>
+            <a class="navbar-brand" asp-area="" asp-page="/Index"><img class="brand-logo brand-logo-dark" src="~/images/bulynx/bulynx-lockup-dark.png" alt="bulynx" width="89" height="30" /><img class="brand-logo brand-logo-light" src="~/images/bulynx/bulynx-lockup-light.png" alt="" aria-hidden="true" width="89" height="30" /></a>
 
             <button class="menu-toggle"
                     type="button"
@@ -73,6 +74,7 @@
                     <li><a class="nav-link" href="/#services">Услуги</a></li>
                     <li><a class="nav-link" href="/#prices">Цены</a></li>
                     <li><a class="nav-link" href="/#demos">Демо</a></li>
+                    <li><a class="nav-link" asp-page="/Destroyer">Игра</a></li>
                     <li><a class="nav-link" asp-page="/Case">Кейс</a></li>
                     <li><a class="nav-link" href="/#contact">Контакты</a></li>
                 </ul>
@@ -90,7 +92,7 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <a class="navbar-brand" asp-area="" asp-page="/Index">bulia<span class="brand-dot">.</span></a>
+                    <a class="navbar-brand" asp-area="" asp-page="/Index"><img class="brand-logo brand-logo-dark" src="~/images/bulynx/bulynx-lockup-dark.png" alt="bulynx" width="89" height="30" /><img class="brand-logo brand-logo-light" src="~/images/bulynx/bulynx-lockup-light.png" alt="" aria-hidden="true" width="89" height="30" /></a>
                     <p>
                         Сайты и программы под задачу: ASP.NET Core, C#, SQL Server.
                         Делаю вручную, показываю по этапам, отдаю все файлы.
@@ -102,6 +104,7 @@
                     <a href="/#projects">Проекты</a>
                     <a href="/#prices">Цены</a>
                     <a href="/#demos">Демо</a>
+                    <a asp-page="/Destroyer">Игра</a>
                     <a asp-page="/Case">Кейс</a>
                 </nav>
 
@@ -122,7 +125,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>© 2026 bulia. Сайты и программы.</p>
+                <p>© 2026 bulynx. Сайты и программы.</p>
                 <p>Сделано вручную на ASP.NET Core</p>
             </div>
         </div>
