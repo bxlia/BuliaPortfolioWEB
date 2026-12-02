@@ -1,0 +1,402 @@
+@page "/AI"
+@model AiModel
+@using BuliaPortfolio.Services
+
+@{
+    ViewData["Title"] = "ИИ-боты для бизнеса: чат-боты, ассистенты, интеграции — от 5 000 ₽ | bulynx";
+    ViewData["Description"] = "Разрабатываю чат-ботов и ИИ-ассистентов для бизнеса: заявки, ответы клиентам, отчёты, база знаний, CRM и мессенджеры. От 5 000 ₽, запуск 3–5 дней.";
+    ViewData["CanonicalPath"] = "/AI";
+
+    var telegramUrl = SiteInfo.TelegramUrl("Здравствуйте! Нужен ИИ-бот для бизнеса.");
+}
+
+@section Head {
+    <script type="application/ld+json">@Html.Raw(Model.JsonLd)</script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/ai.css" asp-append-version="true" />
+}
+
+@* ==================== ПЕРВЫЙ ЭКРАН ==================== *@
+<section class="page-hero">
+    <div class="container page-hero-grid">
+        <div>
+            <p class="page-kicker">ИИ-решения для бизнеса</p>
+            <h1 class="page-title ai-hero-title">ИИ-боты, которые <em>принимают заявки</em> и отвечают клиентам</h1>
+            <p class="page-lead">
+                Чат-боты, ИИ-ассистенты и автоматизация. Работают 24/7,
+                подключаются к Telegram, сайту, MAX, CRM и базе знаний.
+            </p>
+
+            <ul class="chip-row">
+                <li class="chip">от 5 000 ₽</li>
+                <li class="chip">3–5 дней</li>
+                <li class="chip">24/7</li>
+                <li class="chip">2 недели правок</li>
+            </ul>
+
+            <div class="page-actions">
+                <a class="main-button"
+                   href="@telegramUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Написать «нужен бот»
+                </a>
+                <a class="main-button secondary-button" href="#prices">Смотреть цены</a>
+            </div>
+        </div>
+
+        <div class="page-hero-visual ai-chat" aria-hidden="true">
+            <div class="ai-chat-window">
+                <div class="ai-chat-head">
+                    <span class="ai-chat-avatar"></span>
+                    <div class="ai-chat-name">
+                        <strong>bulynx bot</strong>
+                        <span>онлайн 24/7</span>
+                    </div>
+                    <span class="ai-chat-channel">MAX · Telegram · сайт</span>
+                </div>
+
+                <div class="ai-chat-body">
+                    <p class="ai-msg ai-msg-in">Сколько стоит бот для заявок?</p>
+                    <p class="ai-msg ai-msg-out">От 5 000 ₽. Запуск 3–5 дней.</p>
+                    <p class="ai-msg ai-msg-in">Можно подключить CRM?</p>
+                    <p class="ai-msg ai-msg-out">Да. Передам заявку в CRM и пришлю уведомление.</p>
+                    <p class="ai-msg ai-msg-out ai-msg-cta">Оставить заявку →</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ==================== УСЛУГИ ==================== *@
+<section class="page-section" id="prices">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">услуги и цены</p>
+            <h2>Что можно заказать</h2>
+            <p>
+                Точная цена — после короткого обсуждения задачи.
+                Срок 3–5 дней, предоплата 50%, две недели правок после запуска.
+            </p>
+        </div>
+
+        <div class="ai-service-grid">
+            <article class="ai-service-card reveal">
+                <div class="ai-service-top">
+                    <p class="page-kicker">чат-бот</p>
+                    <span class="ai-service-price">от 5 000 ₽</span>
+                </div>
+                <h3>Чат-бот</h3>
+                <p>Бот для Telegram, сайта или MAX: отвечает на вопросы и собирает заявки.</p>
+                <ul class="ai-list">
+                    <li>Сценарии и кнопки под задачу</li>
+                    <li>Автоответы на частые вопросы</li>
+                    <li>Приём заявок и уведомления</li>
+                    <li>Запуск за 3–5 дней</li>
+                </ul>
+            </article>
+
+            <article class="ai-service-card reveal reveal-d1">
+                <div class="ai-service-top">
+                    <p class="page-kicker">ассистент</p>
+                    <span class="ai-service-price">от 8 000 ₽</span>
+                </div>
+                <h3>ИИ-ассистент</h3>
+                <p>Отвечает по вашей базе знаний, делает отчёты и помогает с данными.</p>
+                <ul class="ai-list">
+                    <li>Обучение на документах и правилах</li>
+                    <li>Ответы клиентам и сотрудникам</li>
+                    <li>Отчёты и аналитика</li>
+                    <li>Передача данных в CRM</li>
+                </ul>
+            </article>
+
+            <article class="ai-service-card reveal">
+                <div class="ai-service-top">
+                    <p class="page-kicker">автоматизация</p>
+                    <span class="ai-service-price">от 3 000 ₽</span>
+                </div>
+                <h3>Автоматизация</h3>
+                <p>Убираю однотипные действия: обработку заявок, отчёты, уведомления.</p>
+                <ul class="ai-list">
+                    <li>Сценарии обработки заявок</li>
+                    <li>Парсинг данных</li>
+                    <li>Отчёты в таблицы</li>
+                    <li>Уведомления в мессенджер</li>
+                </ul>
+            </article>
+
+            <article class="ai-service-card reveal reveal-d1">
+                <div class="ai-service-top">
+                    <p class="page-kicker">интеграции</p>
+                    <span class="ai-service-price">от 2 000 ₽</span>
+                </div>
+                <h3>Интеграции</h3>
+                <p>Подключаю бота к сервисам, где уже работают ваши данные.</p>
+                <ul class="ai-list">
+                    <li>CRM и API</li>
+                    <li>Базы данных</li>
+                    <li>Telegram, MAX, сайт</li>
+                    <li>Проверка по документации</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ==================== ЧТО ВХОДИТ ==================== *@
+<section class="page-section" id="included">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">что входит в работу</p>
+            <h2>От задачи до запуска</h2>
+            <p>Без скрытых этапов: показываю, что делаю, и передаю всё, что нужно для работы.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card reveal">
+                <p class="page-kicker">01</p>
+                <h3>Разработка под задачу</h3>
+                <p>Не шаблон из коробки: сценарии и ответы собираю под ваш бизнес и клиентов.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d1">
+                <p class="page-kicker">02</p>
+                <h3>Telegram, сайт и MAX</h3>
+                <p>Подключаю бота к площадке, где вам удобно общаться с клиентами.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d2">
+                <p class="page-kicker">03</p>
+                <h3>Сценарии и автоответы</h3>
+                <p>Прописываю ветки диалога, частые вопросы и передачу человеку.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <p class="page-kicker">04</p>
+                <h3>CRM или таблицы</h3>
+                <p>Заявки попадают в CRM, базу или таблицу — без ручного переноса.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d1">
+                <p class="page-kicker">05</p>
+                <h3>Тестирование и запуск</h3>
+                <p>Проверяю сценарии, формы и уведомления до передачи вам.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d2">
+                <p class="page-kicker">06</p>
+                <h3>2 недели правок</h3>
+                <p>После запуска две недели правлю тексты, ответы и мелкие детали без доплаты.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ==================== ПЛАТФОРМЫ И ИНТЕГРАЦИИ ==================== *@
+<section class="page-section" id="platforms">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">платформы и интеграции</p>
+            <h2>Где работает и с чем соединяется</h2>
+            <p>Список не обещает всё сразу: конкретную связку проверяю по документации сервиса.</p>
+        </div>
+
+        <div class="ai-platforms reveal">
+            <div class="ai-platform-group">
+                <p class="page-kicker">платформы</p>
+                <ul class="chip-row">
+                    <li class="chip is-accent">MAX</li>
+                    <li class="chip is-accent">WhatsApp</li>
+                    <li class="chip is-accent">Telegram</li>
+                    <li class="chip is-accent">сайт</li>
+                </ul>
+            </div>
+
+            <div class="ai-platform-group">
+                <p class="page-kicker">интеграции</p>
+                <ul class="chip-row">
+                    <li class="chip">CRM</li>
+                    <li class="chip">API</li>
+                    <li class="chip">базы данных</li>
+                    <li class="chip">база знаний</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ==================== КАК РАБОТАЮ ==================== *@
+<section class="page-section" id="process">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">как работаю</p>
+            <h2>Пять шагов без сюрпризов</h2>
+            <p>Сначала обсуждаем задачу, потом фиксируем цену и срок. Срочные заказы тоже беру.</p>
+        </div>
+
+        <div class="step-list ai-steps">
+            <article class="step-card reveal">
+                <p class="page-kicker">01 / задача</p>
+                <h3>Задача</h3>
+                <p>Обсуждаем, что должен делать бот или ассистент и где он будет работать.</p>
+            </article>
+
+            <article class="step-card reveal reveal-d1">
+                <p class="page-kicker">02 / цена и срок</p>
+                <h3>Цена и срок</h3>
+                <p>Называю точную стоимость и дату запуска. Объём фиксируем до начала.</p>
+            </article>
+
+            <article class="step-card reveal">
+                <p class="page-kicker">03 / предоплата</p>
+                <h3>Предоплата 50%</h3>
+                <p>После предоплаты начинаю разработку. Работаю по договору, удалённо.</p>
+            </article>
+
+            <article class="step-card reveal reveal-d1">
+                <p class="page-kicker">04 / разработка</p>
+                <h3>Разработка</h3>
+                <p>Собираю сценарии, подключаю сервисы, показываю промежуточный результат.</p>
+            </article>
+
+            <article class="step-card reveal">
+                <p class="page-kicker">05 / сдача</p>
+                <h3>Сдача и остаток</h3>
+                <p>Проверяем вместе, запускаем и передаю доступы. Остаток — после приёмки.</p>
+            </article>
+        </div>
+
+        <ul class="ai-terms reveal">
+            <li>бесплатная консультация</li>
+            <li>договор</li>
+            <li>удалённо</li>
+            <li>физлица, самозанятые, ИП и ООО</li>
+        </ul>
+    </div>
+</section>
+
+@* ==================== ПРИМЕРЫ ==================== *@
+<section class="page-section" id="examples">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">примеры</p>
+            <h2>Как это выглядит</h2>
+            <p>
+                Визуальные примеры интерфейсов и один реальный тест интеграции.
+                Это не заказы клиентов и не выдуманные кейсы.
+            </p>
+        </div>
+
+        <div class="ai-shots">
+            <figure class="ai-shot reveal">
+                <img src="~/images/ai/ai-chatbot.png"
+                     width="1200" height="900"
+                     loading="lazy"
+                     alt="Пример интерфейса чат-бота: диалог, цена и запись на услугу" />
+                <figcaption>
+                    <span class="ai-shot-label">пример интерфейса</span>
+                    Чат-бот: диалог, ответы и запись. Не скриншот клиента.
+                </figcaption>
+            </figure>
+
+            <figure class="ai-shot reveal reveal-d1">
+                <img src="~/images/ai/ai-assistant.png"
+                     width="1200" height="900"
+                     loading="lazy"
+                     alt="Пример интерфейса ИИ-ассистента: база знаний и ответ по документам" />
+                <figcaption>
+                    <span class="ai-shot-label">пример интерфейса</span>
+                    ИИ-ассистент: поиск по базе знаний. Не скриншот клиента.
+                </figcaption>
+            </figure>
+
+            <figure class="ai-shot reveal">
+                <img src="~/images/ai/ai-automation.png"
+                     width="1200" height="900"
+                     loading="lazy"
+                     alt="Пример схемы автоматизации: заявка, сценарий, CRM и отчёт" />
+                <figcaption>
+                    <span class="ai-shot-label">пример интерфейса</span>
+                    Автоматизация: заявка, CRM и отчёт. Не скриншот клиента.
+                </figcaption>
+            </figure>
+
+            <figure class="ai-shot reveal reveal-d1">
+                <img src="~/images/ai/ai-integration.png"
+                     width="1200" height="900"
+                     loading="lazy"
+                     alt="Пример схемы интеграций: CRM, API, база данных и MAX" />
+                <figcaption>
+                    <span class="ai-shot-label">пример интерфейса</span>
+                    Интеграции: CRM, API и мессенджеры. Не скриншот клиента.
+                </figcaption>
+            </figure>
+        </div>
+
+        <figure class="ai-proof reveal">
+            <img src="~/images/works/max-bot.jpg"
+                 width="800" height="694"
+                 loading="lazy"
+                 alt="Уведомление из MAX с тестовыми сообщениями от бота" />
+            <figcaption>
+                <span class="ai-shot-label">реальный тест интеграции</span>
+                Уведомление из MAX с тестовыми сообщениями. Данные тестовые,
+                реальных имён, телефонов и почты на изображении нет.
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+@* ==================== FAQ ==================== *@
+<section class="page-section" id="faq">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">вопросы</p>
+            <h2>Частые вопросы</h2>
+            <p>Если чего-то не хватает — напишите в Telegram, отвечу в течение дня.</p>
+        </div>
+
+        <div class="ai-faq">
+            @foreach (var item in Model.Faq)
+            {
+                <details class="ai-faq-item reveal">
+                    <summary>@item.Question</summary>
+                    <p>@item.Answer</p>
+                </details>
+            }
+        </div>
+    </div>
+</section>
+
+@* ==================== CTA ==================== *@
+<section class="page-section">
+    <div class="container">
+        <div class="page-cta reveal">
+            <div>
+                <p class="page-kicker">следующий шаг</p>
+                <h2>Напишите «нужен бот»</h2>
+                <p>Задам пару вопросов, предложу сценарий и назову точную цену. Консультация бесплатная.</p>
+            </div>
+
+            <div class="page-cta-actions">
+                <a class="main-button"
+                   href="@telegramUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Написать «нужен бот»
+                </a>
+                <a class="main-button secondary-button" href="/#contact">Обсудить задачу</a>
+            </div>
+        </div>
+
+        <nav class="ai-also" aria-label="Смотрите также">
+            <span>Смотрите также</span>
+            <a href="/Sites">Разработка сайтов</a>
+            <a href="/Portfolio">Портфолио</a>
+            <a href="/#contact">Контакты</a>
+        </nav>
+    </div>
+</section>

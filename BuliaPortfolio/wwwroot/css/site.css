@@ -1742,6 +1742,24 @@ textarea.field-error {
 /* ==========================================================
    ПЛАНШЕТ
    ========================================================== */
+/* В шапке стало на один раздел больше — на средних экранах
+   уплотняем пункты, чтобы меню оставалось в одну строку. */
+@media (max-width: 1120px) and (min-width: 901px) {
+    .site-menu {
+        gap: 6px;
+    }
+
+    .site-nav .nav-link {
+        padding: 8px 7px;
+        font-size: 13px;
+    }
+
+    .header-cta {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
+
 @media (max-width: 1080px) {
     .hero-grid {
         grid-template-columns: 1fr;
