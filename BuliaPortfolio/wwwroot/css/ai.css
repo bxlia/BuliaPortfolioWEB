@@ -1,0 +1,498 @@
+/* ==========================================================
+   Страница /AI — только её специфика.
+   Общие блоки (hero, секции, чипы, сетки шагов и CTA) —
+   в pages.css, здесь не дублируются.
+   ========================================================== */
+
+/* Заголовок длиннее обычного — чуть уменьшаем кегль. */
+.ai-hero-title {
+    max-width: 18ch;
+    font-size: clamp(36px, 5.2vw, 66px);
+}
+
+/* ---------- Мини-чат в первом экране ---------- */
+.ai-chat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+}
+
+.ai-chat-window {
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    background: var(--deep);
+    box-shadow: 0 34px 70px -45px rgba(0, 0, 0, 0.95);
+}
+
+.ai-chat-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.ai-chat-avatar {
+    position: relative;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(140deg, var(--accent-soft), var(--accent));
+    box-shadow: inset 0 0 0 2px rgba(35, 37, 41, 0.35);
+}
+
+.ai-chat-avatar::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--on-accent);
+    transform: translate(-50%, -50%);
+}
+
+.ai-chat-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.ai-chat-name strong {
+    font-size: 14px;
+}
+
+.ai-chat-name span {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+}
+
+.ai-chat-channel {
+    margin-left: auto;
+    max-width: 110px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.4;
+    text-align: right;
+}
+
+.ai-chat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 16px 20px;
+}
+
+.ai-msg {
+    max-width: 86%;
+    margin: 0;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+}
+
+.ai-msg-in {
+    align-self: flex-start;
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 4px;
+    background: var(--panel-2);
+    color: var(--text);
+}
+
+.ai-msg-out {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: linear-gradient(120deg, var(--accent-soft), var(--accent));
+    color: var(--on-accent);
+    font-weight: 600;
+}
+
+.ai-msg-cta {
+    border: 1px solid rgba(255, 106, 26, 0.45);
+    background: transparent;
+    color: var(--accent-soft);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+/* ---------- Услуги ---------- */
+.ai-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.ai-service-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    transition: transform 0.35s var(--ease), border-color 0.3s ease, background 0.3s ease;
+}
+
+.ai-service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    background: linear-gradient(180deg, var(--surface-2), rgba(245, 245, 245, 0.04));
+}
+
+.ai-service-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ai-service-top .page-kicker {
+    margin: 0;
+    font-size: 11px;
+}
+
+.ai-service-price {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ai-service-card h3 {
+    margin: 0 0 8px;
+    font-size: clamp(21px, 2.3vw, 27px);
+    letter-spacing: -0.025em;
+}
+
+.ai-service-card > p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 15.5px;
+}
+
+.ai-list {
+    display: grid;
+    gap: 7px;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ai-list li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.45;
+}
+
+.ai-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.52em;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* ---------- Платформы и интеграции ---------- */
+.ai-platforms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 34px);
+    padding: clamp(22px, 3.4vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 4px);
+    background:
+        radial-gradient(400px 220px at 88% 0%, rgba(255, 106, 26, 0.12), transparent 72%),
+        linear-gradient(160deg, var(--panel-2), var(--panel));
+}
+
+.ai-platform-group .page-kicker {
+    margin-bottom: 14px;
+    font-size: 11px;
+}
+
+/* ---------- Шаги ---------- */
+.ai-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(16px, 2.2vw, 26px);
+}
+
+.ai-steps .step-card {
+    padding-top: 20px;
+}
+
+.ai-steps .step-card p {
+    font-size: 14.5px;
+}
+
+.ai-steps .page-kicker {
+    margin-bottom: 8px;
+    font-size: 10px;
+}
+
+.ai-terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: clamp(24px, 4vw, 40px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ai-terms li {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+/* ---------- Примеры ---------- */
+.ai-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.ai-shot {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.ai-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.ai-shot figcaption {
+    padding: 14px 18px 16px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.ai-shot-label {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--accent-soft);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.ai-proof {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(18px, 3vw, 32px);
+    margin: clamp(22px, 4vw, 36px) 0 0;
+    padding: clamp(16px, 2.5vw, 22px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, var(--panel-2), var(--panel));
+}
+
+.ai-proof img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) - 4px);
+}
+
+.ai-proof figcaption {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ---------- FAQ ---------- */
+.ai-faq {
+    display: grid;
+    gap: 10px;
+    max-width: 860px;
+}
+
+.ai-faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.ai-faq-item:hover,
+.ai-faq-item[open] {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+}
+
+.ai-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ai-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.ai-faq-item summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 20px;
+    line-height: 1;
+}
+
+.ai-faq-item[open] summary::after {
+    content: "−";
+}
+
+.ai-faq-item p {
+    margin: 0;
+    padding: 0 20px 18px;
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.65;
+}
+
+/* ---------- Смотрите также ---------- */
+.ai-also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: clamp(24px, 3vw, 36px);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.ai-also span {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ai-also a {
+    padding-bottom: 1px;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-also a:hover,
+.ai-also a:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-soft);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1100px) {
+    .ai-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .ai-service-grid,
+    .ai-shots {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ai-proof {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ai-proof img {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .ai-platforms {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 620px) {
+    .ai-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 620px) {
+    .ai-hero-title {
+        max-width: none;
+        font-size: clamp(32px, 9.4vw, 44px);
+    }
+}
+
+@media (max-width: 480px) {
+    .ai-chat {
+        min-height: 320px;
+        padding: 14px;
+    }
+
+    .ai-chat-channel {
+        display: none;
+    }
+
+    .ai-faq-item summary {
+        padding: 15px 16px;
+        font-size: 15.5px;
+    }
+
+    .ai-faq-item p {
+        padding: 0 16px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-service-card,
+    .ai-faq-item,
+    .ai-also a {
+        transition: none;
+    }
+
+    .ai-service-card:hover {
+        transform: none;
+    }
+}
