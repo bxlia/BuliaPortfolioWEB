@@ -1,0 +1,353 @@
+@page "/Games"
+@model GamesModel
+@using BuliaPortfolio.Services
+
+@{
+    ViewData["Title"] = "Игры и игровые прототипы — Destroyer в разработке | bulynx";
+    ViewData["Description"] = "Destroyer — roguelite-экшен в разработке: три биома, боссы, оружие I–X, навыки и мета-прогрессия. Показываю, как устроен проект.";
+    ViewData["CanonicalPath"] = "/Games";
+
+    var telegramUrl = SiteInfo.TelegramUrl("Здравствуйте! Хочу обсудить игру или прототип.");
+    var followUrl = SiteInfo.TelegramUrl("Здравствуйте! Хочу следить за разработкой Destroyer.");
+}
+
+@section Head {
+    <script type="application/ld+json">@Html.Raw(Model.JsonLd)</script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/games.css" asp-append-version="true" />
+}
+
+@* ==================== ПЕРВЫЙ ЭКРАН ==================== *@
+<section class="page-hero">
+    <div class="container page-hero-grid">
+        <div>
+            <p class="page-kicker">игры и прототипы</p>
+            <h1 class="page-title">Игры и <em>игровые прототипы</em></h1>
+            <p class="page-lead">
+                Destroyer — roguelite-экшен в разработке. Показываю, как устроен проект:
+                биомы, бой, оружие, прогрессия.
+            </p>
+
+            <ul class="chip-row">
+                <li class="chip is-accent">в разработке</li>
+                <li class="chip">build 0.1</li>
+                <li class="chip">цель — Яндекс Игры</li>
+            </ul>
+
+            <div class="page-actions">
+                <a class="main-button" href="/Destroyer">Смотреть Destroyer</a>
+                <a class="main-button secondary-button"
+                   href="@followUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Следить за разработкой
+                </a>
+            </div>
+
+            <p class="games-honest">
+                <b>Честно:</b> Destroyer ещё не выпущен. На странице — концепт и макет
+                интерфейса, а не кадр из готовой игры.
+            </p>
+        </div>
+
+        <div class="page-hero-visual games-hero-visual">
+            <figure class="games-mock">
+                <img src="~/images/works/destroyer-mock.png"
+                     width="632"
+                     height="445"
+                     decoding="async"
+                     alt="Макет боевого интерфейса Destroyer: шкалы здоровья, маны и выносливости, оружие и комната биома" />
+
+                <figcaption>
+                    макет интерфейса, не кадр из игры
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+@* ==================== DESTROYER ==================== *@
+<section class="page-section" id="destroyer">
+    <div class="container">
+        <article class="games-feature">
+            <div class="games-feature-main">
+                <div class="games-feature-top">
+                    <p class="page-kicker">главный проект</p>
+                    <span class="games-status">в разработке</span>
+                </div>
+
+                <h2>Destroyer — roguelite-экшен<br /><em>про спуск в древнюю темницу</em></h2>
+
+                <p>
+                    Искатель приключений спускается в подземелье, чтобы найти источник
+                    исчезновения людей из деревни. Впереди — три биома, враги, головоломки,
+                    оружие и босс в конце каждого этажа. Игра одиночная, с видом сверху.
+                </p>
+
+                <ul class="games-facts">
+                    <li>
+                        <span>жанр</span>
+                        <b>roguelite-экшен, экшен-RPG</b>
+                    </li>
+                    <li>
+                        <span>вид</span>
+                        <b>вид сверху, одиночная игра</b>
+                    </li>
+                    <li>
+                        <span>оружие</span>
+                        <b>7 типов оружия, уровни I–X</b>
+                    </li>
+                    <li>
+                        <span>навыки</span>
+                        <b>до 3 активных</b>
+                    </li>
+                    <li>
+                        <span>бой</span>
+                        <b>три шкалы: HP, MP, выносливость</b>
+                    </li>
+                    <li>
+                        <span>экономика</span>
+                        <b>еда и монеты</b>
+                    </li>
+                    <li>
+                        <span>мета-прогрессия</span>
+                        <b>осколки и постоянные улучшения</b>
+                    </li>
+                    <li>
+                        <span>платформа</span>
+                        <b>ПК и мобильные</b>
+                    </li>
+                    <li>
+                        <span>целевая площадка</span>
+                        <b>Яндекс Игры</b>
+                    </li>
+                </ul>
+
+                <div class="page-actions">
+                    <a class="main-button" href="/Destroyer">Подробнее о Destroyer</a>
+                    <a class="main-button secondary-button"
+                       href="@followUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Следить за разработкой
+                    </a>
+                </div>
+            </div>
+
+            <div class="games-feature-side">
+                <div class="games-scene">
+                    <span>биом 01</span>
+                    <b>Забытые катакомбы</b>
+                    <span>босс</span>
+                    <b>Рыцарь-скелет</b>
+                </div>
+
+                <div class="games-scene">
+                    <span>биом 02</span>
+                    <b>Гнилой лес</b>
+                    <span>босс</span>
+                    <b>Древень</b>
+                </div>
+
+                <div class="games-scene">
+                    <span>биом 03</span>
+                    <b>Ледяная крипта</b>
+                    <span>босс</span>
+                    <b>Ледяной Колосс</b>
+                </div>
+            </div>
+        </article>
+
+        <div class="games-biomes">
+            <article class="games-biome">
+                <p class="page-kicker">биом 01</p>
+                <h3>Забытые катакомбы</h3>
+                <p>Скелеты, летучие мыши, ловушки и тёмные коридоры. Первый этаж учит читать удар и не жадничать.</p>
+                <span class="games-boss">босс · Рыцарь-скелет</span>
+            </article>
+
+            <article class="games-biome">
+                <p class="page-kicker">биом 02</p>
+                <h3>Гнилой лес</h3>
+                <p>Ядовитые существа, грибы и споры. Урон приходит не только от удара, но и от пола под ногами.</p>
+                <span class="games-boss">босс · Древень</span>
+            </article>
+
+            <article class="games-biome">
+                <p class="page-kicker">биом 03</p>
+                <h3>Ледяная крипта</h3>
+                <p>Ледяные стрелки, скользкий пол и мины. Движение меняется: тормозить поздно.</p>
+                <span class="games-boss">босс · Ледяной Колосс</span>
+            </article>
+        </div>
+
+        <p class="games-meta">
+            <b>Мета-прогрессия:</b> после смерти герой теряет забег, но сохраняет часть монет
+            в виде осколков. За них покупаются постоянные улучшения — здоровье, мана, урон,
+            выносливость, доход за забег и дополнительный слот расходников.
+        </p>
+    </div>
+</section>
+
+@* ==================== ЧТО ПРОДУМАНО ==================== *@
+<section class="page-section" id="design">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">что уже продумано</p>
+            <h2>Механики описаны, билд — в начале пути</h2>
+            <p>
+                Ниже — проектирование, а не список готовых функций. Часть механик уже
+                собрана в прототипе, часть существует пока на бумаге.
+            </p>
+        </div>
+
+        <div class="feature-grid games-design">
+            <article class="feature-card reveal">
+                <p class="page-kicker">01 / бой</p>
+                <h3>Бой</h3>
+                <p>Движение, рывок, атака оружием, блок щитом и до трёх навыков с кулдауном. Здоровье и мана в бою не восстанавливаются.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d1">
+                <p class="page-kicker">02 / комнаты</p>
+                <h3>Комнаты</h3>
+                <p>Короткие эпизоды на минуту-две: бой, головоломка, сундук, торговец, элитный враг или босс.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d2">
+                <p class="page-kicker">03 / боссы</p>
+                <h3>Боссы</h3>
+                <p>У каждого биома свой хранитель с несколькими фазами и особыми атаками. Победа открывает следующий этаж.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <p class="page-kicker">04 / оружие</p>
+                <h3>Оружие</h3>
+                <p>Семь типов — от меча и косы до посоха и кинжалов. Уровни I–X, редкость и эффекты вроде поджога или заморозки.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d1">
+                <p class="page-kicker">05 / навыки</p>
+                <h3>Навыки</h3>
+                <p>Три слота под активные навыки. Каждый качается отдельно: растёт урон, падает кулдаун или появляется новый эффект.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d2">
+                <p class="page-kicker">06 / прогрессия</p>
+                <h3>Прогрессия</h3>
+                <p>Осколки после смерти, постоянные улучшения героя, еда и монеты внутри забега. Смерть — не конец, а следующий шаг.</p>
+            </article>
+        </div>
+
+        <p class="page-footnote">
+            «Продумано» не значит «готово»: это описание механик проекта.
+            Реальных скриншотов геймплея пока нет, поэтому на странице только макет интерфейса.
+        </p>
+    </div>
+</section>
+
+@* ==================== ДНЕВНИК ==================== *@
+<section class="page-section" id="diary">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">дневник разработки</p>
+            <h2>Сейчас, дальше, цель</h2>
+            <p>Без выдуманных дат: показываю состояние проекта и направление, а не обещания по срокам.</p>
+        </div>
+
+        <div class="games-diary">
+            <article class="step-card reveal">
+                <p class="page-kicker">сейчас</p>
+                <h3>Ранний прототип, build 0.1</h3>
+                <p>Механики спроектированы и описаны. Публичных скриншотов геймплея пока нет — только макет интерфейса.</p>
+            </article>
+
+            <article class="step-card reveal reveal-d1">
+                <p class="page-kicker">дальше</p>
+                <h3>Играбельный первый биом</h3>
+                <p>Довести бой, комнаты и первого босса до состояния, в которое можно играть. Затем — остальные биомы и мета-прогрессия.</p>
+            </article>
+
+            <article class="step-card reveal reveal-d2">
+                <p class="page-kicker">цель</p>
+                <h3>Публикация на Яндекс Играх</h3>
+                <p>Выпустить игру для ПК и мобильных на Яндекс Играх. Дата релиза не назначена — сначала нужен готовый билд.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ==================== ДРУГИЕ ИГРЫ ==================== *@
+<section class="page-section" id="other">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">другие игры</p>
+            <h2>Список честный: пока только Destroyer</h2>
+            <p>
+                Других подтверждённых игр и игровых прототипов у меня нет.
+                Когда появится новый проект, он займёт место здесь.
+            </p>
+        </div>
+
+        <div class="games-other">
+            <div>
+                <h3>Есть идея игры или прототипа?</h3>
+                <p>
+                    Напишите — обсудим. Помогу с механиками, прототипом, интерфейсом
+                    или технической частью.
+                </p>
+            </div>
+
+            <div class="page-actions">
+                <a class="main-button"
+                   href="@telegramUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Написать в Telegram
+                </a>
+                <a class="main-button secondary-button" href="/#contact">Обсудить идею</a>
+            </div>
+        </div>
+
+        <p class="page-footnote">
+            Учебные и служебные проекты вроде Clock и PyGame — не игры и не выдаются здесь за игровые релизы.
+        </p>
+    </div>
+</section>
+
+@* ==================== CTA ==================== *@
+<section class="page-section" id="contact">
+    <div class="container">
+        <div class="page-cta games-cta">
+            <div>
+                <p class="page-kicker">следующий шаг</p>
+                <h2>Обсудить игру или прототип</h2>
+                <p>
+                    Расскажите идею — предложу, с чего начать, что сделать первым
+                    и как проверить механику без лишних затрат.
+                </p>
+            </div>
+
+            <div class="page-cta-actions">
+                <a class="main-button" href="/#contact">Обсудить игру или прототип</a>
+                <a class="main-button secondary-button"
+                   href="@telegramUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Написать в Telegram
+                </a>
+            </div>
+        </div>
+
+        <nav class="games-also" aria-label="Смотрите также">
+            <span>Смотрите также</span>
+            <a href="/Destroyer">Destroyer</a>
+            <a href="/Portfolio">Портфолио</a>
+            <a href="/Sites">Разработка сайтов</a>
+            <a href="/AI">ИИ-боты</a>
+            <a href="/#contact">Контакты</a>
+        </nav>
+    </div>
+</section>
