@@ -1,0 +1,523 @@
+/* ==========================================================
+   Страница /Portfolio — только её специфика.
+   Общая сетка страниц, чипы, CTA и сноска — в pages.css.
+   Карточки переиспользуют .project-card, но не меняют стили
+   главной страницы: все переопределения ниже привязаны
+   к .portfolio-*.
+   ========================================================== */
+
+/* ---------- Первый экран ---------- */
+.portfolio-stats {
+    margin-top: 28px;
+}
+
+.portfolio-hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+}
+
+.portfolio-board {
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--deep);
+    box-shadow: 0 34px 70px -45px rgba(0, 0, 0, 0.95);
+}
+
+.portfolio-board-head,
+.portfolio-board-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px;
+}
+
+.portfolio-board-head {
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.portfolio-board-head span,
+.portfolio-board-foot span {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.portfolio-board-head b {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.portfolio-board-list {
+    margin: 0;
+    padding: 4px 18px;
+    list-style: none;
+}
+
+.portfolio-board-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.portfolio-board-list li:last-child {
+    border-bottom: 0;
+}
+
+.portfolio-board-list b {
+    color: var(--accent-soft);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.portfolio-board-foot {
+    border-top: 1px solid var(--line);
+    background: rgba(245, 245, 245, 0.025);
+}
+
+.portfolio-board-foot b {
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ---------- Фильтры ---------- */
+.portfolio-filterbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.portfolio-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.portfolio-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.portfolio-filter:hover {
+    border-color: var(--line-strong);
+    color: var(--text);
+}
+
+.portfolio-filter[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+}
+
+.portfolio-filter:focus-visible {
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 2px;
+}
+
+.portfolio-filter-count {
+    opacity: 0.65;
+    font-size: 11px;
+}
+
+.portfolio-counter {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.portfolio-counter b {
+    color: var(--text);
+    font-weight: 700;
+}
+
+/* ---------- Сетка карточек ---------- */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.portfolio-grid [hidden] {
+    display: none !important;
+}
+
+/* Модификатор той же карточки, что на главной. */
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    transition: transform 0.35s var(--ease), border-color 0.3s ease, background 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    background: linear-gradient(180deg, var(--surface-2), rgba(245, 245, 245, 0.04));
+}
+
+.portfolio-media {
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+}
+
+.portfolio-media .project-image {
+    object-position: center top;
+}
+
+.portfolio-status {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 4px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(35, 37, 41, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.portfolio-status.is-demo {
+    border-color: rgba(255, 106, 26, 0.52);
+    color: var(--accent-soft);
+}
+
+.portfolio-status.is-edu {
+    border-color: rgba(245, 245, 245, 0.3);
+    color: var(--text);
+}
+
+.portfolio-status.is-dev {
+    border-color: rgba(255, 196, 0, 0.5);
+    color: #ffd166;
+}
+
+.portfolio-media-note {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(35, 37, 41, 0.8);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.portfolio-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 18px 20px 22px;
+}
+
+.portfolio-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.portfolio-kind {
+    color: var(--accent-soft);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.portfolio-number {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+}
+
+.portfolio-card .project-title {
+    margin-bottom: 8px;
+    font-size: clamp(18px, 1.7vw, 21px);
+    line-height: 1.25;
+}
+
+.portfolio-card .project-short {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+
+.portfolio-card .tag-list {
+    margin-bottom: 0;
+}
+
+.portfolio-buttons {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.portfolio-buttons .main-button {
+    padding: 9px 14px;
+    font-size: 12.5px;
+}
+
+.portfolio-empty {
+    margin: 18px 0 0;
+    padding: 22px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---------- Избранное ---------- */
+.portfolio-featured-section {
+    padding-top: 0;
+}
+
+.portfolio-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    padding: clamp(26px, 4vw, 48px);
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--radius) + 8px);
+    background:
+        radial-gradient(480px 260px at 92% 0%, rgba(255, 106, 26, 0.16), transparent 72%),
+        linear-gradient(150deg, var(--panel-2), var(--panel));
+}
+
+.portfolio-feature h2 {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 3.6vw, 44px);
+    letter-spacing: -0.035em;
+}
+
+.portfolio-feature p {
+    max-width: 60ch;
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: clamp(15.5px, 1.7vw, 18px);
+}
+
+.portfolio-feature .chip-row {
+    margin-bottom: 22px;
+}
+
+.portfolio-feature-side {
+    display: grid;
+    gap: 4px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(35, 37, 41, 0.55);
+}
+
+.portfolio-feature-side span {
+    margin-top: 10px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.portfolio-feature-side span:first-child {
+    margin-top: 0;
+}
+
+.portfolio-feature-side b {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ---------- CTA и ссылки ---------- */
+.portfolio-cta {
+    margin-top: 0;
+}
+
+.portfolio-also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: clamp(24px, 3vw, 36px);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.portfolio-also span {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.portfolio-also a {
+    padding-bottom: 1px;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.portfolio-also a:hover,
+.portfolio-also a:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-soft);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1100px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .portfolio-hero-visual {
+        min-height: 320px;
+    }
+
+    .portfolio-feature {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-feature-side {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px 16px;
+    }
+
+    .portfolio-feature-side span {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 720px) {
+    .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 620px) {
+    .portfolio-filterbar {
+        border-radius: var(--radius);
+    }
+
+    .portfolio-filters {
+        width: 100%;
+    }
+
+    .portfolio-filter {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .portfolio-counter {
+        width: 100%;
+        padding-top: 2px;
+        text-align: right;
+    }
+
+    .portfolio-feature-side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-feature-side span {
+        margin-top: 8px;
+    }
+
+    .portfolio-feature-side span:first-child {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-body {
+        padding: 16px 16px 20px;
+    }
+
+    .portfolio-media-note {
+        right: 10px;
+        bottom: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-card,
+    .portfolio-card:hover,
+    .portfolio-filter,
+    .portfolio-also a {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .portfolio-card:hover .project-image {
+        transform: none !important;
+    }
+}

@@ -1760,6 +1760,28 @@ textarea.field-error {
     }
 }
 
+/* На узких планшетах пунктов меню больше, чем помещается
+   в одну строку, — уплотняем ещё немного. */
+@media (max-width: 980px) and (min-width: 901px) {
+    .site-menu {
+        gap: 4px;
+    }
+
+    .site-nav {
+        gap: 0;
+    }
+
+    .site-nav .nav-link {
+        padding: 8px 5px;
+        font-size: 12px;
+    }
+
+    .header-cta {
+        padding: 9px 11px;
+        font-size: 11.5px;
+    }
+}
+
 @media (max-width: 1080px) {
     .hero-grid {
         grid-template-columns: 1fr;
