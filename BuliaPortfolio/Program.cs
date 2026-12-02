@@ -266,6 +266,7 @@ app.MapGet("/sitemap.xml", (HttpRequest request) =>
 		"/",
 		"/Sites",
 		"/AI",
+		"/Portfolio",
 		"/Landing",
 		"/Case",
 		"/Destroyer",
