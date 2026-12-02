@@ -264,6 +264,7 @@ app.MapGet("/sitemap.xml", (HttpRequest request) =>
 	string[] paths =
 	[
 		"/",
+		"/Sites",
 		"/Landing",
 		"/Case",
 		"/Destroyer",

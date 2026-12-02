@@ -1,0 +1,419 @@
+@page
+@model SitesModel
+@using BuliaPortfolio.Services
+
+@{
+    ViewData["Title"] = "Разработка сайтов под ключ за 5–7 дней — от 15 000 ₽ | bulynx";
+    ViewData["Description"] = "Сайт-визитка за 5–7 дней от 15 000 ₽ и сайт с каталогом за 30 000 ₽. Вручную, без конструкторов: адаптив, форма заявок, уведомления в MAX.";
+    ViewData["CanonicalPath"] = "/Sites";
+
+    var telegramUrl = SiteInfo.TelegramUrl("Здравствуйте! Нужен сайт — расскажу о задаче.");
+}
+
+@section Head {
+    <script type="application/ld+json">@Html.Raw(Model.JsonLd)</script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/sites.css" asp-append-version="true" />
+}
+
+@* ==================== ПЕРВЫЙ ЭКРАН ==================== *@
+<section class="page-hero">
+    <div class="container page-hero-grid">
+        <div>
+            <p class="page-kicker">разработка сайтов</p>
+            <h1 class="page-title">Сайты для бизнеса <em>под ключ</em></h1>
+            <p class="page-lead">
+                Визитка за 5–7 дней, сайт с каталогом — за 10–14. Вручную
+                на ASP.NET Core, без конструкторов.
+            </p>
+
+            <ul class="chip-row">
+                <li class="chip">от 15 000 ₽</li>
+                <li class="chip">5–7 дней</li>
+                <li class="chip">2 недели правок</li>
+                <li class="chip">адаптив</li>
+            </ul>
+
+            <div class="page-actions">
+                <a class="main-button" href="/#contact">Обсудить проект</a>
+                <a class="main-button secondary-button" href="/Landing">Смотреть примеры</a>
+            </div>
+        </div>
+
+        <div class="page-hero-visual sites-preview" aria-hidden="true">
+            <div class="sites-preview-window">
+                <div class="sites-preview-bar">
+                    <i></i><i></i><i></i>
+                    <span>сайт-визитка</span>
+                </div>
+                <div class="sites-preview-body">
+                    <span class="sites-preview-kicker">услуги</span>
+                    <p class="sites-preview-heading">Сайт, который<br />приводит заявки</p>
+                    <span class="sites-preview-line w-80"></span>
+                    <span class="sites-preview-line w-60"></span>
+                    <div class="sites-preview-cards">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sites-preview-phone">
+                <span class="sites-preview-notch"></span>
+                <span class="sites-preview-line w-70"></span>
+                <span class="sites-preview-line w-50"></span>
+                <div class="sites-preview-phone-card"></div>
+                <div class="sites-preview-phone-card short"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ==================== ЧТО ДЕЛАЮ ==================== *@
+<section class="page-section" id="what">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">что делаю</p>
+            <h2>От лендинга до каталога</h2>
+            <p>
+                Беру задачи, которые можно сделать вручную и без конструкторов.
+                Ниже — форматы и ориентиры по срокам.
+            </p>
+        </div>
+
+        <div class="bento">
+            <article class="bento-card reveal">
+                <p class="page-kicker">лендинг</p>
+                <h3>Лендинг под услугу</h3>
+                <p>Одна страница с оффером, блоками доверия и формой заявки. От 3 дней.</p>
+            </article>
+
+            <article class="bento-card reveal reveal-d1">
+                <p class="page-kicker">визитка</p>
+                <h3>Сайт-визитка</h3>
+                <p>Небольшой сайт для услуги или дела: 15 000 ₽, 5–7 дней.</p>
+            </article>
+
+            <article class="bento-card reveal reveal-d2">
+                <p class="page-kicker">каталог</p>
+                <h3>Сайт с каталогом</h3>
+                <p>До 5 страниц, карточки товаров или услуг, форма и панель заявок. 30 000 ₽, 10–14 дней.</p>
+            </article>
+
+            <article class="bento-card wide reveal">
+                <p class="page-kicker">доработка</p>
+                <h3>Доработка текущего сайта</h3>
+                <p>
+                    Исправлю ошибки, добавлю блок, форму или адаптив под телефон.
+                    От 3 000 ₽ — точная сумма зависит от задачи.
+                </p>
+            </article>
+
+            <article class="bento-card reveal reveal-d1">
+                <p class="page-kicker">поддержка</p>
+                <h3>Поддержка</h3>
+                <p>Слежу, что сайт открывается, правлю тексты и цены, добавляю блоки. 3 000 ₽/мес.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ==================== ЦЕНЫ ==================== *@
+<section class="prices" id="prices">
+    <p class="page-kicker">цены</p>
+    <h2 class="section-title">Сколько стоит</h2>
+
+    <p class="section-lead">
+        Цена фиксируется до начала работы. Предоплата 50%, остаток — после приёмки.
+    </p>
+
+    <div class="price-grid">
+        <article class="price-card reveal">
+            <h3 class="price-name">Визитка</h3>
+            <p class="price-note">Одна страница для услуги или небольшого дела</p>
+            <p class="price-value">15 000 ₽</p>
+            <p class="price-term">5–7 дней</p>
+
+            <ul class="price-list">
+                <li>Одна страница: услуги, цены, контакты</li>
+                <li>Адаптив под телефон и планшет</li>
+                <li>Форма заявки и уведомления</li>
+                <li>Помощь с доменом и хостингом</li>
+                <li>2 недели правок после сдачи</li>
+            </ul>
+
+            <a class="main-button secondary-button" href="/#contact">Обсудить</a>
+        </article>
+
+        <article class="price-card featured reveal reveal-d1">
+            <span class="price-badge">чаще всего</span>
+            <h3 class="price-name">Сайт с каталогом</h3>
+            <p class="price-note">Когда товаров или услуг много</p>
+            <p class="price-value">30 000 ₽</p>
+            <p class="price-term">10–14 дней</p>
+
+            <ul class="price-list">
+                <li>До 5 страниц: главная, каталог, о компании</li>
+                <li>Карточки товаров или услуг с фото и ценами</li>
+                <li>Поиск и фильтры по разделам</li>
+                <li>Форма заявки и уведомления в MAX</li>
+                <li>Панель, где видно заявки</li>
+            </ul>
+
+            <a class="main-button" href="/#contact">Обсудить</a>
+        </article>
+
+        <article class="price-card reveal reveal-d2">
+            <h3 class="price-name">Поддержка</h3>
+            <p class="price-note">Для сайтов, которые уже работают</p>
+            <p class="price-value">3 000 ₽</p>
+            <p class="price-term">в месяц</p>
+
+            <ul class="price-list">
+                <li>Слежу, что сайт открывается</li>
+                <li>Правки текстов и цен</li>
+                <li>Добавление новых блоков</li>
+                <li>Помощь с доменом и почтой</li>
+                <li>Отвечаю в тот же день</li>
+            </ul>
+
+            <a class="main-button secondary-button" href="/#contact">Обсудить</a>
+        </article>
+    </div>
+</section>
+
+@* ==================== ПРИМЕРЫ ==================== *@
+<section class="page-section" id="examples">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">примеры</p>
+            <h2>Как это выглядит</h2>
+            <p>
+                Живой лендинг, демо-сайты и мои работы. Демо — это примеры
+                вёрстки, а не заказы клиентов.
+            </p>
+        </div>
+
+        <div class="sites-example-grid">
+            <a class="feature-card sites-demo-card sites-demo-live reveal" href="/Landing">
+                <span class="sites-demo-label">живой пример</span>
+                <h3>Лендинг для услуг</h3>
+                <p>
+                    Светлая страница с оффером, этапами и калькулятором цены.
+                    Открывается отдельно и работает.
+                </p>
+                <span class="sites-arrow">Открыть /Landing →</span>
+            </a>
+
+            <a class="feature-card sites-demo-card reveal" href="/Demo/Autoservice">
+                <span class="sites-demo-label">демо, не заказ клиента</span>
+                <h3>Автосервис</h3>
+                <p>Тёмный демо-сайт с услугами, ценами и записью.</p>
+                <span class="sites-arrow">Смотреть демо →</span>
+            </a>
+
+            <a class="feature-card sites-demo-card reveal reveal-d1" href="/Demo/Him">
+                <span class="sites-demo-label">демо, не заказ клиента</span>
+                <h3>Поставщик химии</h3>
+                <p>Каталог продукции с разделами и формой заявки.</p>
+                <span class="sites-arrow">Смотреть демо →</span>
+            </a>
+
+            <a class="feature-card sites-demo-card reveal" href="/Demo/Agro">
+                <span class="sites-demo-label">демо, не заказ клиента</span>
+                <h3>Сельхозтехника</h3>
+                <p>Демо для техники и оборудования с карточками моделей.</p>
+                <span class="sites-arrow">Смотреть демо →</span>
+            </a>
+
+            <a class="feature-card sites-demo-card reveal reveal-d1" href="/Demo/Beauty">
+                <span class="sites-demo-label">демо, не заказ клиента</span>
+                <h3>Студия красоты</h3>
+                <p>Светлый демо-сайт с услугами, мастерами и записью.</p>
+                <span class="sites-arrow">Смотреть демо →</span>
+            </a>
+        </div>
+
+        <div class="sites-industry-links">
+            <p class="page-kicker">отраслевые страницы</p>
+            <div class="chip-row">
+                <a class="chip" href="/SaitDlyaAvtoservisa">Автосервис</a>
+                <a class="chip" href="/SaitDlyaHimii">Поставщик химии</a>
+                <a class="chip" href="/SaitDlyaSelhoztehniki">Сельхозтехника</a>
+                <a class="chip" href="/SaitDlyaKrasoty">Салон красоты</a>
+            </div>
+        </div>
+
+        <div class="sites-shots">
+            <figure class="sites-shot reveal">
+                <img src="~/images/works/site-bulia.png"
+                     width="900" height="506"
+                     loading="lazy"
+                     alt="Главная страница сайта-портфолио с крупным заголовком и примерами работ" />
+                <figcaption>Сайт-портфолио: структура, проекты и форма заявки.</figcaption>
+            </figure>
+
+            <figure class="sites-shot reveal reveal-d1">
+                <img src="~/images/works/1-lending.png"
+                     width="900" height="506"
+                     loading="lazy"
+                     alt="Светлый лендинг с крупным заголовком и блоком услуг" />
+                <figcaption>Лендинг под услугу: оффер, преимущества и призыв к действию.</figcaption>
+            </figure>
+
+            <figure class="sites-shot reveal reveal-d2">
+                <img src="~/images/works/form-site.png"
+                     width="900" height="630"
+                     loading="lazy"
+                     alt="Страница сайта с формой заявки и полями ввода" />
+                <figcaption>Форма заявки: понятные поля, проверка и уведомление о новой заявке.</figcaption>
+            </figure>
+        </div>
+
+        <p class="page-footnote">
+            Скриншоты — мои работы и демо. Чужие изображения не использую.
+        </p>
+    </div>
+</section>
+
+@* ==================== КАК ПРОХОДИТ РАБОТА ==================== *@
+<section class="page-section" id="process">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">как проходит работа</p>
+            <h2>Четыре шага без сюрпризов</h2>
+            <p>Показываю промежуточные результаты, чтобы не пришлось переделывать всё в конце.</p>
+        </div>
+
+        <div class="step-list sites-steps">
+            <article class="step-card reveal">
+                <p class="page-kicker">01 / обсуждение</p>
+                <h3>Обсуждение</h3>
+                <p>Созваниваемся или переписываемся: что нужно, для кого, какие сроки и материалы уже есть.</p>
+            </article>
+
+            <article class="step-card reveal reveal-d1">
+                <p class="page-kicker">02 / фиксация</p>
+                <h3>Объём и цена</h3>
+                <p>Фиксируем состав страниц, функции и сумму. Предоплата 50%, дальше работаю по плану.</p>
+            </article>
+
+            <article class="step-card reveal">
+                <p class="page-kicker">03 / разработка</p>
+                <h3>Разработка</h3>
+                <p>Показываю промежуточные версии: структуру, дизайн, готовые блоки. Правки вносим по ходу.</p>
+            </article>
+
+            <article class="step-card reveal reveal-d1">
+                <p class="page-kicker">04 / запуск</p>
+                <h3>Запуск и правки</h3>
+                <p>Проверяю формы и мобильную версию, помогаю с доменом и хостингом. Две недели правок после сдачи.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ==================== ЧТО ВНУТРИ ==================== *@
+<section class="page-section" id="inside">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">что внутри</p>
+            <h2>Технологии и функции</h2>
+            <p>Без скрытых конструкторов и ежемесячной аренды сайта. Всё работает на вашем хостинге.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card reveal">
+                <h3>ASP.NET Core и C#</h3>
+                <p>Серверная часть на современном стеке .NET. Код понятный, его можно передать другому разработчику.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d1">
+                <h3>SQL Server</h3>
+                <p>База для заявок, товаров или услуг. Без внешних сервисов, которые могут закрыться.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d2">
+                <h3>HTML, CSS и JavaScript</h3>
+                <p>Вёрстка вручную, адаптив под телефон, планшет и десктоп. Без тяжёлых шаблонов.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <h3>Форма заявки</h3>
+                <p>Понятные поля, проверка данных и защита от спама. Заявка сохраняется в базу.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d1">
+                <h3>Уведомления в MAX</h3>
+                <p>Новая заявка приходит в мессенджер. Если мессенджер недоступен, заявка всё равно остаётся в базе.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d2">
+                <h3>Панель заявок</h3>
+                <p>Отдельная закрытая страница: видно заявки, можно отметить обработанные.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <h3>SEO-основа</h3>
+                <p>Заголовки, описания, canonical, sitemap и robots.txt. Без обещаний первых мест в поиске.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-d1">
+                <h3>Скорость</h3>
+                <p>Лёгкие страницы без лишних библиотек. Изображения сжимаю, скрипты подключаю только нужные.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ==================== FAQ ==================== *@
+<section class="page-section" id="faq">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">вопросы</p>
+            <h2>Частые вопросы</h2>
+            <p>Если чего-то не хватает — спросите в Telegram или через форму.</p>
+        </div>
+
+        <div class="sites-faq">
+            @foreach (var item in Model.Faq)
+            {
+                <details class="sites-faq-item reveal">
+                    <summary>@item.Question</summary>
+                    <p>@item.Answer</p>
+                </details>
+            }
+        </div>
+    </div>
+</section>
+
+@* ==================== CTA ==================== *@
+<section class="page-section">
+    <div class="container">
+        <div class="page-cta reveal">
+            <div>
+                <p class="page-kicker">следующий шаг</p>
+                <h2>Расскажите о задаче</h2>
+                <p>Отвечу, предложу формат и назову точную цену. Без обязательств.</p>
+            </div>
+
+            <div class="page-cta-actions">
+                <a class="main-button" href="/#contact">Обсудить сайт</a>
+                <a class="main-button secondary-button"
+                   href="@telegramUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Написать в Telegram
+                </a>
+            </div>
+        </div>
+
+        <nav class="sites-also" aria-label="Смотрите также">
+            <span>Смотрите также</span>
+            <a href="/AI">AI-решения</a>
+            <a href="/Portfolio">Портфолио</a>
+            <a href="/#contact">Контакты</a>
+        </nav>
+    </div>
+</section>

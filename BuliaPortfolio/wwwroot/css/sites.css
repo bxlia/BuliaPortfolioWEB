@@ -1,0 +1,363 @@
+/* ==========================================================
+   Страница /Sites — только её специфика.
+   Общие блоки (hero, секции, сетки, цены, шаги) — в pages.css
+   и offer.css, здесь не дублируются.
+   ========================================================== */
+
+/* ---------- Мини-превью в первом экране ---------- */
+.sites-preview {
+    min-height: 360px;
+}
+
+.sites-preview-window {
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--bg-soft);
+    box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+}
+
+.sites-preview-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.sites-preview-bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    flex: 0 0 auto;
+}
+
+.sites-preview-bar span {
+    margin-left: auto;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+
+.sites-preview-body {
+    padding: clamp(16px, 2.4vw, 24px);
+}
+
+.sites-preview-kicker {
+    color: var(--accent-soft);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.sites-preview-heading {
+    margin: 8px 0 16px;
+    color: var(--text);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.sites-preview-line {
+    display: block;
+    height: 8px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background: rgba(245, 245, 245, 0.12);
+}
+
+.sites-preview-line.w-80 { width: 80%; }
+.sites-preview-line.w-70 { width: 70%; }
+.sites-preview-line.w-60 { width: 60%; }
+.sites-preview-line.w-50 { width: 50%; }
+
+.sites-preview-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.sites-preview-cards span {
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+}
+
+.sites-preview-cards span:first-child {
+    border-color: rgba(255, 106, 26, 0.4);
+    background: linear-gradient(160deg, rgba(255, 106, 26, 0.18), rgba(255, 106, 26, 0.04));
+}
+
+.sites-preview-phone {
+    position: absolute;
+    right: clamp(12px, 3vw, 26px);
+    bottom: clamp(12px, 3vw, 26px);
+    width: 132px;
+    padding: 14px 12px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 22px;
+    background: var(--deep);
+    box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.95);
+}
+
+.sites-preview-notch {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 14px;
+    border-radius: 999px;
+    background: var(--line-strong);
+}
+
+.sites-preview-phone-card {
+    height: 38px;
+    margin-top: 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-2);
+}
+
+.sites-preview-phone-card.short {
+    height: 26px;
+}
+
+/* ---------- Примеры ---------- */
+.sites-example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.sites-demo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.sites-demo-card h3 {
+    margin-bottom: 8px;
+}
+
+.sites-demo-card .sites-arrow {
+    margin-top: auto;
+}
+
+.sites-demo-label {
+    align-self: flex-start;
+    display: inline-flex;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.sites-demo-live .sites-demo-label {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+}
+
+.sites-arrow {
+    display: inline-block;
+    padding-top: 16px;
+    color: var(--accent-soft);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.sites-demo-card:hover .sites-arrow {
+    color: var(--text);
+}
+
+/* Отраслевые ссылки */
+.sites-industry-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: clamp(28px, 4vw, 44px);
+}
+
+.sites-industry-links .chip {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.sites-industry-links .chip:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+}
+
+/* Скриншоты */
+.sites-shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+    margin-top: clamp(28px, 4vw, 44px);
+}
+
+.sites-shot {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.sites-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sites-shot figcaption {
+    padding: 12px 16px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ---------- Шаги: 2×2 на десктопе ---------- */
+.sites-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 40px);
+}
+
+/* ---------- FAQ ---------- */
+.sites-faq {
+    display: grid;
+    gap: 10px;
+    max-width: 860px;
+}
+
+.sites-faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.sites-faq-item:hover,
+.sites-faq-item[open] {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+}
+
+.sites-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+}
+
+.sites-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.sites-faq-item summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 20px;
+    line-height: 1;
+}
+
+.sites-faq-item[open] summary::after {
+    content: "−";
+}
+
+.sites-faq-item p {
+    margin: 0;
+    padding: 0 20px 18px;
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.65;
+}
+
+/* ---------- Смотрите также ---------- */
+.sites-also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: clamp(24px, 3vw, 36px);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.sites-also span {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.sites-also a {
+    padding-bottom: 1px;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sites-also a:hover,
+.sites-also a:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-soft);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 720px) {
+    .sites-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .sites-preview-phone {
+        width: 112px;
+    }
+
+    .sites-preview-cards span {
+        height: 36px;
+    }
+
+    .sites-faq-item summary {
+        padding: 15px 16px;
+        font-size: 15.5px;
+    }
+
+    .sites-faq-item p {
+        padding: 0 16px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sites-faq-item,
+    .sites-also a {
+        transition: none;
+    }
+}
