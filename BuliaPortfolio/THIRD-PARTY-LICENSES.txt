@@ -1,0 +1,45 @@
+THIRD-PARTY LICENSES
+Bulynx / BuliaPortfolio
+Обновлено: 6 декабря 2026
+
+Все сторонние файлы подключены локально. Внешних CDN нет.
+
+1. Inter
+   Версия: 4.x (variable, woff2)
+   Лицензия: SIL Open Font License 1.1 (OFL-1.1)
+   Файлы: wwwroot/fonts/inter-cyrillic-wght-normal.woff2,
+          wwwroot/fonts/inter-latin-wght-normal.woff2
+   Источник: https://github.com/rsms/inter
+   Условия: шрифт можно использовать и встраивать, в том числе в коммерческих
+   проектах. Перепродавать сам шрифт нельзя. При распространении сохраняется
+   уведомление об авторских правах и лицензии.
+
+2. jQuery
+   Версия: 3.7.1
+   Лицензия: MIT
+   Файлы: wwwroot/lib/jquery/**
+   Источник: https://jquery.com/
+   Условия: разрешено использовать, копировать, изменять и распространять
+   с сохранением текста лицензии.
+
+3. jQuery Validation
+   Версия: 1.21.0
+   Лицензия: MIT
+   Файлы: wwwroot/lib/jquery-validation/**
+   Источник: https://jqueryvalidation.org/
+   Условия: разрешено использовать, копировать, изменять и распространять
+   с сохранением текста лицензии.
+
+4. jQuery Validation Unobtrusive
+   Версия: 4.0.0
+   Лицензия: Apache License 2.0
+   Файлы: wwwroot/lib/jquery-validation-unobtrusive/**
+   Источник: https://github.com/aspnet/jquery-validation-unobtrusive
+   Условия: разрешено использовать, изменять и распространять, в том числе
+   в коммерческих проектах, с сохранением уведомления и текста лицензии.
+
+Полные тексты лицензий лежат рядом с библиотеками:
+- wwwroot/lib/jquery/LICENSE.txt
+- wwwroot/lib/jquery-validation/LICENSE.md
+- wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt
+- текст OFL для Inter: https://openfontlicense.org/open-font-license-official-text/
