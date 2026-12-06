@@ -34,7 +34,7 @@
     padding: 28px 24px 26px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008));
+    background: linear-gradient(180deg, var(--white-035), var(--white-008));
     transition: transform 0.3s var(--ease), border-color 0.25s ease, background 0.25s ease;
 }
 
@@ -43,7 +43,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(420px 200px at 50% -10%, rgba(255, 106, 26, 0.14), transparent 70%);
+    background: radial-gradient(420px 200px at 50% -10%, var(--accent-14), transparent 70%);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
@@ -59,9 +59,9 @@
 }
 
 .price-card.featured {
-    border-color: rgba(255, 106, 26, 0.55);
-    background: linear-gradient(180deg, rgba(245, 245, 245, 0.06), rgba(245, 245, 245, 0.015));
-    box-shadow: 0 30px 60px -46px rgba(255, 106, 26, 0.9);
+    border-color: var(--accent-55);
+    background: linear-gradient(180deg, var(--text-06), var(--text-015));
+    box-shadow: 0 30px 60px -46px var(--accent-90);
 }
 
 .price-badge {
@@ -199,7 +199,7 @@
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.006));
+    background: linear-gradient(180deg, var(--white-03), var(--white-006));
     color: inherit;
     text-decoration: none;
     transition: transform 0.3s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
@@ -209,7 +209,7 @@
     transform: translateY(-5px);
     border-color: var(--line-strong);
     color: inherit;
-    box-shadow: 0 34px 60px -46px #000;
+    box-shadow: 0 34px 60px -46px var(--black);
 }
 
 .demo-card:first-child {
@@ -232,7 +232,7 @@
     gap: 6px;
     padding: 9px 13px;
     border-bottom: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.025);
+    background: var(--white-025);
 }
 
 .demo-browser-bar i {
@@ -243,15 +243,15 @@
 }
 
 .demo-browser-bar i:first-child {
-    background: #ff5f57;
+    background: var(--red);
 }
 
 .demo-browser-bar i:nth-child(2) {
-    background: #febc2e;
+    background: var(--accent);
 }
 
 .demo-browser-bar i:nth-child(3) {
-    background: #28c840;
+    background: var(--green);
 }
 
 .demo-browser-bar em {
@@ -295,7 +295,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(35, 37, 41, 0.3), rgba(38, 40, 44, 0.9));
+    background: linear-gradient(180deg, var(--graphite-30), var(--bg-soft-90));
 }
 
 .demo-shot.auto {
@@ -312,9 +312,9 @@
 
 .demo-shot.beauty {
     background:
-        radial-gradient(75% 90% at 82% 8%, rgba(240, 195, 172, 0.92) 0%, transparent 58%),
-        radial-gradient(60% 80% at 12% 92%, rgba(105, 54, 63, 0.95) 0%, transparent 62%),
-        linear-gradient(140deg, #c88374 0%, #8f5149 48%, #33222a 100%);
+        radial-gradient(75% 90% at 82% 8%, var(--text-90) 0%, transparent 58%),
+        radial-gradient(60% 80% at 12% 92%, var(--bg-soft-95) 0%, transparent 62%),
+        linear-gradient(140deg, var(--muted) 0%, var(--red) 48%, var(--bg-soft) 100%);
 }
 
 .demo-shot.beauty::before {
@@ -324,7 +324,7 @@
     top: 50%;
     width: 340px;
     height: 430px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid var(--white-28);
     border-radius: 170px 170px 20px 20px;
     transform: translate(-50%, -50%);
     pointer-events: none;
@@ -334,7 +334,7 @@
     position: absolute;
     right: 28px;
     top: 50%;
-    color: rgba(255, 255, 255, 0.16);
+    color: var(--white-16);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 62px;
     font-style: italic;
@@ -355,10 +355,10 @@
     justify-self: start;
     margin-bottom: 2px;
     padding: 4px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid var(--white-28);
     border-radius: 999px;
-    background: rgba(35, 37, 41, 0.5);
-    color: #ffffff;
+    background: var(--graphite-50);
+    color: var(--text);
     font-family: var(--mono);
     font-size: 10px;
     letter-spacing: 0.14em;
@@ -367,12 +367,12 @@
 }
 
 .demo-shot-ui b {
-    color: #ffffff;
+    color: var(--text);
     font-size: 19px;
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.15;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 2px 18px var(--black-70);
 }
 
 .demo-card:first-child .demo-shot-ui b {
@@ -388,7 +388,7 @@
     width: 62%;
     height: 5px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.32);
+    background: var(--white-32);
 }
 
 .demo-shot-line.short {
@@ -399,7 +399,7 @@
     width: 96px;
     height: 20px;
     margin-top: 4px;
-    background: rgba(255, 255, 255, 0.85);
+    background: var(--white-85);
 }
 
 .demo-body {
@@ -453,7 +453,7 @@
     padding: 13px 16px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
-    background: rgba(245, 245, 245, 0.05);
+    background: var(--text-05);
     color: var(--text);
     font-size: 15px;
     font-weight: 600;
@@ -463,8 +463,8 @@
 
 .messenger-button:hover {
     transform: translateX(3px);
-    border-color: rgba(255, 106, 26, 0.55);
-    background: rgba(255, 106, 26, 0.08);
+    border-color: var(--accent-55);
+    background: var(--accent-08);
     color: var(--text);
 }
 
@@ -477,12 +477,12 @@
 
 .messenger-button.max .dot {
     background: var(--accent);
-    box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.18);
+    box-shadow: 0 0 0 3px var(--accent-18);
 }
 
 .messenger-button.telegram .dot {
     background: var(--blue);
-    box-shadow: 0 0 0 3px rgba(41, 169, 235, 0.18);
+    box-shadow: 0 0 0 3px var(--accent-18);
 }
 
 .messenger-button small {
@@ -532,7 +532,7 @@
     padding: 11px 18px;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: rgba(35, 37, 41, 0.4);
+    background: var(--graphite-40);
     color: var(--text);
     font-size: 14px;
     cursor: pointer;
@@ -542,7 +542,7 @@
 .quiz-option:hover {
     transform: translateY(-1px);
     border-color: var(--line-strong);
-    background: rgba(245, 245, 245, 0.07);
+    background: var(--text-07);
 }
 
 .quiz-option.is-active {
@@ -555,9 +555,9 @@
 .quiz-result {
     margin-top: 22px;
     padding: clamp(20px, 3vw, 26px);
-    border: 1px solid rgba(255, 106, 26, 0.35);
+    border: 1px solid var(--accent-35);
     border-radius: var(--radius);
-    background: linear-gradient(140deg, rgba(255, 106, 26, 0.12), rgba(154, 160, 170, 0.05));
+    background: linear-gradient(140deg, var(--accent-12), var(--violet-05));
 }
 
 .quiz-result[hidden] {
@@ -645,9 +645,9 @@
 .case-total {
     margin-top: 34px;
     padding: 26px;
-    border: 1px solid rgba(255, 106, 26, 0.3);
+    border: 1px solid var(--accent-30);
     border-radius: var(--radius);
-    background: linear-gradient(140deg, rgba(255, 106, 26, 0.1), rgba(154, 160, 170, 0.04));
+    background: linear-gradient(140deg, var(--accent-10), var(--violet-04));
 }
 
 @media (max-width: 980px) {

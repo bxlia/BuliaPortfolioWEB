@@ -82,9 +82,9 @@
     border: 1px solid var(--line);
     border-radius: calc(var(--radius) + 6px);
     background:
-        radial-gradient(420px 260px at 80% 0%, rgba(255, 106, 26, 0.16), transparent 72%),
+        radial-gradient(420px 260px at 80% 0%, var(--accent-16), transparent 72%),
         linear-gradient(160deg, var(--panel-2), var(--panel));
-    box-shadow: 0 40px 90px -60px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 40px 90px -60px var(--black-90);
 }
 
 .page-hero-visual::after {
@@ -93,11 +93,11 @@
     inset: 0;
     border-radius: inherit;
     background-image:
-        linear-gradient(rgba(245, 245, 245, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 245, 245, 0.05) 1px, transparent 1px);
+        linear-gradient(var(--text-05) 1px, transparent 1px),
+        linear-gradient(90deg, var(--text-05) 1px, transparent 1px);
     background-size: 36px 36px;
-    mask-image: radial-gradient(circle at 60% 40%, #000, transparent 78%);
-    -webkit-mask-image: radial-gradient(circle at 60% 40%, #000, transparent 78%);
+    mask-image: radial-gradient(circle at 60% 40%, var(--black), transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 60% 40%, var(--black), transparent 78%);
     pointer-events: none;
 }
 
@@ -164,7 +164,7 @@
 }
 
 .chip.is-accent {
-    border-color: rgba(255, 106, 26, 0.42);
+    border-color: var(--accent-42);
     color: var(--text);
 }
 
@@ -189,7 +189,7 @@
 .bento-card:hover {
     transform: translateY(-4px);
     border-color: var(--line-strong);
-    background: linear-gradient(180deg, var(--surface-2), rgba(245, 245, 245, 0.04));
+    background: linear-gradient(180deg, var(--surface-2), var(--text-04));
 }
 
 .bento-card.wide {
@@ -268,7 +268,7 @@
     height: 7px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 4px rgba(255, 106, 26, 0.16);
+    box-shadow: 0 0 0 4px var(--accent-16);
 }
 
 .step-card h3 {
@@ -329,7 +329,7 @@
     border: 1px solid var(--line-strong);
     border-radius: calc(var(--radius) + 8px);
     background:
-        radial-gradient(480px 300px at 88% 0%, rgba(255, 106, 26, 0.18), transparent 72%),
+        radial-gradient(480px 300px at 88% 0%, var(--accent-18), transparent 72%),
         linear-gradient(150deg, var(--panel-2), var(--panel));
 }
 
