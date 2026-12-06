@@ -1,0 +1,159 @@
+@page "/Works"
+@model WorksModel
+
+@{
+    ViewData["Title"] = "Работы — сайты, Telegram-боты и ИИ-решения | Bulynx";
+    ViewData["Description"] = "Работы Bulynx: сайты для малого бизнеса, Telegram-боты и ИИ-решения. Что было нужно, что сделал и как посмотреть результат.";
+    ViewData["CanonicalPath"] = "/Works";
+}
+
+@section Head {
+    <script type="application/ld+json">@Html.Raw(Model.JsonLd)</script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portfolio.css" asp-append-version="true" />
+}
+
+@* ==================== ПЕРВЫЙ ЭКРАН: КОРОТКО ОБО МНЕ ==================== *@
+<section class="page-hero">
+    <div class="container page-hero-grid">
+        <div>
+            <p class="page-kicker">работы</p>
+            <h1 class="page-title">Сайты, Telegram-боты и <em>ИИ-решения</em></h1>
+            <p class="page-lead">
+                Меня зовут Булат. Делаю сайты для малого бизнеса, Telegram-ботов
+                и небольшие ИИ-решения. Работаю сам: обсуждаю задачу, показываю
+                этапы и отдаю все файлы. Ниже — работы по направлениям.
+            </p>
+
+            <div class="page-actions">
+                <a class="main-button" href="/#contact">Обсудить задачу</a>
+                <a class="main-button secondary-button" href="/#prices">Посмотреть цены</a>
+            </div>
+        </div>
+
+        <div class="page-hero-visual portfolio-hero-visual" aria-hidden="true">
+            <div class="portfolio-board">
+                <div class="portfolio-board-head">
+                    <span>направления</span>
+                    <b>3</b>
+                </div>
+
+                <ul class="portfolio-board-list">
+                    <li><span>сайты</span><b>@Model.SiteWorks.Count()</b></li>
+                    <li><span>Telegram-боты</span><b>@Model.BotWorks.Count()</b></li>
+                    <li><span>ИИ-решения</span><b>@Model.AiWorks.Count()</b></li>
+                </ul>
+
+                <div class="portfolio-board-foot">
+                    <span>формат</span>
+                    <b>работаю сам</b>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ==================== САЙТЫ ==================== *@
+<section class="page-section" id="works">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">01 / сайты</p>
+            <h2>Сайты для малого бизнеса</h2>
+            <p>
+                Визитки, лендинги и небольшие каталоги. Ниже — демо-сайты
+                и проекты, которые можно открыть.
+            </p>
+        </div>
+
+        <div class="portfolio-grid">
+            @foreach (var item in Model.SiteWorks)
+            {
+                <partial name="_WorkCard" model="item" />
+            }
+        </div>
+    </div>
+</section>
+
+@* ==================== TELEGRAM-БОТЫ ==================== *@
+<section class="page-section" id="bots">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">02 / Telegram-боты</p>
+            <h2>Боты для заявок и общения</h2>
+            <p>
+                Бот принимает заявку, задаёт вопросы и присылает её вам.
+                Подходит, когда клиенту проще написать в мессенджер, чем звонить.
+            </p>
+        </div>
+
+        <div class="portfolio-grid">
+            @foreach (var item in Model.BotWorks)
+            {
+                <partial name="_WorkCard" model="item" />
+            }
+        </div>
+    </div>
+</section>
+
+@* ==================== ИИ-РЕШЕНИЯ ==================== *@
+<section class="page-section" id="ai">
+    <div class="container">
+        <div class="page-section-head">
+            <p class="page-kicker">03 / ИИ-решения</p>
+            <h2>Помощники и автоматизация</h2>
+            <p>
+                Небольшие ИИ-решения: ответы на частые вопросы, подсказки
+                и передача заявок в CRM или мессенджер.
+            </p>
+        </div>
+
+        <div class="portfolio-grid">
+            @foreach (var item in Model.AiWorks)
+            {
+                <partial name="_WorkCard" model="item" />
+            }
+        </div>
+    </div>
+</section>
+
+@if (Model.OtherWorks.Any())
+{
+    <section class="page-section" id="other">
+        <div class="container">
+            <div class="page-section-head">
+                <p class="page-kicker">ещё</p>
+                <h2>Другие работы</h2>
+                <p>Программы и учебные проекты, которые не относятся к трём направлениям выше.</p>
+            </div>
+
+            <div class="portfolio-grid">
+                @foreach (var item in Model.OtherWorks)
+                {
+                    <partial name="_WorkCard" model="item" />
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@* ==================== CTA ==================== *@
+<section class="page-section" id="contact">
+    <div class="container">
+        <div class="page-cta portfolio-cta">
+            <div>
+                <p class="page-kicker">следующий шаг</p>
+                <h2>Нужен похожий проект?</h2>
+                <p>
+                    Расскажите задачу — предложу решение, цену и срок.
+                    Если можно сделать дешевле, скажу об этом сразу.
+                </p>
+            </div>
+
+            <div class="page-cta-actions">
+                <a class="main-button" href="/#contact">Обсудить проект</a>
+            </div>
+        </div>
+    </div>
+</section>

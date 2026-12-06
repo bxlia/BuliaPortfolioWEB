@@ -1,0 +1,78 @@
+@model WorkItem
+
+@{
+    var firstLetter = string.IsNullOrWhiteSpace(Model.Title)
+        ? "?"
+        : Model.Title.Trim().Substring(0, 1);
+
+    var kind = Model.GroupKey switch
+    {
+        "sites" => "сайт",
+        "bots" => "Telegram-бот",
+        "ai" => "ИИ-решение",
+        _ => "другое"
+    };
+}
+
+<article class="project-card portfolio-card">
+    <div class="project-media portfolio-media">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img class="project-image"
+                 src="@Model.ImageUrl"
+                 alt="@Model.ImageAlt"
+                 loading="lazy"
+                 decoding="async" />
+        }
+        else
+        {
+            <div class="project-placeholder" aria-hidden="true">@firstLetter</div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.StatusLabel))
+        {
+            <span class="portfolio-status is-@Model.StatusKind">@Model.StatusLabel</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.MediaNote))
+        {
+            <span class="portfolio-media-note">@Model.MediaNote</span>
+        }
+    </div>
+
+    <div class="project-body portfolio-body">
+        <div class="portfolio-card-top">
+            <span class="portfolio-kind">@kind</span>
+        </div>
+
+        <h3 class="project-title">@Model.Title</h3>
+        <p class="project-short">@Model.Short</p>
+
+        @if (Model.Tags.Length > 0)
+        {
+            <ul class="tag-list">
+                @foreach (var tag in Model.Tags)
+                {
+                    <li class="tag">@tag</li>
+                }
+            </ul>
+        }
+
+        <div class="project-buttons portfolio-buttons">
+            @if (!string.IsNullOrWhiteSpace(Model.LinkUrl))
+            {
+                <a class="main-button" href="@Model.LinkUrl">@Model.LinkLabel</a>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.GitHubUrl))
+            {
+                <a class="main-button secondary-button"
+                   href="@Model.GitHubUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Код на GitHub
+                </a>
+            }
+        </div>
+    </div>
+</article>

@@ -6,7 +6,7 @@
     @{
         var pageTitle = ViewData["Title"] as string ?? "Сайты для бизнеса";
         var pageDescription = ViewData["Description"] as string
-            ?? "Портфолио bulynx: сайты-визитки, лендинги и каталоги на чистом коде. Примеры, цены и сроки.";
+            ?? "Сайты для малого бизнеса под ключ: визитка, лендинг или каталог. Цены, сроки и примеры работ.";
         var robots = ViewData["Robots"] as string ?? "index, follow";
         var baseUrl = $"{ViewContext.HttpContext.Request.Scheme}://{ViewContext.HttpContext.Request.Host}";
         var canonicalPath = ViewData["CanonicalPath"] as string ?? ViewContext.HttpContext.Request.Path.Value ?? "/";
@@ -24,7 +24,7 @@
     <link rel="canonical" href="@canonicalUrl" />
     <meta name="theme-color" content="#232529" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="bulynx" />
+    <meta property="og:site_name" content="Bulynx" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content="@pageTitle" />
     <meta property="og:description" content="@pageDescription" />
@@ -32,7 +32,7 @@
     <meta property="og:image" content="@ogImageUrl" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="bulynx — сайты для бизнеса" />
+    <meta property="og:image:alt" content="Bulynx — сайты для бизнеса" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@pageTitle" />
     <meta name="twitter:description" content="@pageDescription" />
@@ -73,7 +73,7 @@
 
     <header class="site-header">
         <div class="container site-header-inner">
-            <a class="navbar-brand" asp-area="" asp-page="/Index"><img class="brand-logo brand-logo-dark" src="~/images/bulynx/bulynx-lockup-dark.png" alt="bulynx" width="89" height="30" /><img class="brand-logo brand-logo-light" src="~/images/bulynx/bulynx-lockup-light.png" alt="" aria-hidden="true" width="89" height="30" /></a>
+            <a class="navbar-brand" asp-area="" asp-page="/Index"><img class="brand-logo brand-logo-dark" src="~/images/bulynx/bulynx-lockup-dark.png" alt="Bulynx" width="89" height="30" /><img class="brand-logo brand-logo-light" src="~/images/bulynx/bulynx-lockup-light.png" alt="" aria-hidden="true" width="89" height="30" /></a>
 
             <button class="menu-toggle"
                     type="button"
@@ -85,16 +85,12 @@
 
             <div class="site-menu" id="siteNav">
                 <ul class="site-nav">
-                    <li><a class="nav-link" href="/#about">Обо мне</a></li>
-                    <li><a class="nav-link" href="/#skills">Навыки</a></li>
-                    <li><a class="nav-link" href="/#projects">Проекты</a></li>
-                    <li><a class="nav-link" asp-page="/Portfolio">Портфолио</a></li>
+                    <li><a class="nav-link" asp-page="/Works">Работы</a></li>
                     <li><a class="nav-link" asp-page="/Sites">Сайты</a></li>
-                    <li><a class="nav-link" asp-page="/Ai">ИИ-боты</a></li>
+                    <li><a class="nav-link" asp-page="/Ai">Telegram-боты</a></li>
                     <li><a class="nav-link" href="/#prices">Цены</a></li>
-                    <li><a class="nav-link" href="/#demos">Демо</a></li>
-                    <li><a class="nav-link" asp-page="/Games">Игры</a></li>
-                    <li><a class="nav-link" asp-page="/Case">Кейс</a></li>
+                    <li><a class="nav-link" href="/#process">Как работаю</a></li>
+                    <li><a class="nav-link" href="/#faq">Вопросы</a></li>
                     <li><a class="nav-link" href="/#contact">Контакты</a></li>
                 </ul>
 
@@ -111,24 +107,22 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <a class="navbar-brand" asp-area="" asp-page="/Index"><img class="brand-logo brand-logo-dark" src="~/images/bulynx/bulynx-lockup-dark.png" alt="bulynx" width="89" height="30" /><img class="brand-logo brand-logo-light" src="~/images/bulynx/bulynx-lockup-light.png" alt="" aria-hidden="true" width="89" height="30" /></a>
+                    <a class="navbar-brand" asp-area="" asp-page="/Index"><img class="brand-logo brand-logo-dark" src="~/images/bulynx/bulynx-lockup-dark.png" alt="Bulynx" width="89" height="30" /><img class="brand-logo brand-logo-light" src="~/images/bulynx/bulynx-lockup-light.png" alt="" aria-hidden="true" width="89" height="30" /></a>
                     <p>
-                        Сайты и программы под задачу: ASP.NET Core, C#, SQL Server.
+                        Сайты, Telegram-боты и ИИ-решения для малого бизнеса.
                         Делаю вручную, показываю по этапам, отдаю все файлы.
                     </p>
                 </div>
 
                 <nav class="footer-col" aria-label="Разделы сайта">
                     <p class="footer-title">разделы</p>
+                    <a asp-page="/Works">Работы</a>
                     <a asp-page="/Sites">Сайты</a>
-                    <a asp-page="/Ai">ИИ-боты</a>
-                    <a href="/#projects">Проекты</a>
-                    <a asp-page="/Portfolio">Портфолио</a>
+                    <a asp-page="/Ai">Telegram-боты</a>
                     <a href="/#prices">Цены</a>
-                    <a href="/#demos">Демо</a>
-                    <a asp-page="/Games">Игры</a>
-                    <a asp-page="/Destroyer">Destroyer</a>
-                    <a asp-page="/Case">Кейс</a>
+                    <a href="/#process">Как работаю</a>
+                    <a href="/#faq">Вопросы</a>
+                    <a href="/#contact">Контакты</a>
                 </nav>
 
                 <nav class="footer-col" aria-label="Отраслевые страницы">
@@ -142,13 +136,14 @@
                 <nav class="footer-col" aria-label="Связь">
                     <p class="footer-title">связь</p>
                     <a href="https://t.me/Bulia4" target="_blank" rel="noopener noreferrer">Telegram</a>
+                    <a href="@SiteInfo.MaxUrl" target="_blank" rel="noopener noreferrer">MAX</a>
                     <a href="https://github.com/bxlia" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="https://www.fl.ru/users/bxlia82/portfolio/" target="_blank" rel="noopener noreferrer">FL.ru</a>
                 </nav>
             </div>
 
             <div class="footer-bottom">
-                <p>© 2026 bulynx. Сайты и программы.</p>
+                <p>© 2026 Bulynx. Сайты и боты для бизнеса.</p>
                 <p>Сделано вручную на ASP.NET Core</p>
             </div>
         </div>
