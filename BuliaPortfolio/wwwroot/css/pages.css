@@ -532,3 +532,78 @@ html:not(.js) .reveal {
         animation: none !important;
     }
 }
+
+/* ---------- услуги, цены и FAQ на главной ---------- */
+.service-card .service-meta {
+    margin: 14px 0 0;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.price-exclude {
+    margin: 12px 0 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.faq-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: 0 20px;
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 14px 0;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    flex: none;
+    color: var(--accent);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    margin: 0;
+    padding: 0 0 18px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+    .faq-item {
+        padding: 0 16px;
+    }
+
+    .faq-item summary {
+        font-size: 16px;
+    }
+}
