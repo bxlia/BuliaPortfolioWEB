@@ -100,6 +100,10 @@ builder.Services.AddRateLimiter(options =>
 {
 	options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
+	// В разработке лимит выше: браузерные проверки и скриншоты
+	// запрашивают много файлов подряд.
+	var generalLimit = builder.Environment.IsDevelopment() ? 1000 : 60;
+
 	var general = PartitionedRateLimiter.Create<HttpContext, string>(context =>
 	{
 		var client = SpamGuard.GetClientKey(context) ?? "unknown";
@@ -108,7 +112,7 @@ builder.Services.AddRateLimiter(options =>
 			"all:" + client,
 			_ => new FixedWindowRateLimiterOptions
 			{
-				PermitLimit = 60,
+				PermitLimit = generalLimit,
 				Window = TimeSpan.FromMinutes(1),
 				QueueLimit = 0
 			});

@@ -386,8 +386,8 @@ code,
 .menu-toggle {
     display: none;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 46px;
+    height: 46px;
     margin-left: auto;
     padding: 0;
     border: 1px solid var(--line-strong);
@@ -452,10 +452,10 @@ code,
     padding: 13px 24px;
     border: 1px solid transparent;
     border-radius: 999px;
-    background: linear-gradient(120deg, var(--accent-soft), var(--accent));
+    background: var(--accent);
     color: var(--on-accent);
-    font-family: var(--mono);
-    font-size: 14px;
+    font-family: var(--sans);
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.2;
     cursor: pointer;
@@ -1382,7 +1382,7 @@ code,
     background: var(--graphite-55);
     color: var(--text);
     font: inherit;
-    font-size: 15px;
+    font-size: 16px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -1949,7 +1949,8 @@ textarea.field-error {
 
     .site-nav .nav-link {
         padding: 12px 10px;
-        font-size: 15px;
+        min-height: 46px;
+        font-size: 16px;
     }
 
     .header-cta {
@@ -2000,18 +2001,19 @@ textarea.field-error {
         display: flex;
         align-items: center;
         justify-content: center;
+        min-height: 46px;
         padding: 12px;
         border-radius: 11px;
         border: 1px solid var(--line);
         color: var(--text);
-        font-family: var(--mono);
-        font-size: 13.5px;
+        font-family: var(--sans);
+        font-size: 16px;
         font-weight: 600;
     }
 
     .mobile-cta a.primary {
         border-color: transparent;
-        background: linear-gradient(120deg, var(--accent-soft), var(--accent));
+        background: var(--accent);
         color: var(--on-accent);
     }
 

@@ -111,9 +111,23 @@ public class WorksModel : PageModel
     private static IEnumerable<WorkItem> StaticWorks()
     {
         yield return new WorkItem(
+            "Bulynx — этот сайт",
+            "Сайт-портфолио, который вы сейчас смотрите: главная, работы, цены и форма заявки.",
+            "/images/new-orange/works/home-1280.webp",
+            "Скриншот главной страницы Bulynx",
+            "sites",
+            ["ASP.NET Core", "C#", "SQL Server"],
+            "/",
+            "Открыть сайт",
+            null,
+            "мой проект",
+            "demo",
+            "скриншот главной");
+
+        yield return new WorkItem(
             "Сайт автосервиса и шиномонтажа",
             "Демо-сайт: услуги, цены, запись на ремонт и контакты в одном экране.",
-            "/images/demo/auto-hero.jpg",
+            "/images/demo/auto-hero.webp",
             "Скриншот демо-сайта автосервиса",
             "sites",
             ["HTML5", "CSS3", "JavaScript"],
@@ -127,7 +141,7 @@ public class WorksModel : PageModel
         yield return new WorkItem(
             "Сайт поставщика химии",
             "Демо-сайт: каталог продукции, условия поставки и заявка на прайс.",
-            "/images/demo/him-hero.jpg",
+            "/images/demo/him-hero.webp",
             "Скриншот демо-сайта поставщика химии",
             "sites",
             ["HTML5", "CSS3", "JavaScript"],
@@ -141,7 +155,7 @@ public class WorksModel : PageModel
         yield return new WorkItem(
             "Сайт сельхозтехники",
             "Демо-сайт: техника и запчасти, подбор по задаче и заявка на консультацию.",
-            "/images/demo/agro-hero.jpg",
+            "/images/demo/agro-hero.webp",
             "Скриншот демо-сайта сельхозтехники",
             "sites",
             ["HTML5", "CSS3", "JavaScript"],
@@ -155,7 +169,7 @@ public class WorksModel : PageModel
         yield return new WorkItem(
             "Сайт студии красоты",
             "Демо-сайт: услуги и цены, мастера, атмосфера и запись онлайн.",
-            "/images/works/7-beauty-demo.jpg",
+            "/images/works/7-beauty-demo.webp",
             "Скриншот демо-сайта студии красоты",
             "sites",
             ["HTML5", "CSS3", "JavaScript"],
@@ -169,7 +183,7 @@ public class WorksModel : PageModel
         yield return new WorkItem(
             "Telegram-бот для заявок",
             "Бот принимает заявки, задаёт вопросы и передаёт данные владельцу в Telegram.",
-            "/images/works/max-bot.jpg",
+            "/images/works/max-bot.webp",
             "Пример интерфейса Telegram-бота",
             "bots",
             ["Telegram", "API", "C#"],
@@ -183,7 +197,7 @@ public class WorksModel : PageModel
         yield return new WorkItem(
             "ИИ-помощник для бизнеса",
             "Пример интерфейса ИИ-бота: отвечает на вопросы, принимает заявки и передаёт данные в CRM.",
-            "/images/ai/ai-chatbot.png",
+            "/images/ai/ai-chatbot.webp",
             "Пример интерфейса ИИ-бота",
             "ai",
             ["MAX", "Telegram", "API"],
