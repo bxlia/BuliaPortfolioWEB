@@ -217,6 +217,32 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Старые адреса «Портфолио», игры и «Обо мне» ведут на новую вкладку «Работы».
+var legacyRedirects = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+{
+	["/Portfolio"] = "/Works",
+	["/Games"] = "/Works",
+	["/Destroyer"] = "/Works",
+	["/About"] = "/Works"
+};
+
+app.Use(async (context, next) =>
+{
+	if (HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+	{
+		var path = (context.Request.Path.Value ?? string.Empty).TrimEnd('/');
+
+		if (legacyRedirects.TryGetValue(path, out var target))
+		{
+			context.Response.StatusCode = StatusCodes.Status301MovedPermanently;
+			context.Response.Headers.Location = target;
+			return;
+		}
+	}
+
+	await next();
+});
+
 // Регистрация закрыта: посторонним заводить аккаунты не нужно.
 // Вход и админка с заявками остаются доступными по прямой ссылке.
 app.UseWhen(
@@ -264,13 +290,11 @@ app.MapGet("/sitemap.xml", (HttpRequest request) =>
 	string[] paths =
 	[
 		"/",
+		"/Works",
 		"/Sites",
 		"/AI",
-		"/Portfolio",
-		"/Games",
 		"/Landing",
 		"/Case",
-		"/Destroyer",
 		"/SaitDlyaAvtoservisa",
 		"/SaitDlyaHimii",
 		"/SaitDlyaSelhoztehniki",
