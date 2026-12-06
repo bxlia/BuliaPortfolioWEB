@@ -25,7 +25,7 @@
     border: 1px solid var(--line-strong);
     border-radius: 18px;
     background: var(--deep);
-    box-shadow: 0 34px 70px -45px rgba(0, 0, 0, 0.95);
+    box-shadow: 0 34px 70px -45px var(--black-95);
 }
 
 .ai-chat-head {
@@ -44,7 +44,7 @@
     height: 32px;
     border-radius: 50%;
     background: linear-gradient(140deg, var(--accent-soft), var(--accent));
-    box-shadow: inset 0 0 0 2px rgba(35, 37, 41, 0.35);
+    box-shadow: inset 0 0 0 2px var(--graphite-35);
 }
 
 .ai-chat-avatar::after {
@@ -120,7 +120,7 @@
 }
 
 .ai-msg-cta {
-    border: 1px solid rgba(255, 106, 26, 0.45);
+    border: 1px solid var(--accent-45);
     background: transparent;
     color: var(--accent-soft);
     font-family: var(--mono);
@@ -147,7 +147,7 @@
 .ai-service-card:hover {
     transform: translateY(-4px);
     border-color: var(--line-strong);
-    background: linear-gradient(180deg, var(--surface-2), rgba(245, 245, 245, 0.04));
+    background: linear-gradient(180deg, var(--surface-2), var(--text-04));
 }
 
 .ai-service-top {
@@ -219,7 +219,7 @@
     border: 1px solid var(--line);
     border-radius: calc(var(--radius) + 4px);
     background:
-        radial-gradient(400px 220px at 88% 0%, rgba(255, 106, 26, 0.12), transparent 72%),
+        radial-gradient(400px 220px at 88% 0%, var(--accent-12), transparent 72%),
         linear-gradient(160deg, var(--panel-2), var(--panel));
 }
 

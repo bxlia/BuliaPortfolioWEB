@@ -1,10 +1,10 @@
-﻿/* ==========================================================
+/* ==========================================================
    Пример лендинга — светлая тема
    Свои стили для страницы Landing, портфолио они не задевают.
    ========================================================== */
 
 :root {
-    --lp-bg: #ffffff;
+    --lp-bg: var(--text);
     --lp-bg-soft: #f4f7fb;
     --lp-text: #16202e;
     --lp-muted: #5b6b80;
@@ -162,7 +162,7 @@ body {
     border: 1px solid transparent;
     border-radius: 10px;
     background: var(--lp-accent);
-    color: #ffffff;
+    color: var(--text);
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
@@ -171,7 +171,7 @@ body {
 
 .lp-btn:hover {
     background: var(--lp-accent-dark);
-    color: #ffffff;
+    color: var(--text);
     transform: translateY(-2px);
 }
 
@@ -359,7 +359,7 @@ body {
     margin-bottom: 12px;
     border-radius: 50%;
     background: var(--lp-accent);
-    color: #ffffff;
+    color: var(--text);
     font-weight: 700;
 }
 
@@ -410,7 +410,7 @@ body {
     padding: 4px 12px;
     border-radius: 999px;
     background: var(--lp-accent);
-    color: #ffffff;
+    color: var(--text);
     font-size: 12.5px;
     font-weight: 600;
     white-space: nowrap;
@@ -622,7 +622,7 @@ body {
     padding: 26px;
     border: 1px solid var(--lp-border);
     border-radius: var(--lp-radius);
-    background: #fff;
+    background: var(--text);
 }
 
 .lp-cta .lp-btn {
@@ -722,7 +722,7 @@ body {
     padding: 18px;
     border: 1px solid var(--lp-border);
     border-radius: var(--lp-radius);
-    background: #fff;
+    background: var(--text);
 }
 
 .calc-block[hidden] {
@@ -802,7 +802,7 @@ body {
     border: 1px solid var(--lp-border);
     border-radius: var(--lp-radius);
     background: #101a2b;
-    color: #fff;
+    color: var(--text);
 }
 
 .calc-result-label {
@@ -861,7 +861,7 @@ body {
 /* ---------- Светлая шапка: кнопки под тему лендинга ---------- */
 .site-header .menu-toggle {
     border-color: var(--lp-border);
-    background: #ffffff;
+    background: var(--text);
 }
 
 .site-header .menu-toggle span,
@@ -877,12 +877,12 @@ body {
 .site-header .header-cta {
     border-color: var(--lp-accent);
     background: var(--lp-accent);
-    color: #ffffff;
+    color: var(--text);
 }
 
 .site-header .header-cta:hover {
     background: var(--lp-accent-dark, var(--lp-accent));
-    color: #ffffff;
+    color: var(--text);
 }
 
 .site-header .site-menu {

@@ -25,7 +25,7 @@
     border: 1px solid var(--line-strong);
     border-radius: 16px;
     background: var(--deep);
-    box-shadow: 0 34px 70px -45px rgba(0, 0, 0, 0.95);
+    box-shadow: 0 34px 70px -45px var(--black-95);
 }
 
 .portfolio-board-head,
@@ -87,7 +87,7 @@
 
 .portfolio-board-foot {
     border-top: 1px solid var(--line);
-    background: rgba(245, 245, 245, 0.025);
+    background: var(--text-025);
 }
 
 .portfolio-board-foot b {
@@ -198,7 +198,7 @@
 .portfolio-card:hover {
     transform: translateY(-4px);
     border-color: var(--line-strong);
-    background: linear-gradient(180deg, var(--surface-2), rgba(245, 245, 245, 0.04));
+    background: linear-gradient(180deg, var(--surface-2), var(--text-04));
 }
 
 .portfolio-media {
@@ -224,7 +224,7 @@
     padding: 4px 9px;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
-    background: rgba(35, 37, 41, 0.82);
+    background: var(--graphite-82);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     font-family: var(--mono);
@@ -236,18 +236,18 @@
 }
 
 .portfolio-status.is-demo {
-    border-color: rgba(255, 106, 26, 0.52);
+    border-color: var(--accent-52);
     color: var(--accent-soft);
 }
 
 .portfolio-status.is-edu {
-    border-color: rgba(245, 245, 245, 0.3);
+    border-color: var(--text-30);
     color: var(--text);
 }
 
 .portfolio-status.is-dev {
-    border-color: rgba(255, 196, 0, 0.5);
-    color: #ffd166;
+    border-color: var(--accent-50);
+    color: var(--accent-soft);
 }
 
 .portfolio-media-note {
@@ -257,7 +257,7 @@
     z-index: 2;
     padding: 3px 8px;
     border-radius: 6px;
-    background: rgba(35, 37, 41, 0.8);
+    background: var(--graphite-80);
     color: var(--muted);
     font-family: var(--mono);
     font-size: 10px;
@@ -346,7 +346,7 @@
     border: 1px solid var(--line-strong);
     border-radius: calc(var(--radius) + 8px);
     background:
-        radial-gradient(480px 260px at 92% 0%, rgba(255, 106, 26, 0.16), transparent 72%),
+        radial-gradient(480px 260px at 92% 0%, var(--accent-16), transparent 72%),
         linear-gradient(150deg, var(--panel-2), var(--panel));
 }
 
@@ -373,7 +373,7 @@
     padding: 20px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: rgba(35, 37, 41, 0.55);
+    background: var(--graphite-55);
 }
 
 .portfolio-feature-side span {
