@@ -4,70 +4,18 @@
 @using BuliaPortfolio.Services
 
 @{
-    ViewData["Title"] = "Сайт для бизнеса под ключ за 5–7 дней — от 15 000 ₽ | bulynx";
+    ViewData["Title"] = "Сайт для бизнеса под ключ за 5–7 дней — от 15 000 ₽ | Bulynx";
     ViewData["Description"] = "Сайт-визитка за 5–7 дней от 15 000 ₽: вручную, без конструкторов. Адаптив, форма заявки, понятные цены. Смотрите примеры и пишите.";
 
-    // Ссылки на мессенджер с готовым первым сообщением.
-    var quizTgUrl = SiteInfo.TelegramUrl("Здравствуйте! Посчитал цену на сайте — подскажите точнее.");
     var contactTgUrl = SiteInfo.TelegramUrl("Здравствуйте! Пишу с сайта по поводу сайта.");
+    var bestWorks = Model.Projects.Take(3).ToList();
 
-    // Технологии приходят одной строкой через запятую — разбиваем на список.
     var techTags = new Func<Project, List<string>>(project =>
         string.IsNullOrWhiteSpace(project.Technologies)
             ? []
             : project.Technologies
                 .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .ToList());
-
-    // Навыки: простой список технологий без процентов.
-    var skillGroups = new (string Title, string[] Items)[]
-    {
-        ("Backend", ["ASP.NET Core / C#"]),
-        ("Frontend", ["HTML", "CSS", "JavaScript"]),
-        ("Database", ["SQL Server"])
-    };
-
-    var techCount = skillGroups.Sum(group => group.Items.Length);
-}
-
-@section Head {
-    @{
-        var siteUrl = $"{HttpContext.Request.Scheme}://{HttpContext.Request.Host}";
-        var schemaData = new Dictionary<string, object>
-        {
-            ["@context"] = "https://schema.org",
-            ["@type"] = "ProfessionalService",
-            ["name"] = "bulynx — сайты для бизнеса",
-            ["description"] = "Разработка сайтов-визиток, лендингов и каталогов на чистом коде. Адаптив, быстрая загрузка, формы заявок.",
-            ["url"] = siteUrl + "/",
-            ["image"] = siteUrl + "/images/og-preview.jpg",
-            ["priceRange"] = "от 15 000 ₽",
-            ["areaServed"] = "RU",
-            ["sameAs"] = new[] { "https://t.me/Bulia4" },
-            ["makesOffer"] = new object[]
-            {
-                new Dictionary<string, object>
-                {
-                    ["@type"] = "Offer",
-                    ["itemOffered"] = new Dictionary<string, object> { ["@type"] = "Service", ["name"] = "Сайт-визитка" },
-                    ["price"] = "15000",
-                    ["priceCurrency"] = "RUB"
-                },
-                new Dictionary<string, object>
-                {
-                    ["@type"] = "Offer",
-                    ["itemOffered"] = new Dictionary<string, object> { ["@type"] = "Service", ["name"] = "Сайт-каталог" },
-                    ["price"] = "30000",
-                    ["priceCurrency"] = "RUB"
-                }
-            }
-        };
-        var schemaJson = System.Text.Json.JsonSerializer.Serialize(schemaData, new System.Text.Json.JsonSerializerOptions
-        {
-            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-        });
-    }
-    @Html.Raw("<script type=\"application/ld+json\">" + schemaJson + "</script>")
 }
 
 @* ==================== ГЛАВНЫЙ ЭКРАН ==================== *@
@@ -76,44 +24,40 @@
         <div class="hero-copy">
             <p class="hero-label reveal">открыт для новых проектов</p>
 
-            <h1 class="reveal reveal-d1">Делаю <em>сайты</em><br />и программы,<br />которые работают</h1>
+            <h1 class="reveal reveal-d1">Делаю <em>сайты</em> для малого бизнеса</h1>
 
             <p class="hero-text reveal reveal-d2">
-                Сайты с формой заявок и панелью администратора, программы для Windows
-                и базы данных SQL Server. Показываю страницу до того, как она готова,
-                чтобы правки вносились на каждом шаге.
+                Сайт-визитка, лендинг или каталог — вручную, без конструкторов.
+                Показываю этапы и отдаю все файлы. Обычно 5–7 дней.
             </p>
 
             <div class="hero-actions reveal reveal-d3">
-                <a class="main-button" href="#prices">Цены и сроки</a>
-                <a class="main-button secondary-button" href="#demos">Примеры</a>
-                <a class="main-button secondary-button" href="#quiz">Рассчитать цену</a>
+                <a class="main-button" href="#contact">Обсудить проект</a>
+                <a class="main-button secondary-button" href="#prices">Цены и сроки</a>
             </div>
 
             <dl class="hero-stats">
                 <div class="hero-stat reveal">
-                    <dt>проектов</dt>
-                    <dd>@Model.Projects.Count</dd>
+                    <dt>сайт-визитка</dt>
+                    <dd>от 15 000 ₽</dd>
                 </div>
                 <div class="hero-stat reveal reveal-d1">
-                    <dt>технологий</dt>
-                    <dd>@techCount</dd>
+                    <dt>срок</dt>
+                    <dd>5–7 дней</dd>
                 </div>
                 <div class="hero-stat reveal reveal-d2">
-                    <dt>лет в коде</dt>
-                    <dd>3+</dd>
+                    <dt>правки</dt>
+                    <dd>2 недели</dd>
                 </div>
             </dl>
         </div>
 
         @* Макет окна с «сайтом»: показывает, что именно я делаю *@
         <div class="hero-visual reveal reveal-d2" aria-hidden="true">
-            <div class="hv-glow"></div>
-
             <div class="hv-window">
                 <div class="hv-bar">
                     <i></i><i></i><i></i>
-                    <em>bulynx — новый проект</em>
+                    <em>Bulynx — новый проект</em>
                 </div>
 
                 <div class="hv-screen">
@@ -142,230 +86,155 @@
             </div>
 
             <div class="hv-chip hv-chip-2">
-                <b>заявки в MAX</b>
-                <small>форма + панель</small>
+                <b>заявки в Telegram</b>
+                <small>форма + уведомления</small>
             </div>
         </div>
     </div>
 </section>
 
-@* Бегущая строка: технологии и то, что входит в работу *@
-<div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-        <div class="marquee-group">
-            <span>ASP.NET Core</span>
-            <span>C#</span>
-            <span>SQL Server</span>
-            <span>адаптив под телефон</span>
-            <span>форма заявок</span>
-            <span>панель администратора</span>
-            <span>уведомления в MAX</span>
-            <span>быстрая загрузка</span>
-        </div>
-        <div class="marquee-group">
-            <span>ASP.NET Core</span>
-            <span>C#</span>
-            <span>SQL Server</span>
-            <span>адаптив под телефон</span>
-            <span>форма заявок</span>
-            <span>панель администратора</span>
-            <span>уведомления в MAX</span>
-            <span>быстрая загрузка</span>
-        </div>
-    </div>
-</div>
-
-@* ==================== О МНЕ ==================== *@
-<section id="about" class="about">
-    <span class="section-kicker">01 / about</span>
-    <h2 class="section-title">Обо мне</h2>
-
-    <div class="about-grid">
-        <div class="about-text reveal">
-            <p>
-                Программирую четвёртый год. Начинал с C# в Visual Studio,
-                сейчас основная работа — веб на ASP.NET Core и базы данных.
-                Учусь на практике: делаю проекты, показываю их и разбираю ошибки.
-            </p>
-            <p>
-                Делаю то, что можно показать и потрогать: сайт, программу, отчёт.
-                Не исчезаю после сдачи — остаюсь на связи и правлю, пока клиент не доволен.
-            </p>
-        </div>
-
-        <ul class="about-facts reveal reveal-d1">
-            <li><span>Инструмент</span><strong>Visual Studio 2022</strong></li>
-            <li><span>Основной язык</span><strong>C#</strong></li>
-            <li><span>Платформа</span><strong>.NET 9</strong></li>
-            <li><span>База данных</span><strong>SQL Server</strong></li>
-            <li><span>Связь</span><strong>GitHub · FL.ru</strong></li>
-        </ul>
-    </div>
-</section>
-
-@* ==================== НАВЫКИ ==================== *@
-<section id="skills" class="skills">
-    <span class="section-kicker">02 / skills</span>
-    <h2 class="section-title">Навыки</h2>
-
-    @foreach (var group in skillGroups)
-    {
-        <div class="skill-group">
-            <h3 class="skill-group-title">@group.Title</h3>
-
-            <ul class="skill-chips">
-                @foreach (var skill in group.Items)
-                {
-                    <li>@skill</li>
-                }
-            </ul>
-        </div>
-    }
-</section>
-
-@* ==================== МОИ ПРОЕКТЫ ==================== *@
-<section id="projects" class="projects">
-    <span class="section-kicker">03 / projects</span>
-    <h2 class="section-title">Проекты</h2>
-
-    <p class="section-lead">
-        Личные, учебные и демонстрационные работы. Каждая — рабочий код,
-        который можно открыть и потрогать. Похожее оформлю под вашу задачу.
-    </p>
-
-    <div class="project-list">
-        @{ var projectIndex = 0; }
-        @foreach (var project in Model.Projects)
-        {
-            projectIndex++;
-            var tags = techTags(project);
-            var firstLetter = string.IsNullOrWhiteSpace(project.Title)
-                ? "?"
-                : project.Title.Trim().Substring(0, 1);
-
-            <article class="project-card reveal">
-                <span class="project-index">@projectIndex.ToString("00")</span>
-
-                <div class="project-media">
-                    @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
-                    {
-                        <img class="project-image"
-                             src="@project.ImageUrl"
-                             alt="Скриншот проекта @project.Title"
-                             loading="lazy"
-                             decoding="async" />
-                    }
-                    else
-                    {
-                        @* Картинки нет — показываем заглушку с первой буквой названия. *@
-                        <div class="project-placeholder" aria-hidden="true">@firstLetter</div>
-                    }
-                </div>
-
-                <div class="project-body">
-                    <h3 class="project-title">@project.Title</h3>
-
-                    <p class="project-short">@project.ShortDescription</p>
-
-                    @if (!string.IsNullOrWhiteSpace(project.FullDescription))
-                    {
-                        <p class="project-full">@project.FullDescription</p>
-                    }
-
-                    @if (tags.Count > 0)
-                    {
-                        <ul class="tag-list">
-                            @foreach (var tag in tags)
-                            {
-                                <li class="tag">@tag</li>
-                            }
-                        </ul>
-                    }
-
-                    @* Кнопки показываем только если есть хотя бы одна ссылка. *@
-                    @if (!string.IsNullOrWhiteSpace(project.ProjectUrl) ||
-                                !string.IsNullOrWhiteSpace(project.GitHubUrl))
-                    {
-                        <div class="project-buttons">
-                            @if (!string.IsNullOrWhiteSpace(project.ProjectUrl))
-                            {
-                                <a class="main-button"
-                                   href="@project.ProjectUrl"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-                                    Открыть сайт
-                                </a>
-                            }
-
-                            @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
-                            {
-                                <a class="main-button secondary-button"
-                                   href="@project.GitHubUrl"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-                                    Код на GitHub
-                                </a>
-                            }
-                        </div>
-                    }
-                </div>
-            </article>
-        }
-    </div>
-</section>
-
-@* ==================== УСЛУГИ ==================== *@
+@* ==================== ТРИ УСЛУГИ ==================== *@
 <section id="services" class="services">
-    <span class="section-kicker">04 / services</span>
+    <span class="section-kicker">01 / услуги</span>
     <h2 class="section-title">Чем могу помочь</h2>
 
     <div class="service-list">
         <article class="service-card reveal">
-            <h3>Лендинг под услугу</h3>
-            <p>Один экран, который объясняет предложение и собирает заявки в форму. Готово за 3 дня.</p>
+            <h3>Сайт для бизнеса</h3>
+            <p>Визитка, лендинг или каталог: услуги, цены, фото и форма заявки.</p>
+            <p class="service-meta">от 15 000 ₽ · 5–7 дней</p>
         </article>
 
         <article class="service-card reveal reveal-d1">
-            <h3>Сайт под ключ</h3>
-            <p>Несколько страниц, форма заявок, база данных и панель, где заявки видны сразу.</p>
+            <h3>Telegram-бот</h3>
+            <p>Бот принимает заявки, задаёт вопросы и присылает их вам в Telegram.</p>
+            @* TODO: подтвердить цену Telegram-бота. *@
+            <p class="service-meta">цена по задаче · от 5 дней</p>
         </article>
 
         <article class="service-card reveal reveal-d2">
-            <h3>Доработка сайта</h3>
-            <p>Исправлю ошибки, добавлю блок или форму, сделаю адаптацию под телефон.</p>
-        </article>
-
-        <article class="service-card reveal reveal-d3">
-            <h3>Программа для Windows</h3>
-            <p>Учёт заявок, клиентов или товаров под вашу задачу. С входом пользователей и базой.</p>
+            <h3>ИИ-решения</h3>
+            <p>Помощник отвечает на частые вопросы и передаёт заявки в CRM или мессенджер.</p>
+            @* TODO: подтвердить цену ИИ-решения. *@
+            <p class="service-meta">цена по задаче · от 7 дней</p>
         </article>
     </div>
 </section>
 
+@* ==================== ЛУЧШИЕ РАБОТЫ ==================== *@
+@if (bestWorks.Count > 0)
+{
+    <section id="projects" class="projects">
+        <span class="section-kicker">02 / работы</span>
+        <h2 class="section-title">Последние работы</h2>
+
+        <p class="section-lead">
+            Что было нужно, что я сделал и как это посмотреть.
+            Остальные работы — <a asp-page="/Works">на отдельной странице</a>.
+        </p>
+
+        <div class="project-list">
+            @{ var projectIndex = 0; }
+            @foreach (var project in bestWorks)
+            {
+                projectIndex++;
+                var tags = techTags(project);
+                var firstLetter = string.IsNullOrWhiteSpace(project.Title)
+                    ? "?"
+                    : project.Title.Trim().Substring(0, 1);
+
+                <article class="project-card reveal">
+                    <span class="project-index">@projectIndex.ToString("00")</span>
+
+                    <div class="project-media">
+                        @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
+                        {
+                            <img class="project-image"
+                                 src="@project.ImageUrl"
+                                 alt="Скриншот проекта @project.Title"
+                                 width="640"
+                                 height="360"
+                                 loading="lazy"
+                                 decoding="async" />
+                        }
+                        else
+                        {
+                            <div class="project-placeholder" aria-hidden="true">@firstLetter</div>
+                        }
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title">@project.Title</h3>
+                        <p class="project-short">@project.ShortDescription</p>
+
+                        @if (tags.Count > 0)
+                        {
+                            <ul class="tag-list">
+                                @foreach (var tag in tags)
+                                {
+                                    <li class="tag">@tag</li>
+                                }
+                            </ul>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(project.ProjectUrl) ||
+                                     !string.IsNullOrWhiteSpace(project.GitHubUrl))
+                        {
+                            <div class="project-buttons">
+                                @if (!string.IsNullOrWhiteSpace(project.ProjectUrl))
+                                {
+                                    <a class="main-button"
+                                       href="@project.ProjectUrl"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        Открыть сайт
+                                    </a>
+                                }
+
+                                @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
+                                {
+                                    <a class="main-button secondary-button"
+                                       href="@project.GitHubUrl"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        Код на GitHub
+                                    </a>
+                                }
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+}
+
 @* ==================== ЦЕНЫ ==================== *@
 <section id="prices" class="prices">
-    <span class="section-kicker">05 / prices</span>
+    <span class="section-kicker">03 / цены</span>
     <h2 class="section-title">Сколько стоит</h2>
 
     <p class="section-lead">
-        Цены фиксированные: сумма называется до начала работы и не меняется по ходу.
-        Всё, что ниже, — с разработкой, текстами и запуском.
+        Цена называется до начала работы и не меняется по ходу.
+        Ниже — что входит и что не входит.
     </p>
 
     <div class="price-grid">
         <article class="price-card reveal">
             <h3 class="price-name">Визитка</h3>
             <p class="price-note">Одна страница для услуги или небольшого дела</p>
-            <p class="price-value">15 000 ₽</p>
+            <p class="price-value">от 15 000 ₽</p>
             <p class="price-term">5–7 дней</p>
 
             <ul class="price-list">
                 <li>Одна страница: услуги, цены, контакты</li>
                 <li>Карта и кнопка мессенджера</li>
-                <li>Заявки приходят на почту и в мессенджер</li>
+                <li>Заявки приходят на почту и в Telegram</li>
                 <li>Хорошо открывается с телефона</li>
-                <li>Домен и хостинг оформляю на вас</li>
+                <li>2 недели правок бесплатно</li>
             </ul>
+
+            <p class="price-exclude">Не входит: домен и хостинг, сложные интеграции.</p>
 
             <a class="main-button secondary-button" href="#contact">Обсудить</a>
         </article>
@@ -374,16 +243,18 @@
             <span class="price-badge">чаще всего</span>
             <h3 class="price-name">Сайт с каталогом</h3>
             <p class="price-note">Когда товаров или услуг много</p>
-            <p class="price-value">30 000 ₽</p>
+            <p class="price-value">от 30 000 ₽</p>
             <p class="price-term">10–14 дней</p>
 
             <ul class="price-list">
                 <li>До 5 страниц: главная, каталог, о компании</li>
                 <li>Карточки товаров или услуг с фото и ценами</li>
                 <li>Поиск и фильтры по разделам</li>
-                <li>Форма заявки и уведомления в мессенджер</li>
-                <li>Простая панель, где видно заявки</li>
+                <li>Форма заявки и уведомления в Telegram</li>
+                <li>2 недели правок бесплатно</li>
             </ul>
+
+            <p class="price-exclude">Не входит: домен и хостинг, сложные интеграции.</p>
 
             <a class="main-button" href="#contact">Обсудить</a>
         </article>
@@ -402,11 +273,12 @@
                 <li>Отвечаю в тот же день</li>
             </ul>
 
+            <p class="price-exclude">Не входит: новые страницы и сложные доработки.</p>
+
             <a class="main-button secondary-button" href="#contact">Обсудить</a>
         </article>
     </div>
 
-    @* Гарантия заменяет отзывы, пока их нет. *@
     <div class="guarantee">
         <div class="guarantee-item reveal">
             <strong>2 недели правок бесплатно</strong>
@@ -414,180 +286,20 @@
         </div>
 
         <div class="guarantee-item reveal reveal-d1">
-            <strong>Не понравится — верну деньги</strong>
-            <p>Если результат не тот, о чём договаривались, — возвращаю оплату.</p>
-        </div>
-
-        <div class="guarantee-item reveal reveal-d2">
             <strong>Сайт остаётся вам</strong>
             <p>Отдаю все файлы и доступы. Никакой привязки ко мне нет.</p>
         </div>
-    </div>
-</section>
 
-@* ==================== ДЕМО-САЙТЫ ==================== *@
-<section id="demos" class="demos">
-    <span class="section-kicker">06 / demos</span>
-    <h2 class="section-title">Примеры по отраслям</h2>
-
-    <p class="section-lead">
-        Это демонстрационные сайты, сделанные как образец. Не заказы клиентов —
-        показываю, как будет выглядеть страница для вашей сферы.
-    </p>
-
-    <div class="demo-grid">
-        <a class="demo-card reveal" asp-page="/Demo/Autoservice">
-            <div class="demo-browser">
-                <div class="demo-browser-bar">
-                    <i></i><i></i><i></i>
-                    <em>demo — автосервис</em>
-                </div>
-                <div class="demo-shot auto">
-                    <div class="demo-shot-ui">
-                        <span class="demo-tag">автосервис</span>
-                        <b>Ремонт авто<br />без очереди</b>
-                        <span class="demo-shot-line"></span>
-                        <span class="demo-shot-line short"></span>
-                        <span class="demo-shot-line btn"></span>
-                    </div>
-                </div>
-            </div>
-            <div class="demo-body">
-                <h3>Автосервис и шиномонтаж</h3>
-                <p>Услуги, цены, запись, карта и телефон в один экран.</p>
-                <span class="demo-open">Открыть демо</span>
-            </div>
-        </a>
-
-        <a class="demo-card reveal reveal-d1" asp-page="/Demo/Him">
-            <div class="demo-browser">
-                <div class="demo-browser-bar">
-                    <i></i><i></i><i></i>
-                    <em>demo — химия</em>
-                </div>
-                <div class="demo-shot him">
-                    <div class="demo-shot-ui">
-                        <span class="demo-tag">химия</span>
-                        <b>Поставки химии<br />для производства</b>
-                        <span class="demo-shot-line"></span>
-                        <span class="demo-shot-line short"></span>
-                    </div>
-                </div>
-            </div>
-            <div class="demo-body">
-                <h3>Поставщик химии</h3>
-                <p>Каталог продукции, условия поставки, заявка на прайс.</p>
-                <span class="demo-open">Открыть демо</span>
-            </div>
-        </a>
-
-        <a class="demo-card reveal reveal-d2" asp-page="/Demo/Agro">
-            <div class="demo-browser">
-                <div class="demo-browser-bar">
-                    <i></i><i></i><i></i>
-                    <em>demo — сельхозтехника</em>
-                </div>
-                <div class="demo-shot agro">
-                    <div class="demo-shot-ui">
-                        <span class="demo-tag">сельхозтехника</span>
-                        <b>Техника<br />и запчасти</b>
-                        <span class="demo-shot-line"></span>
-                        <span class="demo-shot-line short"></span>
-                    </div>
-                </div>
-            </div>
-            <div class="demo-body">
-                <h3>Сельхозтехника</h3>
-                <p>Техника и запчасти, подбор по задаче, заявка на консультацию.</p>
-                <span class="demo-open">Открыть демо</span>
-            </div>
-        </a>
-
-        <a class="demo-card wide reveal" asp-page="/Demo/Beauty">
-            <div class="demo-browser">
-                <div class="demo-browser-bar">
-                    <i></i><i></i><i></i>
-                    <em>demo — студия красоты</em>
-                </div>
-                <div class="demo-shot beauty">
-                    <span class="demo-shot-mark" aria-hidden="true">bloom</span>
-                    <div class="demo-shot-ui">
-                        <span class="demo-tag">студия красоты</span>
-                        <b>Красота<br />без спешки</b>
-                        <span class="demo-shot-line"></span>
-                        <span class="demo-shot-line short"></span>
-                    </div>
-                </div>
-            </div>
-            <div class="demo-body">
-                <h3>Студия красоты</h3>
-                <p>Услуги и цены, мастера, атмосфера и запись онлайн — в одном спокойном экране.</p>
-                <span class="demo-open">Открыть демо</span>
-            </div>
-        </a>
-    </div>
-
-    <p class="section-lead" style="margin-top:1.5rem">
-        Что должно быть на таком сайте и сколько он стоит — разобрал отдельно:
-        <a asp-page="/SaitDlyaAvtoservisa">сайт для автосервиса</a>,
-        <a asp-page="/SaitDlyaHimii">сайт для поставщика химии</a>,
-        <a asp-page="/SaitDlyaSelhoztehniki">сайт для магазина сельхозтехники</a>,
-        <a asp-page="/SaitDlyaKrasoty">сайт для салона красоты</a>.
-    </p>
-</section>
-<section id="quiz" class="quiz-section">
-    <span class="section-kicker">07 / calculator</span>
-    <h2 class="section-title">Сколько будет стоить</h2>
-
-    <p class="section-lead">
-        Три вопроса — и видно цену без переписки.
-    </p>
-
-    <div class="quiz reveal" id="priceQuiz">
-        <div class="quiz-step">
-            <p class="quiz-question">1. Что нужно?</p>
-            <div class="quiz-options" data-question="kind">
-                <button type="button" class="quiz-option" data-price="15000">Одна страница</button>
-                <button type="button" class="quiz-option" data-price="30000">Сайт с каталогом</button>
-                <button type="button" class="quiz-option" data-price="5000">Доработать текущий</button>
-            </div>
-        </div>
-
-        <div class="quiz-step">
-            <p class="quiz-question">2. Нужны тексты и фото?</p>
-            <div class="quiz-options" data-question="content">
-                <button type="button" class="quiz-option" data-price="0">Всё есть</button>
-                <button type="button" class="quiz-option" data-price="3000">Помочь с текстами</button>
-            </div>
-        </div>
-
-        <div class="quiz-step">
-            <p class="quiz-question">3. Как срочно?</p>
-            <div class="quiz-options" data-question="speed">
-                <button type="button" class="quiz-option" data-price="0">Спокойно, 2 недели</button>
-                <button type="button" class="quiz-option" data-price="4000">Нужно за 5 дней</button>
-            </div>
-        </div>
-
-        <div class="quiz-result" id="quizResult" hidden>
-            <p>Примерная стоимость:</p>
-            <p class="quiz-price" id="quizPrice">0 ₽</p>
-            <p id="quizHint">Цена фиксируется в договоре до начала работы.</p>
-
-            <div class="quiz-actions">
-                <a class="main-button" href="#contact">Отправить заявку</a>
-                <a class="main-button secondary-button"
-                   href="@quizTgUrl"
-                   target="_blank"
-                   rel="noopener noreferrer">Написать в Telegram</a>
-            </div>
+        <div class="guarantee-item reveal reveal-d2">
+            <strong>Можно дешевле</strong>
+            <p>Если задача проще, чем кажется, скажу об этом сразу и предложу меньшую сумму.</p>
         </div>
     </div>
 </section>
 
 @* ==================== КАК Я РАБОТАЮ ==================== *@
 <section id="process" class="process">
-    <span class="section-kicker">08 / process</span>
+    <span class="section-kicker">04 / как я работаю</span>
     <h2 class="section-title">Как я работаю</h2>
 
     <div class="process-list">
@@ -595,9 +307,8 @@
             <span class="process-num">01</span>
             <h3>Обсуждаем задачу</h3>
             <p>
-                Вы описываете, что нужно сделать. Я задаю уточняющие вопросы и говорю
-                честно, сколько это стоит и сколько займёт. Если задача решается проще
-                или дешевле — скажу сразу, а не возьму лишние деньги.
+                Вы описываете, что нужно. Я задаю вопросы и говорю, сколько это
+                стоит и сколько займёт. Если можно проще и дешевле — скажу сразу.
             </p>
         </article>
 
@@ -605,27 +316,35 @@
             <span class="process-num">02</span>
             <h3>Фиксируем объём и цену</h3>
             <p>
-                Согласуем, что именно входит в работу: страницы, функции, тексты, сроки.
-                Цена не меняется в процессе. Если вы просите добавить то, о чём не договаривались,
-                я скажу цену до начала, а не после.
+                Согласуем страницы, функции, тексты и сроки. Цена не меняется
+                в процессе. Новые задачи обсуждаем отдельно.
             </p>
         </article>
 
         <article class="process-card reveal reveal-d2">
             <span class="process-num">03</span>
-            <h3>Делаю и показываю</h3>
+            <h3>Показываю первый экран</h3>
             <p>
-                Работаю по этапам и показываю промежуточный результат. Вы видите,
-                как идёт дело, и можете попросить изменить раньше, чем всё будет готово.
+                Сначала делаю главную страницу. Вы видите, как будет выглядеть сайт,
+                и говорите, что поправить, пока работа не ушла далеко.
             </p>
         </article>
 
         <article class="process-card reveal reveal-d3">
             <span class="process-num">04</span>
+            <h3>Собираю и проверяю</h3>
+            <p>
+                Делаю остальные страницы, форму и адаптив. Проверяю на телефоне
+                и компьютере, показываю готовый вариант.
+            </p>
+        </article>
+
+        <article class="process-card reveal">
+            <span class="process-num">05</span>
             <h3>Сдаю и правлю</h3>
             <p>
-                Запускаю на хостинге или передаю файлы, показываю как пользоваться.
-                Две недели после сдачи правлю бесплатно. Дальше — по договорённости.
+                Запускаю на хостинге или передаю файлы. Две недели после сдачи
+                правлю бесплатно. Дальше — по договорённости.
             </p>
         </article>
     </div>
@@ -633,12 +352,13 @@
     <div class="process-terms reveal">
         <div class="process-term">
             <p class="process-term-title">оплата</p>
+            @* TODO: подтвердить предоплату 50%. *@
             <p>Предоплата 50%, остальное после сдачи. Или безопасная сделка через фриланс-биржу.</p>
         </div>
 
         <div class="process-term">
             <p class="process-term-title">сроки</p>
-            <p>Лендинг — 3 дня. Сайт до 5 страниц — 10–14 дней. Программа с базой — от 3 недель.</p>
+            <p>Визитка — 5–7 дней. Сайт до 5 страниц — 10–14 дней. Бот или ИИ — от 5–7 дней.</p>
         </div>
 
         <div class="process-term">
@@ -653,14 +373,53 @@
     </div>
 </section>
 
+@* ==================== FAQ ==================== *@
+<section id="faq" class="faq">
+    <span class="section-kicker">05 / вопросы</span>
+    <h2 class="section-title">Частые вопросы</h2>
+
+    <div class="faq-list">
+        <details class="faq-item reveal">
+            <summary>Сколько стоит сайт?</summary>
+            <p>Визитка — от 15 000 ₽, сайт с каталогом — от 30 000 ₽. Точную цену называю после короткого описания задачи.</p>
+        </details>
+
+        <details class="faq-item reveal">
+            <summary>Сколько времени займёт?</summary>
+            <p>Визитка — 5–7 дней, сайт с каталогом — 10–14 дней. Срок зависит от того, готовы ли тексты и фото.</p>
+        </details>
+
+        <details class="faq-item reveal">
+            <summary>Что с доменом и хостингом?</summary>
+            @* TODO: подтвердить, оформляет ли домен и хостинг на клиента. *@
+            <p>Помогу выбрать и подключить домен и хостинг. Оформляем на вас, чтобы сайт остался вашим.</p>
+        </details>
+
+        <details class="faq-item reveal">
+            <summary>Что считается правкой?</summary>
+            <p>Замена текста, цены, фото или телефона. Две недели после сдачи такие правки бесплатны. Новые страницы и функции — отдельная задача.</p>
+        </details>
+
+        <details class="faq-item reveal">
+            <summary>Смогу сам менять сайт?</summary>
+            @* TODO: подтвердить, какие страницы получают панель управления. *@
+            <p>Да, для заявок и основных текстов делаю простую панель. Показываю, как ей пользоваться.</p>
+        </details>
+
+        <details class="faq-item reveal">
+            <summary>Кому принадлежит сайт после сдачи?</summary>
+            <p>Вам. Отдаю все файлы, доступы и домен. Привязки ко мне нет.</p>
+        </details>
+    </div>
+</section>
+
 @* ==================== КОНТАКТЫ И ФОРМА ЗАЯВКИ ==================== *@
 <section id="contact" class="contact">
-    <span class="section-kicker">09 / contact</span>
+    <span class="section-kicker">06 / контакты</span>
     <h2 class="section-title">Написать мне</h2>
 
     <p class="contact-lead">
-        Расскажите задачу — отвечу в течение дня и скажу честно,
-        сколько это будет стоить и сколько займёт.
+        Расскажите задачу — отвечу в течение дня и скажу, сколько это будет стоить и сколько займёт.
     </p>
 
     @if (Model.IsRequestSent)
@@ -679,19 +438,19 @@
         <form method="post" class="request-form reveal" novalidate>
             <div class="form-field">
                 <label asp-for="ClientForm.ClientName">Ваше имя</label>
-                <input asp-for="ClientForm.ClientName" placeholder="Иван" maxlength="300" />
+                <input asp-for="ClientForm.ClientName" placeholder="Иван" maxlength="300" autocomplete="name" />
                 <span asp-validation-for="ClientForm.ClientName" class="field-error"></span>
             </div>
 
             <div class="form-field">
                 <label asp-for="ClientForm.ClientEmail">Email</label>
-                <input asp-for="ClientForm.ClientEmail" type="email" placeholder="ivan@example.com" maxlength="510" />
+                <input asp-for="ClientForm.ClientEmail" type="email" inputmode="email" placeholder="ivan@example.com" maxlength="510" autocomplete="email" />
                 <span asp-validation-for="ClientForm.ClientEmail" class="field-error"></span>
             </div>
 
             <div class="form-field">
                 <label asp-for="ClientForm.ClientPhone">Телефон <span class="optional">(необязательно)</span></label>
-                <input asp-for="ClientForm.ClientPhone" type="tel" placeholder="+7 900 000-00-00" maxlength="100" />
+                <input asp-for="ClientForm.ClientPhone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" maxlength="100" autocomplete="tel" />
                 <span asp-validation-for="ClientForm.ClientPhone" class="field-error"></span>
             </div>
 
@@ -716,7 +475,6 @@
         <aside class="contact-side reveal reveal-d1">
             <p class="contact-side-title">написать в мессенджер</p>
 
-            @* Многим проще написать, чем заполнять форму. *@
             <div class="messenger-row">
                 <a class="messenger-button telegram"
                    href="@contactTgUrl"
@@ -750,21 +508,19 @@
                 профиль на fl.ru
             </a>
 
-            @* Способы оплаты: напрямую или через биржу. Снимает главный страх клиента. *@
             <div class="pay-box">
                 <p class="pay-box-title">как оплатить</p>
 
                 <p class="pay-box-item">
                     <strong>Через фриланс-биржу</strong>
                     Деньги переводятся мне только после того, как вы приняли работу.
-                    Если что-то не понравилось — напишите, поправлю до сдачи.
                     Заказ оформляем на <a href="https://www.fl.ru/users/bxlia82/" target="_blank" rel="noopener noreferrer">fl.ru</a>.
                 </p>
 
                 <p class="pay-box-item">
                     <strong>Напрямую</strong>
+                    @* TODO: подтвердить предоплату 50%. *@
                     Предоплата 50%, остальное после сдачи. Две недели правок бесплатно.
-                    Если незнакомы — лучше выбрать вариант через биржу.
                 </p>
             </div>
         </aside>
@@ -773,5 +529,4 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    <script src="~/js/quiz.js" asp-append-version="true"></script>
 }
