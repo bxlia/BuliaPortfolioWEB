@@ -242,8 +242,22 @@
 /* ---------- FAQ ---------- */
 .sites-faq {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+}
+
+.sites-faq-col {
+    display: grid;
+    align-content: start;
     gap: 10px;
-    max-width: 860px;
+}
+
+@media (max-width: 900px) {
+    .sites-faq {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
 }
 
 .sites-faq-item {

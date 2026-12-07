@@ -376,14 +376,30 @@
             <p>Если чего-то не хватает — спросите в Telegram или через форму.</p>
         </div>
 
+        @{
+            // Две независимые колонки: открытый вопрос не растягивает соседний.
+            var faqHalf = (Model.Faq.Count + 1) / 2;
+        }
         <div class="sites-faq">
-            @foreach (var item in Model.Faq)
-            {
-                <details class="sites-faq-item reveal">
-                    <summary>@item.Question</summary>
-                    <p>@item.Answer</p>
-                </details>
-            }
+            <div class="sites-faq-col">
+                @foreach (var item in Model.Faq.Take(faqHalf))
+                {
+                    <details class="sites-faq-item reveal">
+                        <summary>@item.Question</summary>
+                        <p>@item.Answer</p>
+                    </details>
+                }
+            </div>
+
+            <div class="sites-faq-col">
+                @foreach (var item in Model.Faq.Skip(faqHalf))
+                {
+                    <details class="sites-faq-item reveal">
+                        <summary>@item.Question</summary>
+                        <p>@item.Answer</p>
+                    </details>
+                }
+            </div>
         </div>
     </div>
 </section>
