@@ -5,7 +5,7 @@ namespace BuliaPortfolio.Services;
 public static class SiteInfo
 {
     // Ник в Telegram без собаки.
-    public const string Telegram = "Bulia4";
+    public const string Telegram = "bulynx";
 
     // Ссылка на MAX: личный профиль для заявок.
     public const string MaxUrl = "https://max.ru/u/f9LHodD0cOLfrD0rxpj_eyU9amYq_LpZ8Lyb7S-JihQEhM3IAJfHoo7E-IQ";
