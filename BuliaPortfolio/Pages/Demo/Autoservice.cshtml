@@ -19,231 +19,282 @@
     <meta property="og:image" content="@(baseUrl)/images/demo/auto-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Автосервис и шиномонтаж — демо-пример сайта</title>
-    <script>document.documentElement.classList.add("d-js");</script>
-    <link rel="stylesheet" href="~/css/demo.css" asp-append-version="true" />
+    <script>document.documentElement.classList.add("as-js");</script>
+    <link rel="stylesheet" href="~/css/demo-autoservice.css" asp-append-version="true" />
     <partial name="_Metrika" />
 </head>
-<body class="d-body auto">
-    <div class="d-demo-bar">
-        Демонстрационный сайт. Сделан как пример — это не заказ клиента.
-        <a asp-page="/Index">← вернуться в портфолио</a>
+<body class="as-body">
+    <div class="as-progress" aria-hidden="true"><i></i></div>
+
+    <div class="as-demobar">
+        <span class="as-demobar-code">ДЕМО / 01</span>
+        <span>Автосервис «МоторСервис» — пример сайта, не заказ клиента.</span>
+        <a asp-page="/Works">← все работы</a>
     </div>
 
     @* ==================== ШАПКА ==================== *@
-    <header class="d-header">
-        <div class="d-wrap d-header-inner">
-            <a class="d-logo" href="#top">
-                <span class="d-logo-mark">М</span>
-                МоторСервис<span>.</span>
+    <header class="as-header" data-header>
+        <div class="as-wrap as-header-inner">
+            <a class="as-logo" href="#top" aria-label="МоторСервис — на главную">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                    <path d="M8 30V14l14-7 14 7v16l-14 7-14-7Z" fill="none" stroke="currentColor" stroke-width="2.2" />
+                    <path d="M15 27V19l7-4 7 4v8l-7 4-7-4Z" fill="currentColor" />
+                </svg>
+                <span class="as-logo-text"><b>МОТОР</b><i>СЕРВИС</i></span>
             </a>
 
-            <nav class="d-nav" aria-label="Разделы сайта">
+            <nav class="as-nav" aria-label="Разделы сайта">
                 <a href="#services">Услуги</a>
-                <a href="#how">Как записаться</a>
                 <a href="#works">Фото</a>
+                <a href="#how">Как записаться</a>
                 <a href="#booking">Контакты</a>
             </nav>
 
-            <a class="d-btn d-btn-primary" href="#booking">Записаться</a>
+            <a class="as-btn as-btn-cut" href="#booking">Записаться</a>
         </div>
     </header>
 
     @* ==================== ПЕРВЫЙ ЭКРАН ==================== *@
-    <section class="d-hero" id="top">
-        <div class="d-wrap d-hero-grid">
-            <div>
-                <span class="d-kicker d-fade d-fade-1">ремонт и шиномонтаж · ежедневно с 9:00</span>
+    <section class="as-hero" id="top">
+        <div class="as-hero-grid-lines" aria-hidden="true"></div>
+        <span class="as-hero-ghost" aria-hidden="true">МОТОР</span>
 
-                <h1 class="d-h1 d-fade d-fade-2">Ремонт авто и шиномонтаж за один день</h1>
+        <div class="as-wrap as-hero-inner">
+            <div class="as-hero-copy">
+                <p class="as-kicker as-in as-in-1"><span>01</span> ремонт и шиномонтаж · ежедневно с 9:00</p>
 
-                <p class="d-lead d-fade d-fade-3">
-                    Диагностика, замена масла, тормоза, подвеска, сезонная смена шин.
-                    Записываетесь на удобное время — машину забираете в тот же день.
+                <h1 class="as-in as-in-2">
+                    <span>Ремонт авто</span>
+                    <span>без лишних</span>
+                    <span class="as-outline">слов</span>
+                </h1>
+
+                <p class="as-lead as-in as-in-3">
+                    Диагностика, замена масла, тормоза, подвеска и сезонная смена шин.
+                    Называем цену до начала работ, старые детали показываем.
                 </p>
 
-                <div class="d-actions d-fade d-fade-4">
-                    <a class="d-btn d-btn-primary d-btn-arrow" href="#booking">Записаться на ремонт</a>
-                    <a class="d-btn d-btn-ghost" href="#services">Смотреть цены</a>
+                <div class="as-actions as-in as-in-4">
+                    <a class="as-btn as-btn-solid" href="#booking">Записаться на ремонт <i aria-hidden="true">→</i></a>
+                    <a class="as-btn as-btn-line" href="#services">Прайс на работы</a>
                 </div>
 
-                <ul class="d-hero-points d-fade d-fade-5">
-                    <li>
-                        <strong><span data-count="11" data-suffix=" лет">11 лет</span></strong>
-                        <span>работаем с 2014 года</span>
-                    </li>
-                    <li>
-                        <strong><span data-count="4">4</span> поста</strong>
-                        <span>без очереди на улице</span>
-                    </li>
-                    <li>
-                        <strong><span data-count="6">6</span> мес.</strong>
-                        <span>гарантия на работы</span>
-                    </li>
-                </ul>
+                <dl class="as-facts as-in as-in-5">
+                    <div><dt>на рынке</dt><dd><b data-count="11">11</b> лет</dd></div>
+                    <div><dt>постов</dt><dd><b data-count="4">4</b> поста</dd></div>
+                    <div><dt>гарантия</dt><dd><b data-count="6">6</b> мес.</dd></div>
+                </dl>
             </div>
 
-            <div class="d-hero-media d-fade d-fade-3">
-                <img src="~/images/demo/auto-hero.jpg" alt="Механик осматривает подвеску автомобиля" width="800" height="533" />
-                <div class="d-float-card">
-                    <span class="d-float-dot" aria-hidden="true"></span>
-                    <span>
-                        <b>3 свободных окна</b>
-                        <small>на сегодня, после 15:00</small>
-                    </span>
+            <div class="as-hero-media as-in as-in-3">
+                <div class="as-hero-frame" data-parallax>
+                    <img src="~/images/demo/auto-hero.jpg" alt="Механик осматривает подвеску автомобиля" width="800" height="533" />
+                    <span class="as-frame-corner as-frame-tl" aria-hidden="true"></span>
+                    <span class="as-frame-corner as-frame-br" aria-hidden="true"></span>
+                </div>
+
+                <div class="as-sticker" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <path id="asCircle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none" />
+                        <text><textPath href="#asCircle" startOffset="0%">ЧЕСТНЫЙ ПРАЙС · СВОИ ЗАПЧАСТИ · </textPath></text>
+                    </svg>
+                    <b>₽</b>
+                </div>
+
+                <div class="as-slot">
+                    <span class="as-slot-dot" aria-hidden="true"></span>
+                    <p><b>3 свободных окна</b><small>на сегодня, после 15:00</small></p>
                 </div>
             </div>
         </div>
     </section>
 
     @* ==================== БЕГУЩАЯ СТРОКА ==================== *@
-    <div class="d-ticker" aria-hidden="true">
-        <div class="d-ticker-track">
-            <span>замена масла</span>
-            <span>компьютерная диагностика</span>
-            <span>тормозные колодки</span>
-            <span>ремонт подвески</span>
-            <span>шиномонтаж</span>
-            <span>развал-схождение</span>
-            <span>замена масла</span>
-            <span>компьютерная диагностика</span>
-            <span>тормозные колодки</span>
-            <span>ремонт подвески</span>
-            <span>шиномонтаж</span>
-            <span>развал-схождение</span>
+    <div class="as-ticker" aria-hidden="true">
+        <div class="as-ticker-track">
+            <span>замена масла</span><i>◆</i>
+            <span>компьютерная диагностика</span><i>◆</i>
+            <span>тормозные колодки</span><i>◆</i>
+            <span>ремонт подвески</span><i>◆</i>
+            <span>шиномонтаж</span><i>◆</i>
+            <span>развал-схождение</span><i>◆</i>
+            <span>замена масла</span><i>◆</i>
+            <span>компьютерная диагностика</span><i>◆</i>
+            <span>тормозные колодки</span><i>◆</i>
+            <span>ремонт подвески</span><i>◆</i>
+            <span>шиномонтаж</span><i>◆</i>
+            <span>развал-схождение</span><i>◆</i>
         </div>
     </div>
 
     @* ==================== УСЛУГИ ==================== *@
-    <section class="d-section" id="services">
-        <div class="d-wrap">
-            <h2 class="d-h2 d-reveal">Услуги и цены</h2>
-            <p class="d-sub d-reveal" style="--d-delay: .05s">
-                Цены за работу. Запчасти — по согласованию, можно привезти свои.
+    <section class="as-section as-services" id="services">
+        <div class="as-wrap">
+            <header class="as-head as-reveal">
+                <p class="as-kicker"><span>02</span> прайс на работы</p>
+                <h2>Услуги и цены</h2>
+                <p>Цены за работу. Запчасти — по согласованию, можно привезти свои.</p>
+            </header>
+
+            <ol class="as-board">
+                <li class="as-row as-reveal">
+                    <span class="as-row-num">01</span>
+                    <div class="as-row-main">
+                        <h3>Замена масла и фильтров</h3>
+                        <p>Подбираем масло под двигатель, меняем фильтр. Около 40 минут.</p>
+                    </div>
+                    <span class="as-row-time">~40 мин</span>
+                    <span class="as-row-price">от 800 ₽</span>
+                </li>
+                <li class="as-row as-reveal">
+                    <span class="as-row-num">02</span>
+                    <div class="as-row-main">
+                        <h3>Компьютерная диагностика</h3>
+                        <p>Считываем ошибки, объясняем причину простыми словами.</p>
+                    </div>
+                    <span class="as-row-time">~30 мин</span>
+                    <span class="as-row-price">1 000 ₽</span>
+                </li>
+                <li class="as-row as-reveal">
+                    <span class="as-row-num">03</span>
+                    <div class="as-row-main">
+                        <h3>Тормозные колодки</h3>
+                        <p>Показываем износ на старых колодках. Меняем комплектом на ось.</p>
+                    </div>
+                    <span class="as-row-time">~1 час</span>
+                    <span class="as-row-price">от 1 500 ₽</span>
+                </li>
+                <li class="as-row as-reveal">
+                    <span class="as-row-num">04</span>
+                    <div class="as-row-main">
+                        <h3>Ремонт подвески</h3>
+                        <p>Стойки, рычаги, шаровые. Начинаем с диагностики, чтобы не менять лишнего.</p>
+                    </div>
+                    <span class="as-row-time">от 2 часов</span>
+                    <span class="as-row-price">от 2 500 ₽</span>
+                </li>
+                <li class="as-row as-reveal">
+                    <span class="as-row-num">05</span>
+                    <div class="as-row-main">
+                        <h3>Шиномонтаж</h3>
+                        <p>Комплект колёс с балансировкой. Хранение сезонных шин — 1 500 ₽ за сезон.</p>
+                    </div>
+                    <span class="as-row-time">~1 час</span>
+                    <span class="as-row-price">2 200 ₽ <small>/ комплект</small></span>
+                </li>
+                <li class="as-row as-reveal">
+                    <span class="as-row-num">06</span>
+                    <div class="as-row-main">
+                        <h3>Развал-схождение</h3>
+                        <p>Стенд 3D. Делаем после ремонта подвески и при неравномерном износе шин.</p>
+                    </div>
+                    <span class="as-row-time">~50 мин</span>
+                    <span class="as-row-price">1 800 ₽</span>
+                </li>
+            </ol>
+
+            <p class="as-board-note as-reveal">
+                <span aria-hidden="true">*</span> Точную сумму называем после осмотра. Если работа не нужна — скажем прямо.
             </p>
-
-            <div class="d-grid">
-                <article class="d-card d-reveal">
-                    <div class="d-card-icon" aria-hidden="true">₽</div>
-                    <h3>Замена масла и фильтров</h3>
-                    <p>Подбираем масло под двигатель, меняем фильтр. Занимает около 40 минут.</p>
-                    <span class="d-price">от 800 ₽</span>
-                </article>
-
-                <article class="d-card d-reveal" style="--d-delay: .08s">
-                    <div class="d-card-icon" aria-hidden="true">⌁</div>
-                    <h3>Компьютерная диагностика</h3>
-                    <p>Считываем ошибки, объясняем причину простыми словами и что будет, если подождать.</p>
-                    <span class="d-price">1 000 ₽</span>
-                </article>
-
-                <article class="d-card d-reveal" style="--d-delay: .16s">
-                    <div class="d-card-icon" aria-hidden="true">◎</div>
-                    <h3>Тормозные колодки</h3>
-                    <p>Показываем износ на старых колодках. Меняем комплектом на ось.</p>
-                    <span class="d-price">от 1 500 ₽</span>
-                </article>
-
-                <article class="d-card d-reveal">
-                    <div class="d-card-icon" aria-hidden="true">≡</div>
-                    <h3>Ремонт подвески</h3>
-                    <p>Стойки, рычаги, шаровые. Начинаем с диагностики, чтобы не менять лишнего.</p>
-                    <span class="d-price">от 2 500 ₽</span>
-                </article>
-
-                <article class="d-card d-reveal" style="--d-delay: .08s">
-                    <div class="d-card-icon" aria-hidden="true">◍</div>
-                    <h3>Шиномонтаж</h3>
-                    <p>Комплект колёс с балансировкой. Хранение сезонных шин — 1 500 ₽ за сезон.</p>
-                    <span class="d-price">2 200 ₽ <small>/ комплект</small></span>
-                </article>
-
-                <article class="d-card d-reveal" style="--d-delay: .16s">
-                    <div class="d-card-icon" aria-hidden="true">↗</div>
-                    <h3>Развал-схождение</h3>
-                    <p>Стенд 3D. Делаем после ремонта подвески и при неравномерном износе шин.</p>
-                    <span class="d-price">1 800 ₽</span>
-                </article>
-            </div>
         </div>
     </section>
 
     @* ==================== КАК ЗАПИСАТЬСЯ ==================== *@
-    <section class="d-section soft" id="how">
-        <div class="d-wrap">
-            <h2 class="d-h2 d-reveal">Как проходит запись</h2>
-            <p class="d-sub d-reveal" style="--d-delay: .05s">
-                Три шага. Ничего не нужно выяснять по телефону и ждать ответа.
-            </p>
+    <section class="as-section as-how" id="how">
+        <div class="as-wrap">
+            <header class="as-head as-reveal">
+                <p class="as-kicker"><span>03</span> без звонков и ожидания</p>
+                <h2>Как проходит запись</h2>
+            </header>
 
-            <ol class="d-steps">
-                <li class="d-reveal">
+            <ol class="as-steps">
+                <li class="as-step as-reveal">
+                    <span class="as-step-num">01</span>
                     <h3>Оставляете заявку</h3>
-                    <p>Марка машины и что нужно. Хватит одной строки, например «Kia Rio, замена масла».</p>
+                    <p>Марка машины и что нужно. Хватит одной строки: «Kia Rio, замена масла».</p>
                 </li>
-                <li class="d-reveal" style="--d-delay: .08s">
+                <li class="as-step as-reveal" style="--d:.08s">
+                    <span class="as-step-num">02</span>
                     <h3>Согласуем время и цену</h3>
                     <p>Перезваниваем в течение 15 минут в рабочее время и называем сумму до ремонта.</p>
                 </li>
-                <li class="d-reveal" style="--d-delay: .16s">
+                <li class="as-step as-reveal" style="--d:.16s">
+                    <span class="as-step-num">03</span>
                     <h3>Приезжаете и забираете</h3>
-                    <p>Работаем при вас. Если нашли что-то ещё — сначала показываем и спрашиваем.</p>
+                    <p>Работаем при вас. Нашли что-то ещё — сначала показываем и спрашиваем.</p>
                 </li>
             </ol>
         </div>
     </section>
 
     @* ==================== ФОТО ==================== *@
-    <section class="d-section" id="works">
-        <div class="d-wrap">
-            <h2 class="d-h2 d-reveal">Как это выглядит</h2>
-            <p class="d-sub d-reveal" style="--d-delay: .05s">
-                Чистый бокс, инструмент под рукой. На рабочем сайте здесь
-                фотографии вашего сервиса, а не стоковые.
-            </p>
+    <section class="as-section as-works" id="works">
+        <div class="as-wrap as-works-grid">
+            <div class="as-works-copy as-reveal">
+                <p class="as-kicker"><span>04</span> как это выглядит</p>
+                <h2>Чистый бокс,<br />инструмент под рукой</h2>
+                <p>
+                    На рабочем сайте здесь фотографии вашего сервиса и выполненных работ,
+                    а не стоковые картинки.
+                </p>
+                <a class="as-textlink" href="#booking">Записаться на осмотр <span aria-hidden="true">→</span></a>
+            </div>
 
-            <div class="d-gallery">
-                <figure class="d-reveal">
+            <div class="as-works-photos">
+                <figure class="as-photo as-photo-tall as-reveal">
                     <img src="~/images/demo/auto-hero.jpg" alt="Работа механика под автомобилем" width="800" height="533" loading="lazy" decoding="async" />
-                    <figcaption>ремонт подвески</figcaption>
+                    <figcaption><b>01</b> ремонт подвески</figcaption>
                 </figure>
-                <figure class="d-reveal" style="--d-delay: .1s">
+                <figure class="as-photo as-photo-wide as-reveal" style="--d:.12s">
                     <img src="~/images/demo/auto-wheel-o.jpg" alt="Колесо автомобиля после шиномонтажа" width="800" height="600" loading="lazy" decoding="async" />
-                    <figcaption>шиномонтаж</figcaption>
+                    <figcaption><b>02</b> шиномонтаж</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
     @* ==================== ЗАЯВКА ==================== *@
-    <section class="d-cta" id="booking">
-        <div class="d-wrap d-cta-inner">
-            <div class="d-reveal">
-                <h2 class="d-h2">Записаться на ремонт</h2>
-                <p class="d-sub">
+    <section class="as-booking" id="booking">
+        <div class="as-wrap as-booking-grid">
+            <div class="as-booking-copy as-reveal">
+                <p class="as-kicker"><span>05</span> контакты</p>
+                <h2>Записаться<br />на ремонт</h2>
+                <p class="as-booking-lead">
                     Оставьте номер — перезвоним в течение 15 минут, скажем цену
                     и подберём удобное время.
                 </p>
 
-                <ul class="d-cta-list">
-                    <li>Москва, ул. Примерная, 14</li>
-                    <li>Пн–Сб с 9:00 до 20:00, Вс — по записи</li>
-                    <li>Есть парковка и зона ожидания с кофе</li>
-                    <li>Можно привезти свои запчасти</li>
+                <ul class="as-contacts">
+                    <li><span>адрес</span>Москва, ул. Примерная, 14</li>
+                    <li><span>часы</span>Пн–Сб 9:00–20:00, Вс — по записи</li>
+                    <li><span>на месте</span>Парковка и зона ожидания с кофе</li>
+                    <li><span>запчасти</span>Можно привезти свои</li>
                 </ul>
             </div>
 
-            <form class="d-form d-reveal" style="--d-delay: .1s" onsubmit="return false;">
-                <label for="demo-name">Имя</label>
-                <input id="demo-name" type="text" placeholder="Как к вам обращаться" />
+            <form class="as-form as-reveal" style="--d:.1s" data-form novalidate>
+                <div class="as-form-head">
+                    <b>Заявка на ремонт</b>
+                    <span>ответ в рабочее время</span>
+                </div>
 
-                <label for="demo-phone">Телефон</label>
-                <input id="demo-phone" type="tel" placeholder="+7 900 000-00-00" />
+                <div class="as-field">
+                    <label for="as-name">Имя</label>
+                    <input id="as-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" />
+                </div>
 
-                <label for="demo-car">Марка и что нужно</label>
-                <textarea id="demo-car" rows="3" placeholder="Например: Kia Rio, замена масла"></textarea>
+                <div class="as-field">
+                    <label for="as-phone">Телефон</label>
+                    <input id="as-phone" name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" />
+                </div>
 
-                <button class="d-btn d-btn-primary" type="submit">Записаться</button>
-                <p class="d-form-note">
+                <div class="as-field">
+                    <label for="as-car">Марка и что нужно</label>
+                    <textarea id="as-car" name="car" rows="3" placeholder="Например: Kia Rio, замена масла"></textarea>
+                </div>
+
+                <button class="as-btn as-btn-solid as-btn-submit" type="submit">Записаться <i aria-hidden="true">→</i></button>
+                <p class="as-form-note" data-form-note>
                     Это демо-форма. На настоящем сайте заявка сразу приходит владельцу
                     в мессенджер и на почту.
                 </p>
@@ -251,19 +302,19 @@
         </div>
     </section>
 
-    <footer class="d-footer">
-        <div class="d-wrap d-footer-inner">
-            <span>МоторСервис — демонстрационный сайт, сделан как пример работы.</span>
-            <a asp-page="/Index">Вернуться в портфолио</a>
+    <footer class="as-footer">
+        <div class="as-wrap as-footer-inner">
+            <span class="as-footer-mark">МОТОРСЕРВИС</span>
+            <span>Демонстрационный сайт, сделан как пример работы.</span>
+            <a asp-page="/Works">Вернуться в портфолио</a>
         </div>
     </footer>
 
-    @* Быстрые действия на телефоне *@
-    <div class="d-mobile-cta">
-        <a class="d-btn d-btn-primary" href="#booking">Записаться</a>
-        <a class="d-btn d-btn-ghost" href="#services">Цены</a>
+    <div class="as-mobile-cta">
+        <a class="as-btn as-btn-solid" href="#booking">Записаться</a>
+        <a class="as-btn as-btn-line" href="#services">Цены</a>
     </div>
 
-    <script src="~/js/demo.js" asp-append-version="true"></script>
+    <script src="~/js/demo-autoservice.js" asp-append-version="true"></script>
 </body>
 </html>
