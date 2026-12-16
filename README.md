@@ -1,18 +1,18 @@
 # BuliaPortfolio
 
-Сайт-портфолио и демонстрационные страницы: ASP.NET Core Razor Pages,
-C#, SQL Server. Без Bootstrap и тяжёлых библиотек — свой CSS и немного JS.
+Сайт-портфолио Bulynx: услуги по созданию сайтов и бота в MAX, каталог работ
+и самостоятельные демо-страницы. ASP.NET Core Razor Pages, C#, SQL Server,
+без CSS-фреймворков — собственные стили и немного JS.
 
 ## Что на сайте
 
 | Адрес | Что это |
 |---|---|
-| `/` | Главная: чем занимаюсь, услуги с ценами, работы, процесс, FAQ, форма заявки |
-| `/Works` | Работы и коротко обо мне: сайты, боты и ИИ-решения |
-| `/Sites` | Сайты для малого бизнеса: пакеты, что входит, сроки, вопросы |
-| `/AI` | Боты и ИИ-решения: сценарии, ассистенты, автоматизация, интеграции |
-| `/Case` | Разбор сайта за 5 дней по шагам: структура, сроки, цена |
-| `/Landing` | Светлый демо-лендинг: блоки, цены, калькулятор, форма |
+| `/` | Главная: услуги и цены, работы, процесс, вопросы, форма заявки |
+| `/Works` | Каталог работ: демо-сайты, это портфолио, светлый лендинг и бот в MAX — скриншоты и ссылки |
+| `/Create` | Услуги и процесс: что создаю, цены, этапы, сроки, оплата и правки; якоря `#site` и `#bot` |
+| `/Landing` | Светлый лендинг Bulynx: самостоятельная страница со своим layout, оффер, три формата, калькулятор сметы, пять этапов, вопросы |
+| `/Case` | Разбор «кейса за 5 дней» на примере демо-сайта: структура, этапы, цена, типичные ошибки |
 | `/SaitDlyaAvtoservisa` | Отраслевая страница: что важно на сайте автосервиса |
 | `/SaitDlyaHimii` | Отраслевая страница: сайт поставщика химии |
 | `/SaitDlyaSelhoztehniki` | Отраслевая страница: магазин сельхозтехники и запчастей |
@@ -21,15 +21,21 @@ C#, SQL Server. Без Bootstrap и тяжёлых библиотек — сво
 | `/Demo/Him` | Демо-сайт поставщика химии |
 | `/Demo/Agro` | Демо-сайт магазина сельхозтехники |
 | `/Demo/Beauty` | Демо-сайт студии красоты |
+| `/Privacy` | Политика конфиденциальности |
 | `/Admin/Requests` | Панель заявок с сайта, доступ только роли Admin |
 | `/sitemap.xml`, `/robots.txt` | Карта сайта и правила обхода, отдаются из `Program.cs` |
 
-Старые адреса `/Portfolio`, `/Games`, `/Destroyer` и `/About` отвечают 301
-на `/Works`, чтобы не терять внешние ссылки.
+Старые адреса отвечают 301: `/Portfolio`, `/Games`, `/Destroyer` и `/About`
+ведут на `/Works`, `/Sites` — на `/Create#site`, `/AI` (и `/Ai`) — на
+`/Create#bot`.
 
-Демо-сайты и проекты в портфолио — технические примеры. Они не являются
-заказами клиентов, и на каждой демо-странице стоит плашка об этом.
-Данные в демо (адреса, телефоны, отзывы) вымышленные.
+Демо-сайты и проекты в портфолио — технические примеры, а не заказы клиентов.
+На демо-страницах стоит пометка об этом, данные (адреса, телефоны, отзывы)
+вымышленные. Иллюстрации в демо Autoservice, Agro и Him собраны на CSS
+и типографике, без стоковых фотографий.
+
+Страницы `/Landing` и `/Demo/*` открываются без общего layout: у них свои
+разметка, стили и скрипты. Остальные страницы используют `_Layout.cshtml`.
 
 ## Стек
 
@@ -40,6 +46,9 @@ C#, SQL Server. Без Bootstrap и тяжёлых библиотек — сво
 | EF Core + SQL Server | 9.0.10 |
 | Identity | встроенные страницы входа |
 | Яндекс.Метрика | счётчик `114025560`, цели `lead` и `messenger` |
+
+Шрифт Inter лежит локально в `wwwroot/fonts`, внешние CDN не используются.
+Из сторонних скриптов на публичных страницах — только Яндекс.Метрика.
 
 ## Запуск на своей машине
 
@@ -56,20 +65,31 @@ C#, SQL Server. Без Bootstrap и тяжёлых библиотек — сво
    Для SQL-аутентификации замените `Trusted_Connection=True` на
    `User Id=<логин>;Password=<пароль>`.
 
+   Для уведомлений в MAX по желанию добавьте `Max:Token` и `Max:ChatId`
+   (см. «Уведомления о заявках»).
+
 3. Применить миграции (см. ниже).
-4. Запустить проект: `dotnet run` или `F5`.
+4. Запустить проект: `dotnet run` или `F5`. Профиль `http` слушает
+   `http://localhost:5091`.
 5. Открыть сайт и проверить `/Admin/Requests` после тестовой заявки.
+
+Без Visual Studio:
+
+```powershell
+dotnet restore
+dotnet run --project BuliaPortfolio/BuliaPortfolio.csproj --urls http://localhost:5091
+```
 
 ## Миграции базы
 
-Схема таблиц `Skills`, `Projects`, `ContactRequests` и Identity создаётся
+Таблицы `Skills`, `Projects`, `ContactRequests` и таблицы Identity создаются
 миграциями EF Core:
 
 ```powershell
 dotnet tool install --global dotnet-ef
-dotnet ef database update                  # применить миграции
-dotnet ef migrations add ИмяИзменения     # после правки моделей
-dotnet ef migrations script                # SQL-скрипт для DBA
+dotnet ef database update --project BuliaPortfolio/BuliaPortfolio.csproj   # применить миграции
+dotnet ef migrations add ИмяИзменения --project BuliaPortfolio/BuliaPortfolio.csproj
+dotnet ef migrations script --project BuliaPortfolio/BuliaPortfolio.csproj  # SQL-скрипт для DBA
 ```
 
 После изменения `MaxLength` в моделях стоит создать миграцию и применить её:
@@ -77,12 +97,15 @@ dotnet ef migrations script                # SQL-скрипт для DBA
 
 ## Публикация
 
-Строка подключения и пароль администратора передаются переменными окружения:
+Строка подключения, пароль администратора и токен MAX передаются переменными
+окружения:
 
 ```
 ConnectionStrings__DefaultConnection=Server=<экземпляр>;Database=<имя базы>;...
 Admin__Email=<email администратора>
 Admin__Password=<пароль>
+Max__Token=<токен бота в MAX>
+Max__ChatId=<id чата для уведомлений>
 ASPNETCORE_ENVIRONMENT=Production
 ```
 
@@ -101,10 +124,13 @@ dotnet publish BuliaPortfolio/BuliaPortfolio.csproj -c Release -o publish
 
 ## Уведомления о заявках
 
-Заявки сохраняются в `ContactRequests` и отправляются в мессенджер MAX
-через бота (`Services/MaxBot.cs`). Нужны переменные окружения с токеном
-бота и ID чата. Если ID чата неизвестен, бот находит его по первому
-входящему сообщению. Telegram для уведомлений не используется.
+Заявка с главной сохраняется в `ContactRequests` и отправляется в мессенджер
+MAX через бота (`Services/MaxBot.cs`). Нужны `Max:Token` и `Max:ChatId`
+(в user secrets или переменных окружения `Max__Token`, `Max__ChatId`). Если
+токен задан, а ID чата ещё нет, при старте бот ищет его по непрочитанным
+событиям: достаточно один раз написать боту любое сообщение в MAX, ID
+появится в логе. Telegram для уведомлений с сайта не используется — это
+только канал для связи с автором.
 
 ## Структура
 
@@ -115,51 +141,60 @@ BuliaPortfolio/
 │   └── SeedData.cs             роль Admin и аккаунт администратора
 ├── Models/                     сущности БД и модель формы заявки
 ├── Services/
-│   └── MaxBot.cs               отправка заявок в MAX
+│   ├── MaxBot.cs               отправка заявок в MAX
+│   ├── SecurityHeaders.cs      CSP и защитные заголовки
+│   ├── SpamGuard.cs            лимиты и honeypot для формы
+│   ├── SiteInfo.cs             контакты в одном месте
+│   └── WorkCatalog.cs          каталог работ для /Works и главной
 ├── Pages/
 │   ├── Index.cshtml            главная + форма заявки
-│   ├── Works.cshtml            работы и коротко обо мне
-│   ├── Sites.cshtml            сайты для малого бизнеса
-│   ├── Ai.cshtml               боты и ИИ-решения
+│   ├── Works.cshtml            каталог работ
+│   ├── Create.cshtml           услуги, цены и процесс
+│   ├── Landing.cshtml          самостоятельный светлый лендинг (Layout = null)
 │   ├── Case.cshtml             разбор кейса
-│   ├── Landing.cshtml          пример лендинга
+│   ├── Sites.cshtml            страница «сайты для бизнеса» (сейчас /Sites → /Create#site)
+│   ├── Privacy.cshtml          политика конфиденциальности
 │   ├── SaitDlya*.cshtml        отраслевые страницы
-│   ├── Demo/                   четыре демо-сайта
+│   ├── Demo/                   четыре демо-сайта (Layout = null)
 │   ├── Admin/Requests.cshtml   заявки, только для роли Admin
-│   └── Shared/                 layout, метрика, вход
+│   └── Shared/                 layout, карточка работы, метрика, вход
 ├── Migrations/                 миграции EF Core
 └── wwwroot/
-    ├── css/                    site.css, pages.css, sites.css, ai.css,
-    │                           portfolio.css, offer.css, landing.css, demo.css
-    ├── js/                     меню, калькулятор, счётчики, анимации
-    ├── fonts/inter/            локальный шрифт Inter
-    └── images/                 логотипы, скриншоты страниц, обложки демо
+    ├── css/                    site.css, glass.css, redesign.css, pages.css,
+    │                           sites.css, portfolio.css, offer.css, landing.css,
+    │                           demo.css, demo-agro.css, demo-autoservice.css,
+    │                           demo-beauty.css, demo-him.css
+    ├── js/                     landing.js, create.js, gallery.js, motion.js,
+    │                           counters.js, quiz.js, site.js, demo*.js
+    ├── fonts/                  локальный Inter (variable woff2)
+    └── images/                 логотипы, скриншоты страниц (shots), обложки
+```
 
 Лицензии сторонних библиотек и шрифтов — в `THIRD-PARTY-LICENSES.txt`.
-Аудит изображений и неподтверждённые утверждения — в `IMAGE-AUDIT.md`
-и `CLAIMS-TODO.md`.
-```
 
 ## Безопасность
 
 - Пароль администратора, строка подключения и токен MAX — только в user secrets
-  или переменных окружения. В репозитории и его истории секретов нет.
+  или переменных окружения. В репозитории секретов нет.
 - Регистрация новых аккаунтов закрыта в `Program.cs` (ответ 404).
 - Вся папка `/Admin` закрыта политикой `AdminOnly`: доступ только у роли
   `Admin`, отдельные страницы настраивать не нужно.
 - Вход защищён: после 5 неудачных попыток аккаунт блокируется на 15 минут.
   На POST-запросы входа и админки действует лимит 10 запросов за 5 минут
-  с одного адреса, на весь сайт — 60 запросов в минуту, на форму заявки —
-  5 POST в минуту. При превышении возвращается 429 без подробностей.
+  с одного адреса, на весь сайт — 60 запросов в минуту (в Development — 1000,
+  чтобы не мешать локальным проверкам), на форму заявки — 5 POST в минуту.
+  При превышении возвращается 429 с `Retry-After`.
 - Кука входа: имя `bulynx.auth`, `HttpOnly`, `SameSite=Lax`, срок 8 часов,
-  `SecurePolicy=SameAsRequest` (на сервере сайт работает по HTTPS).
+  без скользящего продления, `SecurePolicy=SameAsRequest` (на сервере сайт
+  работает по HTTPS). Кука antiforgery — `.bulynx.antiforgery`, `SameSite=Strict`.
 - Форма заявки защищена honeypot, проверкой времени заполнения, лимитом
   отправок с одного адреса (`Services/SpamGuard.cs`) и antiforgery-токеном.
   POST-запросы Razor Pages проверяются antiforgery по умолчанию; `/Error`
   оставлен с `[IgnoreAntiforgeryToken]`.
-- Все ответы получают защитные заголовки: CSP, `X-Frame-Options`,
-  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
-  У сервера отключён заголовок `Server`, тело запроса ограничено 32 КБ.
+- Все ответы получают защитные заголовки (CSP, `X-Frame-Options`,
+  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+  У Kestrel отключён заголовок `Server`, тело запроса ограничено 32 КБ,
+  таймаут заголовков — 30 секунд.
 - `/Admin` и `/Identity` отдаются с `no-store` и `X-Robots-Tag: noindex`,
   в `robots.txt` закрыты от обхода.
 - В Production включены `UseHsts` и `UseHttpsRedirection`; локально HSTS
@@ -168,10 +203,3 @@ BuliaPortfolio/
 
 Инструкции по эксплуатации, резервные копии и доступы держите вне
 репозитория: в менеджере паролей или приватном месте.
-
-## Запуск без Visual Studio
-
-```powershell
-dotnet restore
-dotnet run --urls http://localhost:5091
-```
