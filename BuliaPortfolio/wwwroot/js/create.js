@@ -1,11 +1,11 @@
 /* ==========================================================
-   Bulynx — Create page tabs
-   Сегментированный переключатель «Сайт / Бот / ИИ»:
-   ARIA, glide-анимация, hash-ссылки (#site, #bot, #ai).
+   Bulynx — страница «Что создаю»
+   Переключатель «Сайт / Бот / ИИ»: ARIA, клавиатура,
+   подчёркивание-индикатор и hash-ссылки (#site, #bot, #ai).
    ========================================================== */
 
 (() => {
-    const tabs = document.querySelector('.g-create-tabs');
+    const tabs = document.querySelector('.c-tabs');
     if (!tabs) return;
 
     const buttons = Array.from(tabs.querySelectorAll('[data-tab]'));
