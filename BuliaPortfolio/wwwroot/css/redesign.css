@@ -754,7 +754,7 @@
 .c-tabs {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: clamp(34px, 4.5vw, 56px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
@@ -825,7 +825,7 @@
     position: absolute;
     left: 0;
     bottom: -1px;
-    width: calc(100% / 3);
+    width: calc(100% / 2);
     height: 2px;
     background: linear-gradient(90deg, #ffb184, #ff7a3d 55%, #ff5f74);
     box-shadow: 0 0 18px rgba(255, 122, 61, 0.65);
@@ -834,10 +834,6 @@
 
 .c-tabs[data-active="bot"] .c-tab-indicator {
     transform: translateX(100%);
-}
-
-.c-tabs[data-active="ai"] .c-tab-indicator {
-    transform: translateX(200%);
 }
 
 /* ---------- Сцена с панелями ---------- */
@@ -1057,6 +1053,37 @@
 
 .c-site-foot i {
     font-style: normal;
+}
+
+/* реальный скриншот бота в MAX */
+.c-bot-shot {
+    display: grid;
+    gap: 0;
+    width: min(100%, 430px);
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 26px;
+    background: rgba(12, 12, 15, 0.62);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 40px 80px -34px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.c-bot-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.c-bot-shot figcaption {
+    padding: 11px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #9a948a;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 /* чат-пример */

@@ -3,8 +3,8 @@
 @using BuliaPortfolio.Services
 
 @{
-    ViewData["Title"] = "Bulynx — сайты, боты и ИИ-ассистенты для бизнеса";
-    ViewData["Description"] = "Меня зовут Bulynx, ник Bulynx. Делаю сайты, Telegram-ботов и ИИ-ассистентов для небольшого бизнеса: структура, дизайн, код и запуск. Веду проект сам.";
+    ViewData["Title"] = "Сайты для бизнеса под ключ — Bulynx";
+    ViewData["Description"] = "Сайты для небольшого бизнеса под ключ: визитка, лендинг или каталог. Структура, дизайн, код и запуск. Цены, сроки и примеры работ.";
     ViewData["BodyClass"] = "page-home";
 
     var contactTgUrl = SiteInfo.TelegramUrl("Здравствуйте! Пишу с сайта по поводу проекта.");
@@ -28,15 +28,15 @@
             <p class="hero-status reveal"><span class="g-pulse"></span> Bulynx · открыт для проектов</p>
 
             <h1 class="reveal reveal-d1">
-                Привет, я <em>Bulynx</em>.<br />
                 Делаю сайты,<br />
-                ботов и ИИ
+                которые приводят<br />
+                <em>клиентов</em>
             </h1>
 
             <p class="g-lead reveal reveal-d2">
-                Под ником Bulynx собираю сайты, Telegram-ботов и ИИ-ассистентов
-                для небольшого бизнеса. Веду проект сам: обсуждаю задачу, рисую
-                дизайн, пишу код и остаюсь на связи после запуска.
+                Bulynx собирает сайты для небольшого бизнеса: визитки, лендинги
+                и каталоги. От задачи и структуры до дизайна, кода и запуска —
+                без лишних этапов и передач между подрядчиками.
             </p>
 
             <div class="g-actions reveal reveal-d3">
@@ -46,8 +46,8 @@
 
             <dl class="g-proof reveal">
                 <div>
-                    <dt>кто делает</dt>
-                    <dd>Bulynx, без студии</dd>
+                    <dt>формат</dt>
+                    <dd>визитка · лендинг · каталог</dd>
                 </div>
                 <div>
                     <dt>стек</dt>
@@ -60,9 +60,9 @@
             </dl>
         </div>
 
-        @* Личная сцена: жидкость на canvas, орбиты и стеклянная карточка-визитка *@
+        @* Сцена: жидкость на canvas, орбиты и стеклянная карточка бренда *@
         <div class="hero-stage reveal reveal-d2" id="liquidStage" role="img"
-             aria-label="Bulynx: сайты, Telegram-боты и ИИ-ассистенты. Стек: ASP.NET Core, C#, JavaScript, SQL Server.">
+             aria-label="Bulynx: сайты для бизнеса и бот для заявок в MAX. Стек: ASP.NET Core, C#, JavaScript, SQL Server.">
             <canvas id="liquidCanvas" aria-hidden="true"></canvas>
             <div class="hs-aura" aria-hidden="true"></div>
 
@@ -71,9 +71,9 @@
                 <i class="hs-ring hs-ring-b"></i>
                 <i class="hs-ring hs-ring-c"></i>
                 <span class="hs-orbit hs-orbit-site">сайты</span>
-                <span class="hs-orbit hs-orbit-bot">боты</span>
-                <span class="hs-orbit hs-orbit-ai">ИИ</span>
-                <span class="hs-orbit hs-orbit-design">дизайн</span>
+                <span class="hs-orbit hs-orbit-bot">бот в MAX</span>
+                <span class="hs-orbit hs-orbit-ai">дизайн</span>
+                <span class="hs-orbit hs-orbit-design">запуск</span>
             </div>
 
             <div class="hs-card">
@@ -83,11 +83,11 @@
                 </div>
 
                 <div class="hs-monogram" aria-hidden="true">
-                    <span>Б</span>
+                    <span>B</span>
                 </div>
 
                 <p class="hs-name">Bulynx</p>
-                <p class="hs-role">сайты · Telegram-боты ·<br />ИИ-ассистенты</p>
+                <p class="hs-role">сайты · интерфейсы ·<br />бот в MAX</p>
 
                 <div class="hs-stack" aria-hidden="true">
                     <span>ASP.NET Core</span>
@@ -97,7 +97,7 @@
                 </div>
             </div>
 
-            <div class="hs-foot hs-foot-a"><b>01</b> один подрядчик на весь проект</div>
+            <div class="hs-foot hs-foot-a"><b>01</b> от задачи до запуска</div>
             <div class="hs-foot hs-foot-b"><b>02</b> дизайн, код и запуск</div>
         </div>
     </div>
@@ -108,11 +108,11 @@
     <div class="container">
         <div class="g-section-head">
             <p class="section-label">что я делаю</p>
-            <h2 class="section-title">Сайт, бот и ИИ —<br />как одна система</h2>
+            <h2 class="section-title">Сайт и бот в MAX —<br />как одна система</h2>
             <p class="g-section-lead">
                 Можно заказать только сайт или только бота. Но когда они связаны,
-                заявка с сайта сразу попадает в мессенджер, а ассистент берёт на себя
-                типовые вопросы.
+                заявка с сайта сразу попадает в MAX, а бот принимает обращение
+                и собирает ответы в готовую заявку.
             </p>
         </div>
 
@@ -128,20 +128,13 @@
             </a>
 
             <a class="g-card g-card-bot reveal reveal-d1" asp-page="/Create" asp-fragment="bot">
-                <span class="g-card-tag">Telegram-бот</span>
+                <span class="g-card-tag">бот в MAX</span>
                 <h3>Бот, который<br />принимает заявки</h3>
-                <p>Задаёт вопросы по сценарию, собирает ответы и присылает готовую заявку вам в Telegram или MAX.</p>
+                <p>Задаёт вопросы по сценарию, собирает ответы и присылает готовую заявку вам в чат MAX.</p>
                 <span class="g-card-foot">стоимость по задаче · от 5 дней <i>↗</i></span>
                 <span class="g-card-art g-art-bot" aria-hidden="true">
                     <i></i><i></i><i></i>
                 </span>
-            </a>
-
-            <a class="g-card g-card-ai reveal reveal-d1" asp-page="/Create" asp-fragment="ai">
-                <span class="g-card-tag">ИИ-ассистент</span>
-                <h3>Ассистент по<br />вашим материалам</h3>
-                <p>Отвечает на частые вопросы по базе знаний, показывает источник и передаёт сложный диалог человеку.</p>
-                <span class="g-card-foot">стоимость по задаче <i>↗</i></span>
             </a>
 
             <a class="g-card g-card-support reveal reveal-d2" href="#contact">
@@ -196,7 +189,7 @@
             <ul class="price-list">
                 <li>Одна страница: услуги, цены, контакты</li>
                 <li>Карта и кнопка мессенджера</li>
-                <li>Заявки приходят на почту и в Telegram</li>
+                <li>Заявки приходят на почту и в MAX</li>
                 <li>Хорошо открывается с телефона</li>
                 <li>2 недели правок бесплатно</li>
             </ul>
@@ -217,7 +210,7 @@
                 <li>До 5 страниц: главная, каталог, о компании</li>
                 <li>Карточки товаров или услуг с фото и ценами</li>
                 <li>Поиск и фильтры по разделам</li>
-                <li>Форма заявки и уведомления в Telegram</li>
+                <li>Форма заявки и уведомления в MAX</li>
                 <li>2 недели правок бесплатно</li>
             </ul>
 
@@ -437,7 +430,7 @@
 
                 <p class="pay-box-item">
                     <strong>Через фриланс-биржу</strong>
-                    Деньги переводятся мне только после того, как вы приняли работу.
+                    Деньги переводятся только после того, как вы приняли работу.
                     Заказ оформляем на <a href="https://www.fl.ru/users/bxlia82/" target="_blank" rel="noopener noreferrer">fl.ru</a>.
                 </p>
 

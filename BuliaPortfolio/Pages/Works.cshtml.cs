@@ -14,8 +14,6 @@ public class WorksModel : PageModel
 
     public IEnumerable<WorkItem> BotWorks => Items.Where(item => item.GroupKey == "bots");
 
-    public IEnumerable<WorkItem> AiWorks => Items.Where(item => item.GroupKey == "ai");
-
     public string JsonLd { get; private set; } = string.Empty;
 
     public void OnGet()
@@ -57,9 +55,9 @@ public class WorksModel : PageModel
         {
             ["@type"] = "CollectionPage",
             ["@id"] = pageUrl + "#works",
-            ["name"] = "Работы — сайты, Telegram-боты и ИИ-решения | Bulynx",
+            ["name"] = "Работы — сайты и бот в MAX | Bulynx",
             ["url"] = pageUrl,
-            ["description"] = "Работы Bulynx: сайты, Telegram-боты и ИИ-решения для малого бизнеса.",
+            ["description"] = "Работы Bulynx: сайты для малого бизнеса и бот для заявок в MAX.",
             ["inLanguage"] = "ru-RU",
             ["isPartOf"] = new Dictionary<string, object?>
             {

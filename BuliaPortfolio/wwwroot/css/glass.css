@@ -636,8 +636,7 @@ body::after {
 
 .g-card-site { grid-column: span 7; min-height: 330px; }
 .g-card-bot { grid-column: span 5; }
-.g-card-ai { grid-column: span 5; }
-.g-card-support { grid-column: span 7; }
+.g-card-support { grid-column: 1 / -1; }
 
 .g-card-tag {
     position: relative;
@@ -1652,9 +1651,12 @@ body::after {
 
     .g-card-site,
     .g-card-bot,
-    .g-card-ai,
     .g-card-support {
         grid-column: span 6;
+    }
+
+    .g-card-support {
+        grid-column: 1 / -1;
     }
 
     .project-list {
@@ -1714,7 +1716,6 @@ body::after {
 
     .g-card-site,
     .g-card-bot,
-    .g-card-ai,
     .g-card-support {
         grid-column: 1 / -1;
         min-height: 230px;

@@ -229,7 +229,7 @@ var legacyRedirects = new Dictionary<string, string>(StringComparer.OrdinalIgnor
 	["/Destroyer"] = "/Works",
 	["/About"] = "/Works",
 	["/Sites"] = "/Create#site",
-	["/AI"] = "/Create#ai"
+	["/AI"] = "/Create#bot"
 };
 
 app.Use(async (context, next) =>

@@ -2,12 +2,12 @@
 @using BuliaPortfolio.Services
 
 @{
-    ViewData["Title"] = "Что создаю и как работаю — сайты, боты и ИИ-ассистенты | Bulynx";
-    ViewData["Description"] = "Сайты под ключ, Telegram-боты и ИИ-ассистенты для бизнеса. Один подрядчик: структура, дизайн, разработка, запуск. Здесь же — процесс работы, сроки, оплата и правки.";
+    ViewData["Title"] = "Что создаю и как работаю — сайты и бот в MAX | Bulynx";
+    ViewData["Description"] = "Сайты под ключ и бот для заявок в MAX. Структура, дизайн, разработка, запуск. Здесь же — процесс работы, сроки, оплата и правки.";
     ViewData["CanonicalPath"] = "/Create";
     ViewData["BodyClass"] = "page-create";
 
-    var telegramUrl = SiteInfo.TelegramUrl("Здравствуйте! Хочу обсудить проект: сайт, бота или ИИ-ассистента.");
+    var telegramUrl = SiteInfo.TelegramUrl("Здравствуйте! Хочу обсудить проект: сайт или бота в MAX.");
 }
 
 @section Styles {
@@ -26,10 +26,10 @@
         <div class="c-hero-top">
             <div class="c-hero-copy">
                 <p class="plain-kicker reveal">что создаю · как работаю</p>
-                <h1 class="reveal reveal-d1">Сайты, боты<br />и <em>ИИ-ассистенты</em></h1>
+                <h1 class="reveal reveal-d1">Сайты<br />и <em>бот в MAX</em></h1>
                 <p class="c-lead reveal reveal-d2">
-                    Три направления и один процесс: от первого сообщения до запуска.
-                    Всё делает один человек — Bulynx, без передач между
+                    Два направления и один процесс: от первого сообщения до запуска.
+                    Структура, дизайн, код и запуск — в одних руках, без передач между
                     подрядчиками.
                 </p>
 
@@ -40,10 +40,10 @@
             </div>
 
             <aside class="c-hero-note reveal reveal-d2">
-                <p class="c-note-label">кто ведёт проект</p>
-                <p class="c-note-name">Bulynx <span>/ Bulynx</span></p>
+                <p class="c-note-label">подход</p>
+                <p class="c-note-name">Bulynx</p>
                 <p class="c-note-text">
-                    Пишу код, рисую интерфейсы и сам общаюсь с вами. Поэтому ничего
+                    Код, интерфейсы и общение с вами — на одном подрядчике. Поэтому ничего
                     не теряется по дороге между дизайнером, разработчиком и менеджером.
                 </p>
                 <ul class="c-note-tags">
@@ -51,7 +51,7 @@
                     <li>C#</li>
                     <li>JavaScript</li>
                     <li>SQL Server</li>
-                    <li>Telegram Bot API</li>
+                    <li>MAX</li>
                 </ul>
             </aside>
         </div>
@@ -64,11 +64,7 @@
             </button>
             <button class="c-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-bot" id="tab-bot" data-tab="bot" tabindex="-1">
                 <span class="c-tab-num">02</span>
-                <span class="c-tab-copy"><b>Telegram-бот</b><small>заявки, вопросы, уведомления</small></span>
-            </button>
-            <button class="c-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai" data-tab="ai" tabindex="-1">
-                <span class="c-tab-num">03</span>
-                <span class="c-tab-copy"><b>ИИ-ассистент</b><small>ответы по вашей базе знаний</small></span>
+                <span class="c-tab-copy"><b>Бот в MAX</b><small>заявки, вопросы, уведомления</small></span>
             </button>
             <i class="c-tab-indicator" aria-hidden="true"></i>
         </div>
@@ -88,7 +84,7 @@
                     <ul class="c-list">
                         <li><b>Структура и тексты.</b> Что показать на первом экране, какие блоки нужны и в каком порядке.</li>
                         <li><b>Дизайн под задачу.</b> Без готового шаблона: подбираю настроение, типографику и графику.</li>
-                        <li><b>Адаптив и форма.</b> Телефон, планшет, компьютер; заявки на почту и в Telegram.</li>
+                        <li><b>Адаптив и форма.</b> Телефон, планшет, компьютер; заявки на почту и в MAX.</li>
                         <li><b>Запуск.</b> Помогаю с доменом и хостингом, передаю файлы и доступы.</li>
                     </ul>
 
@@ -115,20 +111,20 @@
                 </div>
             </div>
 
-            @* --- БОТ --- *@
+            @* --- БОТ В MAX --- *@
             <div class="c-panel" id="panel-bot" role="tabpanel" aria-labelledby="tab-bot" data-panel="bot" hidden>
                 <div class="c-panel-copy">
-                    <p class="c-panel-label">Telegram · MAX · сайт</p>
+                    <p class="c-panel-label">бот в MAX</p>
                     <h2>Бот, который<br />принимает заявки</h2>
                     <p>
-                        Собираю сценарий под ваш процесс: бот задаёт вопросы, сохраняет
-                        ответы и присылает готовую заявку туда, где вам удобно её видеть.
+                        Собираю сценарий под ваш процесс: бот в MAX задаёт вопросы,
+                        сохраняет ответы и присылает готовую заявку вам в чат.
                     </p>
 
                     <ul class="c-list">
                         <li><b>Сценарий и ветки.</b> Вопросы идут по делу и не превращаются в длинную анкету.</li>
                         <li><b>Сбор ответов.</b> Имя, контакт, услуга и удобное время складываются в одну заявку.</li>
-                        <li><b>Уведомления.</b> Заявка приходит в Telegram или MAX; при необходимости — напоминания.</li>
+                        <li><b>Готовая заявка.</b> Ответы приходят одним сообщением — их удобно сразу обработать.</li>
                         <li><b>Передача человеку.</b> Если вопрос не по сценарию, диалог уходит вам.</li>
                     </ul>
 
@@ -139,68 +135,15 @@
                 </div>
 
                 <div class="c-panel-visual">
-                    <div class="c-chat" aria-hidden="true">
-                        <div class="c-chat-head">
-                            <span class="c-chat-avatar"></span>
-                            <b>Бот для заявок</b>
-                            <small>пример диалога</small>
-                        </div>
-                        <div class="c-bubble in">Здравствуйте! Что нужно сделать?</div>
-                        <div class="c-bubble out">Нужен сайт для автосервиса</div>
-                        <div class="c-bubble in">Понял. Когда удобно созвониться?</div>
-                        <div class="c-bubble out">Завтра после 12:00</div>
-                        <div class="c-result">
-                            <span>Заявка собрана</span>
-                            <b>сайт · завтра после 12:00</b>
-                        </div>
-                    </div>
+                    <figure class="c-bot-shot">
+                        <img src="~/images/works/max-bot.webp"
+                             alt="Скриншот диалога с ботом для заявок в MAX"
+                             width="800" height="658" loading="lazy" decoding="async" />
+                        <figcaption>настоящий диалог с ботом в MAX</figcaption>
+                    </figure>
 
                     <div class="c-flow" aria-hidden="true">
                         <span>вопрос</span><i></i><span>ответ</span><i></i><span>готовая заявка</span>
-                    </div>
-                </div>
-            </div>
-
-            @* --- ИИ --- *@
-            <div class="c-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-panel="ai" hidden>
-                <div class="c-panel-copy">
-                    <p class="c-panel-label">ИИ-ассистент</p>
-                    <h2>Ассистент по вашей<br />базе знаний</h2>
-                    <p>
-                        Загружаю ваши документы, прайсы и частые вопросы. Ассистент отвечает
-                        по найденным фрагментам, показывает источник и не берётся отвечать
-                        за пределами базы.
-                    </p>
-
-                    <ul class="c-list">
-                        <li><b>База знаний.</b> Только ваши материалы: договоры, прайсы, регламенты, FAQ.</li>
-                        <li><b>Ответы с источником.</b> Под ответом видно, откуда взята информация.</li>
-                        <li><b>Где работает.</b> На сайте, в Telegram или MAX — в зависимости от задачи.</li>
-                        <li><b>Передача человеку.</b> Сложный или нестандартный вопрос уходит вам или менеджеру.</li>
-                    </ul>
-
-                    <div class="c-panel-meta">
-                        <div><span>стоимость</span><b>по задаче</b><small>зависит от объёма базы</small></div>
-                        <div><span>срок</span><b>от 7 дней</b><small>после брифа</small></div>
-                    </div>
-                </div>
-
-                <div class="c-panel-visual">
-                    <div class="c-chat" aria-hidden="true">
-                        <div class="c-chat-head">
-                            <span class="c-chat-avatar ai"></span>
-                            <b>ИИ-ассистент</b>
-                            <small>пример диалога</small>
-                        </div>
-                        <div class="c-bubble out">Работаете с юрлицами?</div>
-                        <div class="c-bubble in">Да. Нужны ИНН и карточка компании — пришлю договор и счёт.</div>
-                        <div class="c-source">Источник: договор поставки, п. 4.2</div>
-                        <div class="c-bubble out">А нужен нестандартный объём?</div>
-                        <div class="c-bubble in">Это вне базы знаний. Передаю вопрос человеку — он ответит в рабочее время.</div>
-                    </div>
-
-                    <div class="c-flow" aria-hidden="true">
-                        <span>вопрос</span><i></i><span>поиск по базе</span><i></i><span>ответ + источник</span>
                     </div>
                 </div>
             </div>
@@ -215,7 +158,7 @@
             <p class="section-label">как я работаю</p>
             <h2>От первого сообщения<br />до запуска</h2>
             <p>
-                Один процесс для сайта, бота и ассистента. На каждом этапе понятно,
+                Один процесс для сайта и бота в MAX. На каждом этапе понятно,
                 что происходит сейчас и что нужно от вас.
             </p>
 
@@ -226,7 +169,7 @@
                 </div>
                 <div>
                     <dt>сроки</dt>
-                    <dd>Визитка — 5–7 дней, каталог — 10–14 дней. Бот или ассистент — обычно от 5–7 дней.</dd>
+                    <dd>Визитка — 5–7 дней, каталог — 10–14 дней. Бот в MAX — обычно от 5–7 дней.</dd>
                 </div>
                 <div>
                     <dt>правки</dt>
@@ -306,7 +249,7 @@
                     <div class="c-price-term">10–14 дней</div>
                 </div>
                 <div class="c-price-row">
-                    <div><b>Бот или ИИ-ассистент</b><span>сценарий, интеграции, база знаний</span></div>
+                    <div><b>Бот в MAX</b><span>сценарий, заявки, уведомления</span></div>
                     <div class="c-price-num">по задаче</div>
                     <div class="c-price-term">от 5–7 дней</div>
                 </div>
@@ -338,19 +281,19 @@
         <div class="faq-list">
             <details class="faq-item reveal">
                 <summary>Сайт и бот можно заказать вместе?</summary>
-                <p>Да, и так чаще всего получается. Сайт приводит заявку, бот её принимает и уведомляет вас. Считаю как один проект — без двойной работы.</p>
+                <p>Да, и так чаще всего получается. Сайт приводит заявку, бот в MAX её принимает и уведомляет вас. Считаю как один проект — без двойной работы.</p>
             </details>
             <details class="faq-item reveal">
                 <summary>Сколько стоит?</summary>
-                <p>Визитка — от 15 000 ₽, каталог — от 30 000 ₽. Бот и ИИ-ассистент считаются по задаче. Точную сумму называю после короткого описания.</p>
+                <p>Визитка — от 15 000 ₽, каталог — от 30 000 ₽. Бот в MAX считается по задаче. Точную сумму называю после короткого описания.</p>
             </details>
             <details class="faq-item reveal">
                 <summary>Сколько времени займёт?</summary>
-                <p>Визитка — 5–7 дней, каталог — 10–14 дней. Бот или ассистент — обычно от 5–7 дней. Срок зависит от готовности материалов и интеграций.</p>
+                <p>Визитка — 5–7 дней, каталог — 10–14 дней. Бот в MAX — обычно от 5–7 дней. Срок зависит от готовности материалов и сценария.</p>
             </details>
             <details class="faq-item reveal">
                 <summary>Что нужно от меня?</summary>
-                <p>Описание задачи, примеры материалов и доступы к мессенджеру или CRM. Если чего-то нет — помогу собрать и сформулировать.</p>
+                <p>Описание задачи, примеры материалов и доступ к MAX. Если чего-то нет — помогу собрать и сформулировать.</p>
             </details>
             <details class="faq-item reveal">
                 <summary>Кому принадлежит результат?</summary>
