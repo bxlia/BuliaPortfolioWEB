@@ -387,14 +387,92 @@
     pointer-events: none;
 }
 
-.ag-arch img {
-    width: 100%;
-    height: 112%;
-    object-fit: cover;
-    object-position: 36% center;
-    filter: sepia(0.14) saturate(0.92) contrast(1.03);
-    transform: translateY(var(--ag-parallax, 0px));
-    will-change: transform;
+/* Типографская обложка выпуска вместо иллюстрации */
+.ag-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(96px, 21vw, 150px) clamp(20px, 3vw, 34px) clamp(24px, 3vw, 32px);
+    background:
+        radial-gradient(circle at 50% 24%, rgba(201, 139, 46, 0.55) 0 clamp(46px, 7vw, 76px), transparent calc(clamp(46px, 7vw, 76px) + 1px)),
+        repeating-linear-gradient(180deg, transparent 0 32px, rgba(42, 33, 24, 0.09) 32px 33px),
+        linear-gradient(180deg, #efe4cc 0%, #dfcda9 58%, #cdb687 100%);
+}
+
+.ag-cover-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(42, 33, 24, 0.28);
+    color: #5c4a35;
+    font-family: var(--ag-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.ag-cover-title {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    margin: auto 0;
+    text-align: center;
+}
+
+.ag-cover-title span {
+    color: var(--ag-forest);
+    font-family: var(--ag-serif);
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-style: italic;
+}
+
+.ag-cover-title b {
+    color: var(--ag-ink);
+    font-family: var(--ag-serif);
+    font-size: clamp(84px, 10vw, 132px);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.82;
+}
+
+.ag-cover-title sup {
+    margin-left: 0.04em;
+    color: var(--ag-rust);
+    font-size: 0.38em;
+    vertical-align: super;
+}
+
+.ag-cover-title em {
+    color: #4d4032;
+    font-family: var(--ag-sans);
+    font-size: 10.5px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.ag-cover-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(42, 33, 24, 0.28);
+}
+
+.ag-cover-foot span {
+    padding: 5px 10px;
+    border: 1px solid rgba(42, 33, 24, 0.32);
+    border-radius: 999px;
+    background: rgba(246, 240, 227, 0.45);
+    color: #3d3023;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .ag-hero-note {
@@ -730,7 +808,11 @@
     align-items: start;
 }
 
-.ag-spread figure { position: relative; margin: 0; overflow: hidden; background: #d9cfb9; }
+.ag-spread-a,
+.ag-spread-b {
+    position: relative;
+    overflow: hidden;
+}
 
 .ag-spread-a {
     grid-column: 1 / 8;
@@ -746,25 +828,124 @@
     box-shadow: 0 28px 50px -32px rgba(42, 33, 24, 0.6);
 }
 
-.ag-spread figure img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: sepia(0.12) saturate(0.94);
-    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+/* Календарь сезона */
+.ag-cal {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 3vw, 38px);
+    background:
+        radial-gradient(90% 90% at 100% 0%, rgba(201, 139, 46, 0.35), transparent 55%),
+        var(--ag-forest-deep);
+    color: var(--ag-paper);
 }
 
-.ag-spread figure:hover img { transform: scale(1.05); }
+.ag-cal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-right: clamp(60px, 8vw, 104px);
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(246, 240, 227, 0.25);
+    color: #d8cbb4;
+    font-family: var(--ag-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
 
-.ag-spread figcaption {
-    position: absolute;
-    left: 16px;
-    bottom: 16px;
-    padding: 7px 14px;
-    background: var(--ag-paper);
+.ag-cal-head b {
+    color: var(--ag-wheat);
     font-family: var(--ag-serif);
-    font-size: 15px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.ag-cal-list {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-content: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ag-cal-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ag-cal-list em {
+    order: -1;
+    color: var(--ag-wheat);
+    font-family: var(--ag-serif);
+    font-size: clamp(34px, 4.4vw, 54px);
     font-style: italic;
+    line-height: 1;
+}
+
+.ag-cal-list span {
+    color: #d8cbb4;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.ag-cal-list b {
+    font-family: var(--ag-serif);
+    font-size: clamp(16px, 1.55vw, 21px);
+    font-weight: 400;
+    line-height: 1.18;
+}
+
+/* Карточка доставки */
+.ag-stat {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 2.6vw, 30px);
+    background:
+        radial-gradient(100% 100% at 100% 0%, rgba(201, 139, 46, 0.32), transparent 60%),
+        var(--ag-paper-2);
+    color: var(--ag-ink);
+}
+
+.ag-stat-label {
+    color: var(--ag-muted);
+    font-family: var(--ag-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.ag-stat-num {
+    margin-top: auto;
+    color: var(--ag-forest);
+    font-family: var(--ag-serif);
+    font-size: clamp(110px, 13vw, 180px);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 0.78;
+}
+
+.ag-stat-unit {
+    margin-top: 6px;
+    font-family: var(--ag-serif);
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-style: italic;
+}
+
+.ag-stat p {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--ag-line);
+    color: var(--ag-ink-2);
+    font-size: 13.5px;
+    line-height: 1.5;
 }
 
 .ag-quote {
@@ -1022,8 +1203,14 @@
     .ag-ledger td:nth-child(2) { font-size: 11.5px; }
 
     .ag-spread { gap: 10px; }
-    .ag-spread-a { grid-column: 1 / 13; aspect-ratio: 4 / 3.4; border-radius: 4px 120px 4px 4px; }
-    .ag-spread-b { grid-column: 3 / 13; margin-top: -36px !important; aspect-ratio: 3 / 3.1; border-width: 6px; z-index: 2; }
+    .ag-spread-a { grid-column: 1 / 13; aspect-ratio: auto; min-height: 310px; border-radius: 4px 92px 4px 4px; }
+    .ag-cal { padding: 20px 18px 48px; }
+    .ag-cal-head { padding-right: 58px; }
+    .ag-cal-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 16px 14px; margin-top: 16px; }
+    .ag-cal-list em { font-size: 34px; }
+    .ag-cal-list b { font-size: 17px; }
+    .ag-spread-b { grid-column: 3 / 13; margin-top: -36px !important; aspect-ratio: 3 / 3.4; border-width: 6px; z-index: 2; }
+    .ag-stat-num { font-size: 110px; }
     .ag-quote { padding: 18px 18px 8px; }
     .ag-quote p { font-size: 22px; }
 
@@ -1062,5 +1249,4 @@
     }
 
     .ag-marquee-track { animation: none !important; }
-    .ag-arch img { transform: none !important; }
 }

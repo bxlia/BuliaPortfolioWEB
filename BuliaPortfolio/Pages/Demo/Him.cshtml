@@ -16,7 +16,7 @@
     <meta property="og:title" content="Поставщик промышленной химии — пример сайта" />
     <meta property="og:description" content="Каталог, условия поставки, заявка на прайс. Демонстрационный сайт." />
     <meta property="og:url" content="@pageUrl" />
-    <meta property="og:image" content="@(baseUrl)/images/demo/him-hero.jpg" />
+    <meta property="og:image" content="@(baseUrl)/images/shots/him-hero.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Поставщик промышленной химии — демо-пример сайта</title>
     <script>document.documentElement.classList.add("hm-js");</script>
@@ -104,14 +104,34 @@
 
                 <figure class="hm-hero-figure" data-parallax>
                     <div class="hm-figure-bar">
-                        <span>FIG. 01 — установка синтеза</span>
+                        <span>FIG. 01 — паспорт партии</span>
                         <i class="hm-dot" aria-hidden="true"></i>
                     </div>
                     <div class="hm-figure-media">
-                        <img src="~/images/demo/him-hero.jpg" alt="Промышленная установка химического производства" width="1100" height="1043" />
+                        <div class="hm-sheet" aria-hidden="true">
+                            <div class="hm-sheet-top">
+                                <span>коагулянт · водоподготовка</span>
+                                <span>партия № 0417-А</span>
+                            </div>
+                            <div class="hm-sheet-main">
+                                <span class="hm-sheet-name">сульфат алюминия</span>
+                                <b class="hm-sheet-formula">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></b>
+                                <span class="hm-sheet-sub">технический, очищенный · ГОСТ 12966-85</span>
+                            </div>
+                            <dl class="hm-sheet-specs">
+                                <div><dt>массовая доля Al₂O₃</dt><dd>16,5 %</dd></div>
+                                <div><dt>нерастворимый остаток</dt><dd>≤ 0,5 %</dd></div>
+                                <div><dt>кислотность, pH</dt><dd>3,0–3,5</dd></div>
+                                <div><dt>фасовка</dt><dd>25 кг / биг-бэг</dd></div>
+                            </dl>
+                            <div class="hm-sheet-foot">
+                                <span>склад · Москва</span>
+                                <span>паспорт качества в комплекте</span>
+                            </div>
+                        </div>
                     </div>
                     <figcaption>
-                        <span>поставки на производства</span>
+                        <span>паспорт качества на каждую партию</span>
                         <span>партия от 1 канистры</span>
                     </figcaption>
                 </figure>
@@ -278,7 +298,7 @@
                 <h2>Ходовые позиции<br />в наличии</h2>
                 <p>
                     Держим ходовые позиции на складе, поэтому не нужно ждать поставку месяц.
-                    На фото — фасовка и условия хранения.
+                    Ниже — фасовка, в которой отгружаем заказы, и условия склада.
                 </p>
                 <ul class="hm-check">
                     <li>Канистры, мешки и биг-бэги</li>
@@ -290,11 +310,46 @@
 
             <div class="hm-warehouse-media">
                 <figure class="hm-wh-photo hm-wh-main hm-reveal">
-                    <img src="~/images/demo/him-warehouse.jpg" alt="Канистры и мешки с химической продукцией на складе" width="900" height="600" loading="lazy" decoding="async" />
+                    <div class="hm-wh-table" aria-hidden="true">
+                        <div class="hm-wh-row hm-wh-row-head">
+                            <span>фасовка</span>
+                            <b>объём</b>
+                            <small>для чего</small>
+                        </div>
+                        <div class="hm-wh-row">
+                            <span>канистра</span>
+                            <b>5 л</b>
+                            <small>автохимия, ЖКХ</small>
+                        </div>
+                        <div class="hm-wh-row">
+                            <span>мешок</span>
+                            <b>25 кг</b>
+                            <small>реагенты, соли</small>
+                        </div>
+                        <div class="hm-wh-row">
+                            <span>биг-бэг</span>
+                            <b>1000 кг</b>
+                            <small>коагулянты, флокулянты</small>
+                        </div>
+                    </div>
                     <figcaption><b>склад</b> ходовые позиции</figcaption>
                 </figure>
                 <figure class="hm-wh-photo hm-wh-sub hm-reveal" style="--d:.12s">
-                    <img src="~/images/demo/him-hero.jpg" alt="Промышленное производство, куда поставляется химия" width="1100" height="1043" loading="lazy" decoding="async" />
+                    <div class="hm-wh-info" aria-hidden="true">
+                        <div class="hm-wh-info-top">
+                            <span>склад · Москва</span>
+                            <i></i>
+                        </div>
+                        <div class="hm-wh-info-main">
+                            <b>отгрузка</b>
+                            <span>в день оплаты</span>
+                        </div>
+                        <dl class="hm-wh-info-list">
+                            <div><dt>часы</dt><dd>Пн–Пт 9:00–18:00</dd></div>
+                            <div><dt>самовывоз</dt><dd>со склада в Москве</dd></div>
+                            <div><dt>доставка</dt><dd>ТК по России</dd></div>
+                        </dl>
+                    </div>
                     <figcaption><b>поставки</b> на производства</figcaption>
                 </figure>
             </div>

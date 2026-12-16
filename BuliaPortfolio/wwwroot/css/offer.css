@@ -299,15 +299,15 @@
 }
 
 .demo-shot.auto {
-    background-image: url("/images/demo/auto-hero.jpg");
+    background: linear-gradient(150deg, #1b1d20 0%, #2a2420 55%, #ff4d1c 140%);
 }
 
 .demo-shot.him {
-    background-image: url("/images/demo/him-hero.jpg");
+    background: linear-gradient(150deg, #0b1b33 0%, #123d8f 62%, #e8f0fb 140%);
 }
 
 .demo-shot.agro {
-    background-image: url("/images/demo/agro-hero.jpg");
+    background: linear-gradient(150deg, #23452c 0%, #3f6b45 58%, #d7b26d 140%);
 }
 
 .demo-shot.beauty {

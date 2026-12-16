@@ -16,7 +16,7 @@
     <meta property="og:title" content="Автосервис и шиномонтаж — пример сайта" />
     <meta property="og:description" content="Услуги, цены, запись на ремонт. Демонстрационный сайт." />
     <meta property="og:url" content="@pageUrl" />
-    <meta property="og:image" content="@(baseUrl)/images/demo/auto-hero.jpg" />
+    <meta property="og:image" content="@(baseUrl)/images/shots/autoservice-hero.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Автосервис и шиномонтаж — демо-пример сайта</title>
     <script>document.documentElement.classList.add("as-js");</script>
@@ -45,7 +45,7 @@
 
             <nav class="as-nav" aria-label="Разделы сайта">
                 <a href="#services">Услуги</a>
-                <a href="#works">Фото</a>
+                <a href="#works">Подход</a>
                 <a href="#how">Как записаться</a>
                 <a href="#booking">Контакты</a>
             </nav>
@@ -88,7 +88,26 @@
 
             <div class="as-hero-media as-in as-in-3">
                 <div class="as-hero-frame" data-parallax>
-                    <img src="~/images/demo/auto-hero.jpg" alt="Механик осматривает подвеску автомобиля" width="800" height="533" />
+                    <div class="as-order" aria-hidden="true">
+                        <div class="as-order-head">
+                            <span>заказ-наряд</span>
+                            <b>№ 0417</b>
+                        </div>
+                        <div class="as-order-car">
+                            <span>Kia Rio</span>
+                            <small>1.6 · АКПП · 2019</small>
+                        </div>
+                        <ul class="as-order-list">
+                            <li><span>Замена масла и фильтра</span><b>800 ₽</b></li>
+                            <li><span>Компьютерная диагностика</span><b>1 000 ₽</b></li>
+                            <li><span>Тормозные колодки</span><b>1 500 ₽</b></li>
+                            <li><span>Развал-схождение</span><b>1 800 ₽</b></li>
+                        </ul>
+                        <div class="as-order-total">
+                            <span>Итого по прайсу</span>
+                            <b>5 100 ₽</b>
+                        </div>
+                    </div>
                     <span class="as-frame-corner as-frame-tl" aria-hidden="true"></span>
                     <span class="as-frame-corner as-frame-br" aria-hidden="true"></span>
                 </div>
@@ -227,28 +246,62 @@
         </div>
     </section>
 
-    @* ==================== ФОТО ==================== *@
+    @* ==================== ПОДХОД ==================== *@
     <section class="as-section as-works" id="works">
         <div class="as-wrap as-works-grid">
             <div class="as-works-copy as-reveal">
-                <p class="as-kicker"><span>04</span> как это выглядит</p>
-                <h2>Чистый бокс,<br />инструмент под рукой</h2>
+                <p class="as-kicker"><span>04</span> порядок работы</p>
+                <h2>Всё видно<br />до начала работ</h2>
                 <p>
-                    На рабочем сайте здесь фотографии вашего сервиса и выполненных работ,
-                    а не стоковые картинки.
+                    Осматриваем машину на подъёмнике, называем цену и только потом
+                    берём инструмент. Старые детали показываем и отдаём вместе с заказом.
                 </p>
                 <a class="as-textlink" href="#booking">Записаться на осмотр <span aria-hidden="true">→</span></a>
             </div>
 
             <div class="as-works-photos">
-                <figure class="as-photo as-photo-tall as-reveal">
-                    <img src="~/images/demo/auto-hero.jpg" alt="Работа механика под автомобилем" width="800" height="533" loading="lazy" decoding="async" />
-                    <figcaption><b>01</b> ремонт подвески</figcaption>
-                </figure>
-                <figure class="as-photo as-photo-wide as-reveal" style="--d:.12s">
-                    <img src="~/images/demo/auto-wheel-o.jpg" alt="Колесо автомобиля после шиномонтажа" width="800" height="600" loading="lazy" decoding="async" />
-                    <figcaption><b>02</b> шиномонтаж</figcaption>
-                </figure>
+                <article class="as-photo as-photo-tall as-reveal">
+                    <div class="as-sheet" aria-hidden="true">
+                        <div class="as-sheet-head">
+                            <span>регламент приёмки</span>
+                            <b>01</b>
+                        </div>
+                        <ol class="as-sheet-list">
+                            <li><span>Осмотр на подъёмнике</span><b>10 мин</b></li>
+                            <li><span>Смета и согласование</span><b>до работ</b></li>
+                            <li><span>Ремонт и проверка</span><b>по плану</b></li>
+                            <li><span>Показ старых деталей</span><b>всегда</b></li>
+                        </ol>
+                        <p class="as-sheet-note">Ни одной работы без вашего «да».</p>
+                    </div>
+                </article>
+                <article class="as-photo as-photo-wide as-reveal" style="--d:.12s">
+                    <div class="as-gauge" aria-hidden="true">
+                        <div class="as-gauge-head">
+                            <span>стенд 3D</span>
+                            <b>развал · схождение</b>
+                        </div>
+                        <div class="as-gauge-main">
+                            <span>передняя ось</span>
+                            <b>0°08′</b>
+                            <small>в допуске</small>
+                        </div>
+                        <div class="as-gauge-bars">
+                            <i style="--v:.72"></i>
+                            <i style="--v:.44"></i>
+                            <i style="--v:.58"></i>
+                            <i style="--v:.9"></i>
+                            <i style="--v:.66"></i>
+                            <i style="--v:.5"></i>
+                            <i style="--v:.82"></i>
+                            <i style="--v:.36"></i>
+                        </div>
+                        <div class="as-gauge-foot">
+                            <span>02 / шиномонтаж</span>
+                            <b>2 200 ₽</b>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>

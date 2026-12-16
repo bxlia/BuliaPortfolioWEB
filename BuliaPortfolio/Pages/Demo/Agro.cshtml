@@ -16,7 +16,7 @@
     <meta property="og:title" content="Сельхозтехника и запчасти — пример сайта" />
     <meta property="og:description" content="Техника, запчасти, подбор под хозяйство. Демонстрационный сайт." />
     <meta property="og:url" content="@pageUrl" />
-    <meta property="og:image" content="@(baseUrl)/images/demo/agro-hero.jpg" />
+    <meta property="og:image" content="@(baseUrl)/images/shots/agro-hero.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Сельхозтехника и запчасти — демо-пример сайта</title>
     <script>document.documentElement.classList.add("ag-js");</script>
@@ -99,7 +99,23 @@
                 </svg>
 
                 <figure class="ag-arch" data-parallax>
-                    <img src="~/images/demo/agro-hero.jpg" alt="Трактор обрабатывает поле" width="1200" height="901" />
+                    <div class="ag-cover" aria-hidden="true">
+                        <div class="ag-cover-sun"></div>
+                        <div class="ag-cover-top">
+                            <span>Выпуск № 01</span>
+                            <span>каталог сезона</span>
+                        </div>
+                        <div class="ag-cover-title">
+                            <span>в поле</span>
+                            <b>140<sup>+</sup></b>
+                            <em>моделей техники</em>
+                        </div>
+                        <div class="ag-cover-foot">
+                            <span>мотоблоки</span>
+                            <span>мини-тракторы</span>
+                            <span>навесное</span>
+                        </div>
+                    </div>
                 </figure>
 
                 <div class="ag-hero-note">
@@ -264,7 +280,7 @@
         </div>
     </section>
 
-    @* ==================== ФОТО ==================== *@
+    @* ==================== СЕЗОН ==================== *@
     <section class="ag-section ag-season">
         <div class="ag-wrap">
             <header class="ag-head ag-reveal">
@@ -273,14 +289,24 @@
             </header>
 
             <div class="ag-spread">
-                <figure class="ag-spread-a ag-reveal">
-                    <img src="~/images/demo/agro-hero.jpg" alt="Трактор на вспашке поля" width="1200" height="901" loading="lazy" decoding="async" />
-                    <figcaption>обработка поля</figcaption>
-                </figure>
-                <figure class="ag-spread-b ag-reveal" style="--d:.12s">
-                    <img src="~/images/demo/agro-sunset.jpg" alt="Поле на закате" width="1200" height="800" loading="lazy" decoding="async" />
-                    <figcaption>сезонные работы</figcaption>
-                </figure>
+                <article class="ag-spread-a ag-cal ag-reveal" aria-label="Сезонный календарь работ">
+                    <div class="ag-cal-head">
+                        <span>Сезонный календарь</span>
+                        <b>2026</b>
+                    </div>
+                    <ol class="ag-cal-list">
+                        <li><span>Весна</span><b>Пахота и посевная</b><em>01</em></li>
+                        <li><span>Лето</span><b>Косьба и заготовка</b><em>02</em></li>
+                        <li><span>Осень</span><b>Уборка и вывоз</b><em>03</em></li>
+                        <li><span>Зима</span><b>Обслуживание и ремонт</b><em>04</em></li>
+                    </ol>
+                </article>
+                <article class="ag-spread-b ag-stat ag-reveal" style="--d:.12s">
+                    <span class="ag-stat-label">доставка по региону</span>
+                    <b class="ag-stat-num">2</b>
+                    <span class="ag-stat-unit">дня</span>
+                    <p>Со склада в Москве — самовывоз или доставка до хозяйства.</p>
+                </article>
                 <blockquote class="ag-quote ag-reveal" style="--d:.2s">
                     <p>«Техника должна работать, а не простаивать в ожидании детали».</p>
                     <cite>принцип подбора АгроТех</cite>
