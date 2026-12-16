@@ -510,6 +510,7 @@ code,
 .projects,
 .services,
 .process,
+.faq,
 .contact {
     max-width: var(--max);
     margin: 0 auto;
