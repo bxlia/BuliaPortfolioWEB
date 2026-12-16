@@ -19,91 +19,115 @@
     <meta property="og:image" content="@(baseUrl)/images/demo/him-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Поставщик промышленной химии — демо-пример сайта</title>
-    <script>document.documentElement.classList.add("d-js");</script>
-    <link rel="stylesheet" href="~/css/demo.css" asp-append-version="true" />
+    <script>document.documentElement.classList.add("hm-js");</script>
+    <link rel="stylesheet" href="~/css/demo-him.css" asp-append-version="true" />
     <partial name="_Metrika" />
 </head>
-<body class="d-body him">
-    <div class="d-demo-bar">
-        Демонстрационный сайт. Сделан как пример — это не заказ клиента.
-        <a asp-page="/Index">← вернуться в портфолио</a>
+<body class="hm-body">
+    <div class="hm-demobar">
+        <span class="hm-demobar-code">ДЕМО / 02</span>
+        <span>Химпоставка — пример сайта, не заказ клиента.</span>
+        <a asp-page="/Works">← все работы</a>
     </div>
 
     @* ==================== ШАПКА ==================== *@
-    <header class="d-header">
-        <div class="d-wrap d-header-inner">
-            <a class="d-logo" href="#top">
-                <span class="d-logo-mark">Х</span>
-                Химпоставка<span>.</span>
+    <header class="hm-header" data-header>
+        <div class="hm-wrap hm-header-inner">
+            <a class="hm-logo" href="#top" aria-label="Химпоставка — на главную">
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                    <rect x="2" y="2" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M16 10h8M18 10v8l-6 10a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-10v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M14.5 24h11" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                <span class="hm-logo-text">Химпоставка<small>промышленная химия · опт</small></span>
             </a>
 
-            <nav class="d-nav" aria-label="Разделы сайта">
+            <nav class="hm-nav" aria-label="Разделы сайта">
                 <a href="#catalog">Продукция</a>
                 <a href="#delivery">Поставка</a>
                 <a href="#warehouse">Склад</a>
-                <a href="#request">Заявка</a>
+                <a href="#request">Контакты</a>
             </nav>
 
-            <a class="d-btn d-btn-primary" href="#request">Запросить прайс</a>
+            <a class="hm-btn hm-btn-primary hm-btn-sm" href="#request">Запросить прайс</a>
         </div>
     </header>
 
     @* ==================== ПЕРВЫЙ ЭКРАН ==================== *@
-    <section class="d-hero" id="top">
-        <div class="d-wrap d-hero-grid">
-            <div>
-                <span class="d-kicker d-fade d-fade-1">опт · работаем с 2016 года · доставка по России</span>
+    <section class="hm-hero" id="top">
+        <div class="hm-wrap hm-hero-grid">
+            <div class="hm-hero-copy">
+                <p class="hm-eyebrow hm-in"><span>ТЕХНИЧЕСКИЙ КАТАЛОГ</span> / опт с 2016 года</p>
 
-                <h1 class="d-h1 d-fade d-fade-2">Промышленная химия и реагенты со склада</h1>
+                <h1 class="hm-in hm-in-2">
+                    Промышленная химия<br />
+                    и реагенты <span>со склада</span>
+                </h1>
 
-                <p class="d-lead d-fade d-fade-3">
+                <p class="hm-lead hm-in hm-in-3">
                     Работаем с заводами, ЖКХ и производствами. Отгружаем от одной канистры
                     до фуры, на каждую партию даём паспорт качества.
                 </p>
 
-                <div class="d-actions d-fade d-fade-4">
-                    <a class="d-btn d-btn-primary d-btn-arrow" href="#request">Запросить прайс</a>
-                    <a class="d-btn d-btn-ghost" href="#catalog">Смотреть каталог</a>
+                <div class="hm-actions hm-in hm-in-4">
+                    <a class="hm-btn hm-btn-primary" href="#request">Запросить прайс <i aria-hidden="true">→</i></a>
+                    <a class="hm-btn hm-btn-ghost" href="#catalog">Смотреть каталог</a>
                 </div>
 
-                <ul class="d-hero-points d-fade d-fade-5">
-                    <li>
-                        <strong><span data-count="420">420</span>+</strong>
-                        <span>позиций на складе</span>
-                    </li>
-                    <li>
-                        <strong><span data-count="1">1</span> день</strong>
-                        <span>срок отгрузки</span>
-                    </li>
-                    <li>
-                        <strong><span data-count="9">9</span> лет</strong>
-                        <span>работаем с юрлицами</span>
-                    </li>
-                </ul>
+                <dl class="hm-spec hm-in hm-in-5">
+                    <div>
+                        <dt>позиций на складе</dt>
+                        <dd><b data-count="420">420</b><span>+</span></dd>
+                    </div>
+                    <div>
+                        <dt>срок отгрузки</dt>
+                        <dd><b data-count="1">1</b><span>день</span></dd>
+                    </div>
+                    <div>
+                        <dt>работаем с юрлицами</dt>
+                        <dd><b data-count="9">9</b><span>лет</span></dd>
+                    </div>
+                    <div>
+                        <dt>документы</dt>
+                        <dd><b>ПП</b><span>паспорт партии</span></dd>
+                    </div>
+                </dl>
             </div>
 
-            <div class="d-hero-media d-fade d-fade-3">
-                <img src="~/images/demo/him-hero.jpg" alt="Промышленная установка химического производства" width="1100" height="1043" />
-                <div class="d-float-card">
-                    <span class="d-float-dot" aria-hidden="true"></span>
-                    <span>
-                        <b>Партия от 1 канистры</b>
-                        <small>и до фуры, без минимального заказа</small>
-                    </span>
+            <div class="hm-hero-visual hm-in hm-in-3">
+                <div class="hm-blueprint" aria-hidden="true">
+                    <span class="hm-cross hm-cross-a">+</span>
+                    <span class="hm-cross hm-cross-b">+</span>
+                    <span class="hm-coord">55°45′N / 37°37′E</span>
+                    <span class="hm-scale">масштаб 1:20</span>
+                </div>
+
+                <figure class="hm-hero-figure" data-parallax>
+                    <div class="hm-figure-bar">
+                        <span>FIG. 01 — установка синтеза</span>
+                        <i class="hm-dot" aria-hidden="true"></i>
+                    </div>
+                    <div class="hm-figure-media">
+                        <img src="~/images/demo/him-hero.jpg" alt="Промышленная установка химического производства" width="1100" height="1043" />
+                    </div>
+                    <figcaption>
+                        <span>поставки на производства</span>
+                        <span>партия от 1 канистры</span>
+                    </figcaption>
+                </figure>
+
+                <div class="hm-hero-card">
+                    <p class="hm-hero-card-label">условия партии</p>
+                    <p class="hm-hero-card-value">от 1 канистры<br />до фуры</p>
+                    <p class="hm-hero-card-note">без минимального заказа</p>
                 </div>
             </div>
         </div>
     </section>
 
-    @* ==================== БЕГУЩАЯ СТРОКА ==================== *@
-    <div class="d-ticker" aria-hidden="true">
-        <div class="d-ticker-track">
-            <span>коагулянты</span>
-            <span>флокулянты</span>
-            <span>антифризы</span>
-            <span>омыватели</span>
-            <span>бытовая химия для ЖКХ</span>
-            <span>паспорт качества</span>
+    @* ==================== СТРОКА НАПРАВЛЕНИЙ ==================== *@
+    <div class="hm-strip">
+        <div class="hm-wrap hm-strip-inner">
             <span>коагулянты</span>
             <span>флокулянты</span>
             <span>антифризы</span>
@@ -114,133 +138,232 @@
     </div>
 
     @* ==================== ПРОДУКЦИЯ ==================== *@
-    <section class="d-section" id="catalog">
-        <div class="d-wrap">
-            <h2 class="d-h2 d-reveal">Продукция</h2>
-            <p class="d-sub d-reveal" style="--d-delay: .05s">
-                Основные позиции. Полный прайс — по запросу, с ценами под ваш объём.
-            </p>
+    <section class="hm-section" id="catalog">
+        <div class="hm-wrap">
+            <header class="hm-head hm-reveal">
+                <div>
+                    <p class="hm-eyebrow"><span>01</span> / продукция</p>
+                    <h2>Каталог основных позиций</h2>
+                </div>
+                <p>Полный прайс — по запросу, с ценами под ваш объём.</p>
+            </header>
 
-            <div class="d-grid">
-                <article class="d-card d-reveal">
-                    <div class="d-card-icon" aria-hidden="true">◈</div>
+            <div class="hm-filter hm-reveal" role="tablist" aria-label="Категории продукции">
+                <button class="hm-filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">Все</button>
+                <button class="hm-filter-btn" type="button" role="tab" aria-selected="false" data-filter="water">Водоподготовка</button>
+                <button class="hm-filter-btn" type="button" role="tab" aria-selected="false" data-filter="auto">Автохимия</button>
+                <button class="hm-filter-btn" type="button" role="tab" aria-selected="false" data-filter="utility">ЖКХ</button>
+            </div>
+
+            <div class="hm-cards">
+                <article class="hm-card hm-reveal" data-cat="water">
+                    <div class="hm-card-top">
+                        <span class="hm-card-code">01 / H₂O</span>
+                        <svg class="hm-card-icon" viewBox="0 0 56 56" aria-hidden="true">
+                            <path d="M28 4 10 14v14c0 12 8 19 18 24 10-5 18-12 18-24V14L28 4Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+                            <path d="M28 16c-5 6-8 10-8 14a8 8 0 0 0 16 0c0-4-3-8-8-14Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        </svg>
+                    </div>
                     <h3>Реагенты для водоподготовки</h3>
                     <p>Коагулянты и флокулянты для очистных сооружений. Фасовка 25 кг и биг-бэг.</p>
-                    <span class="d-price">от 1 900 ₽ <small>/ 25 кг</small></span>
+                    <ul class="hm-card-specs">
+                        <li><span>фасовка</span>25 кг / биг-бэг</li>
+                        <li><span>наличие</span>склад, Москва</li>
+                    </ul>
+                    <div class="hm-card-foot">
+                        <span class="hm-price">от 1 900 ₽ <small>/ 25 кг</small></span>
+                        <a class="hm-card-link" href="#request" aria-label="Запросить цену на реагенты для водоподготовки">Запросить <i aria-hidden="true">↗</i></a>
+                    </div>
                 </article>
 
-                <article class="d-card d-reveal" style="--d-delay: .08s">
-                    <div class="d-card-icon" aria-hidden="true">◐</div>
+                <article class="hm-card hm-reveal" data-cat="auto" style="--d:.08s">
+                    <div class="hm-card-top">
+                        <span class="hm-card-code">02 / AUTO</span>
+                        <svg class="hm-card-icon" viewBox="0 0 56 56" aria-hidden="true">
+                            <path d="M12 34h32l-3-9H15l-3 9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                            <path d="M19 25v-6h18v6M22 16h12" fill="none" stroke="currentColor" stroke-width="1.6" />
+                            <circle cx="18" cy="39" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                            <circle cx="38" cy="39" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        </svg>
+                    </div>
                     <h3>Автохимия оптом</h3>
                     <p>Омыватели, антифризы, очистители. Собственная фасовка под вашу марку.</p>
-                    <span class="d-price">от 320 ₽ <small>/ канистра</small></span>
+                    <ul class="hm-card-specs">
+                        <li><span>фасовка</span>канистра 5 л</li>
+                        <li><span>опция</span>фасовка под марку</li>
+                    </ul>
+                    <div class="hm-card-foot">
+                        <span class="hm-price">от 320 ₽ <small>/ канистра</small></span>
+                        <a class="hm-card-link" href="#request" aria-label="Запросить цену на автохимию оптом">Запросить <i aria-hidden="true">↗</i></a>
+                    </div>
                 </article>
 
-                <article class="d-card d-reveal" style="--d-delay: .16s">
-                    <div class="d-card-icon" aria-hidden="true">◍</div>
+                <article class="hm-card hm-reveal" data-cat="utility" style="--d:.16s">
+                    <div class="hm-card-top">
+                        <span class="hm-card-code">03 / ЖКХ</span>
+                        <svg class="hm-card-icon" viewBox="0 0 56 56" aria-hidden="true">
+                            <path d="M14 8h28v40H14z" fill="none" stroke="currentColor" stroke-width="1.6" />
+                            <path d="M22 18h12M22 26h12M22 34h7" stroke="currentColor" stroke-width="1.6" />
+                            <circle cx="37" cy="36" r="6" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        </svg>
+                    </div>
                     <h3>Бытовая химия для ЖКХ</h3>
                     <p>Средства для уборки подъездов и территорий. Концентраты, разводятся водой.</p>
-                    <span class="d-price">от 780 ₽ <small>/ 5 л</small></span>
+                    <ul class="hm-card-specs">
+                        <li><span>фасовка</span>канистра 5 л</li>
+                        <li><span>расход</span>концентрат</li>
+                    </ul>
+                    <div class="hm-card-foot">
+                        <span class="hm-price">от 780 ₽ <small>/ 5 л</small></span>
+                        <a class="hm-card-link" href="#request" aria-label="Запросить цену на бытовую химию для ЖКХ">Запросить <i aria-hidden="true">↗</i></a>
+                    </div>
                 </article>
             </div>
+
+            <p class="hm-catalog-note hm-reveal" data-catalog-note>
+                Показаны основные позиции. Остальное — в полном прайсе по запросу.
+            </p>
         </div>
     </section>
 
     @* ==================== ПОСТАВКА ==================== *@
-    <section class="d-section soft" id="delivery">
-        <div class="d-wrap">
-            <h2 class="d-h2 d-reveal">Как проходит поставка</h2>
-            <p class="d-sub d-reveal" style="--d-delay: .05s">
-                От заявки до отгрузки — обычно один рабочий день.
-            </p>
+    <section class="hm-delivery" id="delivery">
+        <div class="hm-wrap">
+            <header class="hm-head hm-head-light hm-reveal">
+                <div>
+                    <p class="hm-eyebrow"><span>02</span> / поставка</p>
+                    <h2>От заявки до отгрузки</h2>
+                </div>
+                <p>Обычно один рабочий день. Документы и паспорт качества — в комплекте.</p>
+            </header>
 
-            <ol class="d-steps">
-                <li class="d-reveal">
-                    <h3>Заявка и расчёт</h3>
-                    <p>Присылаете список позиций и объём. Считаем цену и срок, отправляем счёт.</p>
+            <ol class="hm-steps">
+                <li class="hm-step hm-reveal">
+                    <span class="hm-step-num">01</span>
+                    <div>
+                        <h3>Заявка и расчёт</h3>
+                        <p>Присылаете список позиций и объём. Считаем цену и срок, отправляем счёт.</p>
+                    </div>
                 </li>
-                <li class="d-reveal" style="--d-delay: .08s">
-                    <h3>Оплата</h3>
-                    <p>По счёту для новых клиентов. Постоянным — по договору с отсрочкой.</p>
+                <li class="hm-step hm-reveal" style="--d:.08s">
+                    <span class="hm-step-num">02</span>
+                    <div>
+                        <h3>Оплата</h3>
+                        <p>По счёту для новых клиентов. Постоянным — по договору с отсрочкой.</p>
+                    </div>
                 </li>
-                <li class="d-reveal" style="--d-delay: .16s">
-                    <h3>Отгрузка</h3>
-                    <p>Самовывоз со склада или доставка. Документы и паспорт качества — в комплекте.</p>
+                <li class="hm-step hm-reveal" style="--d:.16s">
+                    <span class="hm-step-num">03</span>
+                    <div>
+                        <h3>Отгрузка</h3>
+                        <p>Самовывоз со склада или доставка. Документы и паспорт качества — в комплекте.</p>
+                    </div>
                 </li>
             </ol>
+
+            <dl class="hm-delivery-spec hm-reveal">
+                <div><dt>минимальная партия</dt><dd>от 1 канистры</dd></div>
+                <div><dt>доставка</dt><dd>по России, ТК</dd></div>
+                <div><dt>самовывоз</dt><dd>Москва, склад</dd></div>
+                <div><dt>документы</dt><dd>счёт, УПД, паспорт</dd></div>
+            </dl>
         </div>
     </section>
 
     @* ==================== СКЛАД ==================== *@
-    <section class="d-section" id="warehouse">
-        <div class="d-wrap">
-            <h2 class="d-h2 d-reveal">Склад и отгрузка</h2>
-            <p class="d-sub d-reveal" style="--d-delay: .05s">
-                Держим ходовые позиции в наличии, поэтому не нужно ждать поставку месяц.
-            </p>
+    <section class="hm-section" id="warehouse">
+        <div class="hm-wrap hm-warehouse-grid">
+            <div class="hm-warehouse-copy hm-reveal">
+                <p class="hm-eyebrow"><span>03</span> / склад</p>
+                <h2>Ходовые позиции<br />в наличии</h2>
+                <p>
+                    Держим ходовые позиции на складе, поэтому не нужно ждать поставку месяц.
+                    На фото — фасовка и условия хранения.
+                </p>
+                <ul class="hm-check">
+                    <li>Канистры, мешки и биг-бэги</li>
+                    <li>Партии с маркировкой и паспортом</li>
+                    <li>Отгрузка со склада в Москве</li>
+                </ul>
+                <a class="hm-btn hm-btn-primary" href="#request">Уточнить наличие <i aria-hidden="true">→</i></a>
+            </div>
 
-            <div class="d-gallery">
-                <figure class="d-reveal">
+            <div class="hm-warehouse-media">
+                <figure class="hm-wh-photo hm-wh-main hm-reveal">
                     <img src="~/images/demo/him-warehouse.jpg" alt="Канистры и мешки с химической продукцией на складе" width="900" height="600" loading="lazy" decoding="async" />
-                    <figcaption>склад ходовых позиций</figcaption>
+                    <figcaption><b>склад</b> ходовые позиции</figcaption>
                 </figure>
-                <figure class="d-reveal" style="--d-delay: .1s">
+                <figure class="hm-wh-photo hm-wh-sub hm-reveal" style="--d:.12s">
                     <img src="~/images/demo/him-hero.jpg" alt="Промышленное производство, куда поставляется химия" width="1100" height="1043" loading="lazy" decoding="async" />
-                    <figcaption>поставки на производства</figcaption>
+                    <figcaption><b>поставки</b> на производства</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
     @* ==================== ЗАЯВКА ==================== *@
-    <section class="d-cta" id="request">
-        <div class="d-wrap d-cta-inner">
-            <div class="d-reveal">
-                <h2 class="d-h2">Запросить прайс</h2>
-                <p class="d-sub">
+    <section class="hm-request" id="request">
+        <div class="hm-wrap hm-request-grid">
+            <div class="hm-request-copy hm-reveal">
+                <p class="hm-eyebrow"><span>04</span> / заявка</p>
+                <h2>Запросить прайс</h2>
+                <p class="hm-request-lead">
                     Пришлём актуальный прайс и условия по вашему объёму.
                     Обычно отвечаем в течение рабочего дня.
                 </p>
 
-                <ul class="d-cta-list">
-                    <li>Москва, ул. Примерная, 8, офис 208</li>
-                    <li>Пн–Пт с 9:00 до 18:00</li>
-                    <li>Работаем с юрлицами и ИП, по договору</li>
-                    <li>Доставка транспортными компаниями по России</li>
+                <ul class="hm-contact-list">
+                    <li><span>офис</span>Москва, ул. Примерная, 8, офис 208</li>
+                    <li><span>часы</span>Пн–Пт с 9:00 до 18:00</li>
+                    <li><span>клиенты</span>Юрлица и ИП, по договору</li>
+                    <li><span>доставка</span>Транспортными компаниями по России</li>
                 </ul>
             </div>
 
-            <form class="d-form d-reveal" style="--d-delay: .1s" onsubmit="return false;">
-                <label for="demo-company">Компания</label>
-                <input id="demo-company" type="text" placeholder="ООО «Пример»" />
+            <form class="hm-form hm-reveal" style="--d:.1s" data-form novalidate>
+                <div class="hm-form-bar">
+                    <span>ФОРМА ЗАПРОСА</span>
+                    <span>ответ в рабочий день</span>
+                </div>
 
-                <label for="demo-contact">Телефон или почта</label>
-                <input id="demo-contact" type="text" placeholder="+7 900 000-00-00" />
+                <div class="hm-form-grid">
+                    <div class="hm-field">
+                        <label for="hm-company">Компания</label>
+                        <input id="hm-company" name="company" type="text" placeholder="ООО «Пример»" autocomplete="organization" />
+                    </div>
 
-                <label for="demo-need">Что нужно</label>
-                <textarea id="demo-need" rows="3" placeholder="Например: коагулянт, 2 тонны в месяц"></textarea>
+                    <div class="hm-field">
+                        <label for="hm-contact">Телефон или почта</label>
+                        <input id="hm-contact" name="contact" type="text" placeholder="+7 900 000-00-00" autocomplete="tel" />
+                    </div>
 
-                <button class="d-btn d-btn-primary" type="submit">Отправить запрос</button>
-                <p class="d-form-note">
+                    <div class="hm-field hm-field-wide">
+                        <label for="hm-need">Что нужно</label>
+                        <textarea id="hm-need" name="need" rows="4" placeholder="Например: коагулянт, 2 тонны в месяц"></textarea>
+                    </div>
+                </div>
+
+                <button class="hm-btn hm-btn-primary hm-btn-wide" type="submit">Отправить запрос <i aria-hidden="true">→</i></button>
+                <p class="hm-form-note" data-form-note>
                     Это демо-форма. На настоящем сайте заявка приходит на почту и в мессенджер.
                 </p>
             </form>
         </div>
     </section>
 
-    <footer class="d-footer">
-        <div class="d-wrap d-footer-inner">
-            <span>Химпоставка — демонстрационный сайт, сделан как пример работы.</span>
-            <a asp-page="/Index">Вернуться в портфолио</a>
+    <footer class="hm-footer">
+        <div class="hm-wrap hm-footer-inner">
+            <span class="hm-footer-brand">Химпоставка</span>
+            <span>Демонстрационный сайт, сделан как пример работы.</span>
+            <a asp-page="/Works">Вернуться в портфолио</a>
         </div>
     </footer>
 
-    @* Быстрые действия на телефоне *@
-    <div class="d-mobile-cta">
-        <a class="d-btn d-btn-primary" href="#request">Запросить прайс</a>
-        <a class="d-btn d-btn-ghost" href="#catalog">Каталог</a>
+    <div class="hm-mobile-cta">
+        <a class="hm-btn hm-btn-primary" href="#request">Запросить прайс</a>
+        <a class="hm-btn hm-btn-ghost" href="#catalog">Каталог</a>
     </div>
 
-    <script src="~/js/demo.js" asp-append-version="true"></script>
+    <script src="~/js/demo-him.js" asp-append-version="true"></script>
 </body>
 </html>
