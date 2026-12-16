@@ -1,0 +1,286 @@
+@page "/Create"
+@using BuliaPortfolio.Services
+
+@{
+    ViewData["Title"] = "Что я создаю: сайты, боты и ИИ-ассистенты | Bulynx";
+    ViewData["Description"] = "Сайты под ключ, Telegram-боты и ИИ-ассистенты для бизнеса. Один подрядчик: структура, дизайн, разработка, интеграции и запуск. Сроки и стоимость — по задаче.";
+    ViewData["CanonicalPath"] = "/Create";
+    ViewData["BodyClass"] = "page-create";
+
+    var telegramUrl = SiteInfo.TelegramUrl("Здравствуйте! Хочу обсудить проект: сайт, бота или ИИ-ассистента.");
+}
+
+<section class="g-create-hero">
+    <div class="g-aurora" aria-hidden="true">
+        <i class="g-aurora-a"></i>
+        <i class="g-aurora-b"></i>
+        <i class="g-aurora-c"></i>
+    </div>
+
+    <div class="container">
+        <div class="g-create-top">
+            <div class="g-create-copy">
+                <p class="g-eyebrow reveal"><span class="g-pulse"></span> одна студия · три инструмента</p>
+                <h1 class="reveal reveal-d1">Создаю сайты,<br />ботов и <em>ассистентов&nbsp;ИИ</em></h1>
+                <p class="g-lead reveal reveal-d2">
+                    Не набор отдельных услуг, а один процесс. Начинаем с задачи,
+                    собираем работающую систему, запускаем и остаёмся на связи.
+                </p>
+
+                <div class="g-actions reveal reveal-d3">
+                    <a class="main-button" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Обсудить проект</a>
+                    <a class="g-ghost" asp-page="/Works">Смотреть работы <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+
+            <div class="g-create-tabs reveal reveal-d2" role="tablist" aria-label="Что создать">
+                <button class="g-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-site" id="tab-site" data-tab="site">
+                    <span>01</span> Сайт
+                </button>
+                <button class="g-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-bot" id="tab-bot" data-tab="bot">
+                    <span>02</span> Бот
+                </button>
+                <button class="g-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai" data-tab="ai">
+                    <span>03</span> ИИ
+                </button>
+                <i class="g-tab-glider" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <div class="g-create-stage reveal reveal-d3">
+            @* --- САЙТ --- *@
+            <div class="g-panel is-active" id="panel-site" role="tabpanel" aria-labelledby="tab-site" data-panel="site">
+                <div class="g-panel-copy">
+                    <span class="g-card-tag">сайт под ключ</span>
+                    <h2>Сайт, который<br />приводит заявки</h2>
+                    <p>
+                        Визитка, лендинг или каталог. Продумываю структуру и тексты,
+                        рисую дизайн, собираю адаптив и подключаю заявки.
+                    </p>
+                    <ul class="g-checks">
+                        <li>Структура, тексты и логика страниц</li>
+                        <li>Дизайн под ваш бизнес, без шаблона</li>
+                        <li>Форма, Telegram и уведомления</li>
+                        <li>Домен, хостинг и запуск</li>
+                    </ul>
+                    <p class="g-panel-meta">визитка — от 15 000 ₽ · 5–7 дней<br />каталог — от 30 000 ₽ · 10–14 дней</p>
+                </div>
+
+                <div class="g-panel-visual" aria-hidden="true">
+                    <div class="g-browser">
+                        <div class="g-browser-bar"><i></i><i></i><i></i><span>ваш сайт</span></div>
+                        <div class="g-browser-body">
+                            <span class="g-mini-kicker">услуги</span>
+                            <strong>Понятный сайт<br />вместо визитки в PDF</strong>
+                            <span class="g-mini-line w-80"></span>
+                            <span class="g-mini-line w-60"></span>
+                            <div class="g-mini-row"><i></i><i></i><i></i></div>
+                            <div class="g-mini-btn">Оставить заявку</div>
+                        </div>
+                    </div>
+                    <span class="g-float g-float-a">заявка → Telegram</span>
+                    <span class="g-float g-float-c">адаптив</span>
+                </div>
+            </div>
+
+            @* --- БОТ --- *@
+            <div class="g-panel" id="panel-bot" role="tabpanel" aria-labelledby="tab-bot" data-panel="bot" hidden>
+                <div class="g-panel-copy">
+                    <span class="g-card-tag">telegram · max · сайт</span>
+                    <h2>Бот, который<br />принимает заявки</h2>
+                    <p>
+                        Собираю сценарий под ваш процесс: бот задаёт вопросы,
+                        квалифицирует клиента и присылает готовую заявку.
+                    </p>
+                    <ul class="g-checks">
+                        <li>Сценарий и ветки диалога</li>
+                        <li>Заявки в Telegram, MAX или CRM</li>
+                        <li>Уведомления и напоминания</li>
+                        <li>Передача человеку в сложных случаях</li>
+                    </ul>
+                    <p class="g-panel-meta">цена и срок — по задаче<br />обычно от 5 дней</p>
+                </div>
+
+                <div class="g-panel-visual" aria-hidden="true">
+                    <div class="g-chat">
+                        <div class="g-chat-head"><span class="g-chat-avatar"></span><b>ваш бот</b><small>онлайн 24/7</small></div>
+                        <div class="g-bubble in">Здравствуйте! Что нужно сделать?</div>
+                        <div class="g-bubble out">Нужен сайт для автосервиса</div>
+                        <div class="g-bubble in">Понял. Когда удобно созвониться?</div>
+                        <div class="g-bubble out">Завтра после 12:00</div>
+                        <div class="g-chat-result">Заявка собрана → CRM</div>
+                    </div>
+                    <span class="g-float g-float-b">24/7</span>
+                </div>
+            </div>
+
+            @* --- ИИ --- *@
+            <div class="g-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-panel="ai" hidden>
+                <div class="g-panel-copy">
+                    <span class="g-card-tag">ии-ассистент</span>
+                    <h2>Ассистент,<br />который знает продукт</h2>
+                    <p>
+                        Загружаю ваши документы и частые вопросы. Ассистент отвечает
+                        по делу, не выдумывает и передаёт сложное человеку.
+                    </p>
+                    <ul class="g-checks">
+                        <li>База знаний из ваших материалов</li>
+                        <li>Ответы на сайте, в Telegram или MAX</li>
+                        <li>Сбор заявок и передача в CRM</li>
+                        <li>Ограничения и безопасные ответы</li>
+                    </ul>
+                    <p class="g-panel-meta">цена и срок — по задаче<br />запуск от 7 дней</p>
+                </div>
+
+                <div class="g-panel-visual" aria-hidden="true">
+                    <div class="g-chat">
+                        <div class="g-chat-head"><span class="g-chat-avatar ai"></span><b>ИИ-ассистент</b><small>база знаний · 42 файла</small></div>
+                        <div class="g-bubble out">Работаете с юрлицами?</div>
+                        <div class="g-bubble in">Да. Нужны ИНН и карточка компании — пришлю договор и счёт.</div>
+                        <div class="g-bubble out">А сроки?</div>
+                        <div class="g-bubble in">Визитка — 5–7 дней. Точный срок зафиксируем после брифа.</div>
+                        <div class="g-chat-result">Источник: договор, стр. 2</div>
+                    </div>
+                    <span class="g-float g-float-a">ответ за 2 сек</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="g-section g-create-includes">
+    <div class="container">
+        <div class="g-section-head">
+            <span class="section-kicker">что входит</span>
+            <h2 class="section-title">От идеи до запуска</h2>
+            <p class="g-section-lead">Один человек ведёт проект целиком — без передач между подрядчиками.</p>
+        </div>
+
+        <div class="g-include-grid">
+            <article class="g-include reveal">
+                <span>01</span>
+                <h3>Разбираем задачу</h3>
+                <p>Что продаём, кому, какие заявки нужны и что уже есть.</p>
+            </article>
+            <article class="g-include reveal reveal-d1">
+                <span>02</span>
+                <h3>Структура и тексты</h3>
+                <p>Собираю логику страниц и диалога, формулирую оффер.</p>
+            </article>
+            <article class="g-include reveal reveal-d2">
+                <span>03</span>
+                <h3>Дизайн и сборка</h3>
+                <p>Рисую интерфейс, собираю адаптив и подключаю функции.</p>
+            </article>
+            <article class="g-include reveal">
+                <span>04</span>
+                <h3>Интеграции</h3>
+                <p>Формы, Telegram, MAX, CRM, база знаний, уведомления.</p>
+            </article>
+            <article class="g-include reveal reveal-d1">
+                <span>05</span>
+                <h3>Проверка</h3>
+                <p>Телефон, компьютер, скорость, заявки и ошибки.</p>
+            </article>
+            <article class="g-include reveal reveal-d2">
+                <span>06</span>
+                <h3>Запуск и правки</h3>
+                <p>Домен, хостинг, передача доступов и две недели правок.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="g-section g-create-price">
+    <div class="container">
+        <div class="g-price-glass">
+            <div class="g-price-head">
+                <span class="section-kicker">сроки и стоимость</span>
+                <h2 class="section-title">Понятно до старта</h2>
+                <p>Цена фиксируется после короткого брифа и не меняется по ходу. Новые задачи обсуждаем отдельно.</p>
+            </div>
+
+            <div class="g-price-rows">
+                <div class="g-price-row">
+                    <div><b>Сайт-визитка</b><span>одна страница, форма, адаптив</span></div>
+                    <div class="g-price-num">от 15 000 ₽</div>
+                    <div class="g-price-term">5–7 дней</div>
+                </div>
+                <div class="g-price-row">
+                    <div><b>Сайт с каталогом</b><span>до 5 страниц, карточки, фильтры</span></div>
+                    <div class="g-price-num">от 30 000 ₽</div>
+                    <div class="g-price-term">10–14 дней</div>
+                </div>
+                <div class="g-price-row">
+                    <div><b>Бот или ИИ-ассистент</b><span>сценарий, интеграции, база знаний</span></div>
+                    <div class="g-price-num">по задаче</div>
+                    <div class="g-price-term">от 5–7 дней</div>
+                </div>
+                <div class="g-price-row">
+                    <div><b>Поддержка</b><span>правки, блоки, домен и почта</span></div>
+                    <div class="g-price-num">3 000 ₽/мес</div>
+                    <div class="g-price-term">в тот же день</div>
+                </div>
+            </div>
+
+            <div class="g-price-actions">
+                <a class="main-button" asp-page="/Index" asp-fragment="contact">Обсудить проект</a>
+                <a class="g-ghost" asp-page="/Works">Посмотреть работы <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="g-section g-faq g-create-faq">
+    <div class="container g-faq-grid">
+        <div class="g-faq-intro">
+            <span class="section-kicker">вопросы</span>
+            <h2 class="section-title">Частые вопросы</h2>
+            <p>Не нашли свой? Напишите — отвечу в течение дня.</p>
+            <a class="g-ghost" asp-page="/Index" asp-fragment="contact">Задать вопрос <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item reveal">
+                <summary>Сайт и бот можно заказать вместе?</summary>
+                <p>Да, и так чаще всего получается. Сайт приводит заявку, бот её принимает и уведомляет вас. Считаю как один проект — без двойной работы.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Сколько стоит?</summary>
+                <p>Визитка — от 15 000 ₽, каталог — от 30 000 ₽. Бот и ИИ-ассистент считаются по задаче. Точную сумму называю после короткого описания.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Сколько времени займёт?</summary>
+                <p>Визитка — 5–7 дней, каталог — 10–14. Бот или ассистент — обычно от 5–7 дней. Срок зависит от готовности материалов и интеграций.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Что нужно от меня?</summary>
+                <p>Описание задачи, примеры материалов и доступы к мессенджеру или CRM. Если чего-то нет — помогу собрать и сформулировать.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Кому принадлежит результат?</summary>
+                <p>Вам. Отдаю файлы, доступы и домен. Никакой привязки ко мне нет.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="g-create-cta">
+    <div class="container">
+        <div class="g-cta-glass">
+            <div>
+                <span class="section-kicker">следующий шаг</span>
+                <h2>Расскажите задачу —<br />предложу решение</h2>
+                <p>Отвечу в течение дня, скажу стоимость и срок. Без обязательств.</p>
+            </div>
+            <div class="g-cta-actions">
+                <a class="main-button" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+                <a class="g-ghost" asp-page="/Index" asp-fragment="contact">Оставить заявку <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/create.js" asp-append-version="true"></script>
+}

@@ -227,7 +227,9 @@ var legacyRedirects = new Dictionary<string, string>(StringComparer.OrdinalIgnor
 	["/Portfolio"] = "/Works",
 	["/Games"] = "/Works",
 	["/Destroyer"] = "/Works",
-	["/About"] = "/Works"
+	["/About"] = "/Works",
+	["/Sites"] = "/Create#site",
+	["/AI"] = "/Create#ai"
 };
 
 app.Use(async (context, next) =>
@@ -295,8 +297,7 @@ app.MapGet("/sitemap.xml", (HttpRequest request) =>
 	[
 		"/",
 		"/Works",
-		"/Sites",
-		"/AI",
+		"/Create",
 		"/Landing",
 		"/Case",
 		"/SaitDlyaAvtoservisa",
