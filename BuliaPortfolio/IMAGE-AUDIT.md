@@ -17,8 +17,9 @@
 | `landing-hero.webp`, `landing-formats.webp`, `landing-calc.webp` | WorkCatalog, OG `/Landing` | Новый `/Landing`: первый экран, форматы, калькулятор |
 | `bulynx-home.webp`, `bulynx-create.webp`, `bulynx-works.webp` | WorkCatalog | Текущие главная, `/Create`, `/Works` |
 
-Удалены как устаревшие: `ai-dialog.webp`, `ai-flow.webp`, `bot-dialog.webp`,
-`bot-flow.webp`, `landing-benefits.webp`, `landing-form.webp`.
+Убраны с сайта и перенесены в архив (`archive/old-images/shots/`):
+`ai-dialog.webp`, `ai-flow.webp`, `bot-dialog.webp`, `bot-flow.webp`,
+`landing-benefits.webp`, `landing-form.webp`.
 
 ## Полностраничные скриншоты (`wwwroot/images/new-orange/works`)
 
@@ -34,9 +35,11 @@ quality 75, герои — 1280×750, quality 82.
 | `case-1280.webp`, `case-390.webp` | 1280 и 390 по ширине | Архив в репозитории | `/Case` целиком |
 | `landing-1280.webp`, `landing-390.webp` | 1280 и 390 по ширине | Архив в репозитории | `/Landing` целиком |
 
-Удалены: `ai-1280.webp`, `ai-390.webp` (страницы `/AI` больше нет),
+Перенесены в архив (`archive/old-images/new-orange/works/`):
+`ai-1280.webp`, `ai-390.webp` (страницы `/AI` больше нет),
 `sites-1280.webp`, `sites-390.webp` (старая страница `/Sites`, сейчас 301
-на `/Create#site`).
+на `/Create#site`). Там же лежат прошлые версии `home-*`, `works-*`,
+`case-*`, `landing-1280/390` — до обновления 16.12.2026.
 
 ## Социальные превью и обложки
 
@@ -45,7 +48,7 @@ quality 75, герои — 1280×750, quality 82.
 | `og-preview.jpg` | 1200×630 | `_Layout.cshtml`, OG `/Demo/Beauty` | Обновлён: первый экран текущей главной |
 | `works/max-bot.webp` | 800×694 | WorkCatalog, `/Create` | Бот в MAX, актуально |
 | `works/form-site.webp` | 900×630 | `Sites.cshtml` | Обновлён: форма заявки с текущей главной |
-| `works/7-beauty-demo.webp` | — | Удалён | Не используется |
+| `works/7-beauty-demo.webp` | — | Перенесён в `archive/old-images/works/` | Не используется |
 
 ## Логотипы и иконки (`wwwroot/images/bulynx`)
 
@@ -61,14 +64,31 @@ quality 75, герои — 1280×750, quality 82.
 `bulynx-mark-amber-tile.png`, `bulynx-word-dark.png`, `bulynx-word-light.png`.
 Оставлены как исходники для иконок и обложек.
 
-## Удалено
+## Архив старых изображений
 
-- `wwwroot/images/projects/` — скриншоты старых учебных проектов
-  (ADO, SQLAcademy, StorageServer, WEB, Landing, buliaPortfolio);
-  на сайте не используются.
-- `wwwroot/images/demo/` — старые иллюстрации демо, заменены CSS-визуалами.
-- `wwwroot/images/new-orange/works/ai-*`, `sites-*` — несуществующие
-  и перенаправленные страницы.
+Старые фото и скриншоты не удаляются безвозвратно, а складываются
+в `archive/old-images/` в репозитории (вне `wwwroot`, на сайт не попадают).
+Там же лежат прошлые версии переснятых изображений (`og-preview.jpg`,
+`works/form-site.webp`, полностраничные скриншоты). Копия архива для
+удобства — в `D:\bulia\bulia-site\old-photos`; в хостинг-zip она не входит.
+
+Что в архиве (пути относительно `archive/old-images/`):
+
+- `projects/` — скриншоты старых учебных проектов (ADO, SQLAcademy,
+  StorageServer, WEB, Landing, buliaPortfolio, ado-app, bulia-portfolio,
+  storageserver-login);
+- `demo/` — старые иллюстрации демо (agro, auto, him, landing), заменены
+  CSS-визуалами; там же `landing-hero.jpg`;
+- `ai/` — старые картинки страницы `/AI`, которой больше нет;
+- `shots/` — `ai-dialog.webp`, `ai-flow.webp`, `bot-dialog.webp`,
+  `bot-flow.webp`, `landing-benefits.webp`, `landing-form.webp`;
+- `works/` — `1-lending`, `7-beauty-demo`, `destroyer-mock`, `form-site`,
+  `max-bot`, `site-bulia` (старые версии в PNG/JPG и прошлые WebP);
+- `new-orange/works/` — `ai-*`, `sites-*` и прошлые версии `home-*`,
+  `works-*`, `case-*`, `landing-*` до обновления 16.12.2026;
+- `og-preview.jpg` — прошлая версия соцпревью;
+- старые логотипы: `brand.svg`, `bulia-logo.png`, `favicon.png`,
+  `favicon.svg`, `logo-mark.png`, `logo-mark-dark.png`.
 
 ## Как обновлять
 

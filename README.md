@@ -159,6 +159,7 @@ BuliaPortfolio/
 │   ├── Admin/Requests.cshtml   заявки, только для роли Admin
 │   └── Shared/                 layout, карточка работы, метрика, вход
 ├── Migrations/                 миграции EF Core
+├── archive/old-images/         старые фото и прошлые версии скриншотов (не публикуются)
 └── wwwroot/
     ├── css/                    site.css, glass.css, redesign.css, pages.css,
     │                           sites.css, portfolio.css, offer.css, landing.css,
