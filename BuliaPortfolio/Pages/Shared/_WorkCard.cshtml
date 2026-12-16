@@ -1,78 +1,101 @@
-@model WorkItem
+@model BuliaPortfolio.Services.WorkItem
 
 @{
-    var firstLetter = string.IsNullOrWhiteSpace(Model.Title)
-        ? "?"
-        : Model.Title.Trim().Substring(0, 1);
-
     var kind = Model.GroupKey switch
     {
         "sites" => "сайт",
         "bots" => "Telegram-бот",
         "ai" => "ИИ-решение",
-        _ => "другое"
+        _ => "работа"
     };
+
+    var images = Model.Images.Where(src => !string.IsNullOrWhiteSpace(src)).ToArray();
+    var count = images.Length;
+    var isExternal = Model.LinkUrl is not null &&
+        (Model.LinkUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+         Model.LinkUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase));
 }
 
-<article class="project-card portfolio-card">
-    <div class="project-media portfolio-media">
-        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+<article class="work-card reveal" data-work-card>
+    <div class="work-media" data-gallery data-count="@count" data-index="0">
+        @if (count > 0)
         {
-            <img class="project-image"
-                 src="@Model.ImageUrl"
-                 alt="@Model.ImageAlt"
-                 width="1200"
-                 height="800"
-                 loading="lazy"
-                 decoding="async" />
+            <div class="work-track">
+                @for (var i = 0; i < count; i++)
+                {
+                    <figure class="work-slide" aria-hidden="@(i == 0 ? "false" : "true")">
+                        <img src="@images[i]"
+                             alt="@(i == 0 ? Model.ImageAlt : $"{Model.Title} — кадр {i + 1}")"
+                             width="1440"
+                             height="900"
+                             loading="lazy"
+                             decoding="async" />
+                    </figure>
+                }
+            </div>
         }
         else
         {
-            <div class="project-placeholder" aria-hidden="true">@firstLetter</div>
+            <div class="work-placeholder" aria-hidden="true">@Model.Title.Substring(0, 1)</div>
         }
 
-        @if (!string.IsNullOrWhiteSpace(Model.StatusLabel))
-        {
-            <span class="portfolio-status is-@Model.StatusKind">@Model.StatusLabel</span>
-        }
+        <div class="work-badges">
+            @if (!string.IsNullOrWhiteSpace(Model.StatusLabel))
+            {
+                <span class="work-badge is-@Model.StatusKind">@Model.StatusLabel</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.MediaNote))
+            {
+                <span class="work-badge is-note">@Model.MediaNote</span>
+            }
+        </div>
 
-        @if (!string.IsNullOrWhiteSpace(Model.MediaNote))
+        @if (count > 1)
         {
-            <span class="portfolio-media-note">@Model.MediaNote</span>
+            <div class="work-nav">
+                <button class="work-arrow" type="button" data-gallery-prev aria-label="Предыдущий кадр проекта @Model.Title">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+                <span class="work-counter" data-gallery-counter aria-live="polite">1 / @count</span>
+                <button class="work-arrow" type="button" data-gallery-next aria-label="Следующий кадр проекта @Model.Title">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+            </div>
         }
     </div>
 
-    <div class="project-body portfolio-body">
-        <div class="portfolio-card-top">
-            <span class="portfolio-kind">@kind</span>
+    <div class="work-body">
+        <div class="work-meta">
+            <span class="work-kind">@kind</span>
+            <span class="work-count">@count @(count == 1 ? "кадр" : count < 5 ? "кадра" : "кадров")</span>
         </div>
 
-        <h3 class="project-title">@Model.Title</h3>
-        <p class="project-short">@Model.Short</p>
+        <h3 class="work-title">@Model.Title</h3>
+        <p class="work-short">@Model.Short</p>
 
         @if (Model.Tags.Length > 0)
         {
-            <ul class="tag-list">
+            <ul class="work-tags">
                 @foreach (var tag in Model.Tags)
                 {
-                    <li class="tag">@tag</li>
+                    <li>@tag</li>
                 }
             </ul>
         }
 
-        <div class="project-buttons portfolio-buttons">
+        <div class="work-actions">
             @if (!string.IsNullOrWhiteSpace(Model.LinkUrl))
             {
-                <a class="main-button" href="@Model.LinkUrl">@Model.LinkLabel</a>
+                <a class="work-link" href="@Model.LinkUrl" target="@(isExternal ? "_blank" : null)" rel="@(isExternal ? "noopener noreferrer" : null)">
+                    @Model.LinkLabel
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7.5 5H15v7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
             }
 
             @if (!string.IsNullOrWhiteSpace(Model.GitHubUrl))
             {
-                <a class="main-button secondary-button"
-                   href="@Model.GitHubUrl"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Код на GitHub
+                <a class="work-link is-ghost" href="@Model.GitHubUrl" target="_blank" rel="noopener noreferrer">
+                    GitHub
                 </a>
             }
         </div>

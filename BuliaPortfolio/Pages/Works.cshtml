@@ -3,7 +3,7 @@
 
 @{
     ViewData["Title"] = "Работы — сайты, Telegram-боты и ИИ-решения | Bulynx";
-    ViewData["Description"] = "Работы Bulynx: сайты для малого бизнеса, Telegram-боты и ИИ-решения. Что было нужно, что сделал и как посмотреть результат.";
+    ViewData["Description"] = "Избранные работы Bulynx: демо-сайты для бизнеса, это портфолио, примеры Telegram-бота и ИИ-ассистента. Скриншоты и ссылки, чтобы открыть каждый проект.";
     ViewData["CanonicalPath"] = "/Works";
 }
 
@@ -15,59 +15,66 @@
     <link rel="stylesheet" href="~/css/portfolio.css" asp-append-version="true" />
 }
 
-@* ==================== ПЕРВЫЙ ЭКРАН: КОРОТКО ОБО МНЕ ==================== *@
-<section class="page-hero">
-    <div class="container page-hero-grid">
-        <div>
-            <p class="page-kicker">работы</p>
-            <h1 class="page-title">Сайты, Telegram-боты и <em>ИИ-решения</em></h1>
-            <p class="page-lead">
-                Меня зовут Bulynx. Делаю сайты для малого бизнеса, Telegram-ботов
-                и небольшие ИИ-решения. Работаю сам: обсуждаю задачу, показываю
-                этапы и отдаю все файлы. Ниже — работы по направлениям.
+@* ==================== ПЕРВЫЙ ЭКРАН ==================== *@
+<section class="works-hero">
+    <div class="g-aurora" aria-hidden="true">
+        <i class="g-aurora-a"></i>
+        <i class="g-aurora-b"></i>
+    </div>
+
+    <div class="container works-hero-grid">
+        <div class="works-hero-copy">
+            <p class="plain-kicker reveal">портфолио · Bulynx</p>
+            <h1 class="reveal reveal-d1">Работы, которые<br />можно <em>открыть</em></h1>
+            <p class="works-lead reveal reveal-d2">
+                Здесь только то, что я готов показать: демо-сайты для разных сфер,
+                это портфолио и примеры бота и ИИ-ассистента. Внутри карточек —
+                несколько кадров, их можно листать.
             </p>
 
-            <div class="page-actions">
+            <div class="works-hero-actions reveal reveal-d3">
                 <a class="main-button" href="/#contact">Обсудить задачу</a>
-                <a class="main-button secondary-button" href="/#prices">Посмотреть цены</a>
+                <a class="g-ghost" href="#sites">Смотреть каталог <span aria-hidden="true">↓</span></a>
             </div>
         </div>
 
-        <div class="page-hero-visual portfolio-hero-visual" aria-hidden="true">
-            <div class="portfolio-board">
-                <div class="portfolio-board-head">
-                    <span>направления</span>
-                    <b>3</b>
-                </div>
+        <aside class="works-index reveal reveal-d2" aria-label="Разделы каталога">
+            <p class="works-index-title">в каталоге</p>
 
-                <ul class="portfolio-board-list">
-                    <li><span>сайты</span><b>@Model.SiteWorks.Count()</b></li>
-                    <li><span>Telegram-боты</span><b>@Model.BotWorks.Count()</b></li>
-                    <li><span>ИИ-решения</span><b>@Model.AiWorks.Count()</b></li>
-                </ul>
+            <a href="#sites">
+                <span><b>01</b> Сайты и лендинги</span>
+                <i>@Model.SiteWorks.Count().ToString("00")</i>
+            </a>
+            <a href="#bots">
+                <span><b>02</b> Telegram-боты</span>
+                <i>@Model.BotWorks.Count().ToString("00")</i>
+            </a>
+            <a href="#ai">
+                <span><b>03</b> ИИ-ассистенты</span>
+                <i>@Model.AiWorks.Count().ToString("00")</i>
+            </a>
 
-                <div class="portfolio-board-foot">
-                    <span>формат</span>
-                    <b>работаю сам</b>
-                </div>
-            </div>
-        </div>
+            <p class="works-index-note">
+                Учебные программы и небольшие эксперименты в каталог не входят —
+                им место в репозиториях, а не в портфолио.
+            </p>
+        </aside>
     </div>
 </section>
 
 @* ==================== САЙТЫ ==================== *@
-<section class="page-section" id="works">
+<section class="works-section" id="sites">
     <div class="container">
-        <div class="page-section-head">
-            <p class="page-kicker">01 / сайты</p>
-            <h2>Сайты для малого бизнеса</h2>
-            <p>
-                Визитки, лендинги и небольшие каталоги. Ниже — демо-сайты
-                и проекты, которые можно открыть.
-            </p>
-        </div>
+        <header class="works-head reveal">
+            <span class="works-num">01</span>
+            <div>
+                <h2>Сайты и лендинги</h2>
+                <p>Четыре демо для разных сфер, светлый лендинг и это портфолио. У каждого демо — свой характер, а не один шаблон с разными цветами.</p>
+            </div>
+            <span class="works-total">@Model.SiteWorks.Count() работ</span>
+        </header>
 
-        <div class="portfolio-grid">
+        <div class="work-grid">
             @foreach (var item in Model.SiteWorks)
             {
                 <partial name="_WorkCard" model="item" />
@@ -76,84 +83,95 @@
     </div>
 </section>
 
-@* ==================== TELEGRAM-БОТЫ ==================== *@
-<section class="page-section" id="bots">
+@* ==================== БОТЫ ==================== *@
+<section class="works-section" id="bots">
     <div class="container">
-        <div class="page-section-head">
-            <p class="page-kicker">02 / Telegram-боты</p>
-            <h2>Боты для заявок и общения</h2>
-            <p>
-                Бот принимает заявку, задаёт вопросы и присылает её вам.
-                Подходит, когда клиенту проще написать в мессенджер, чем звонить.
-            </p>
-        </div>
+        <header class="works-head reveal">
+            <span class="works-num">02</span>
+            <div>
+                <h2>Telegram-боты</h2>
+                <p>Бот для заявок: клиенту не нужно звонить, а владелец получает уже собранные ответы, а не «здравствуйте, перезвоните».</p>
+            </div>
+            <span class="works-total">@Model.BotWorks.Count() работа</span>
+        </header>
 
-        <div class="portfolio-grid">
+        <div class="works-showcase">
             @foreach (var item in Model.BotWorks)
             {
                 <partial name="_WorkCard" model="item" />
             }
+
+            <aside class="works-aside reveal reveal-d1">
+                <p class="works-aside-title">что делает бот</p>
+                <ol>
+                    <li><b>Здоровается и уточняет задачу.</b> Вопросы идут по сценарию, а не сплошным текстом.</li>
+                    <li><b>Собирает ответы.</b> Имя, контакт, услуга и удобное время складываются в одну заявку.</li>
+                    <li><b>Передаёт владельцу.</b> Готовая заявка уходит в Telegram или MAX, её можно сразу обработать.</li>
+                </ol>
+                <p class="works-aside-note">
+                    В карточке — пример диалога и схема веток. Сценарий под конкретный бизнес
+                    собирается после короткого разговора о процессе.
+                </p>
+            </aside>
         </div>
     </div>
 </section>
 
-@* ==================== ИИ-РЕШЕНИЯ ==================== *@
-<section class="page-section" id="ai">
+@* ==================== ИИ ==================== *@
+<section class="works-section" id="ai">
     <div class="container">
-        <div class="page-section-head">
-            <p class="page-kicker">03 / ИИ-решения</p>
-            <h2>Помощники и автоматизация</h2>
-            <p>
-                Небольшие ИИ-решения: ответы на частые вопросы, подсказки
-                и передача заявок в CRM или мессенджер.
-            </p>
-        </div>
+        <header class="works-head reveal">
+            <span class="works-num">03</span>
+            <div>
+                <h2>ИИ-ассистенты</h2>
+                <p>Ассистент отвечает по вашим материалам, а не по памяти модели: показывает источник и умеет передать диалог человеку.</p>
+            </div>
+            <span class="works-total">@Model.AiWorks.Count() работа</span>
+        </header>
 
-        <div class="portfolio-grid">
+        <div class="works-showcase">
             @foreach (var item in Model.AiWorks)
             {
                 <partial name="_WorkCard" model="item" />
             }
+
+            <aside class="works-aside reveal reveal-d1">
+                <p class="works-aside-title">как устроен ассистент</p>
+                <ol>
+                    <li><b>База знаний.</b> Загружаются ваши документы, прайсы, регламенты и частые вопросы.</li>
+                    <li><b>Ответ с опорой на источник.</b> Ассистент отвечает по найденным фрагментам и показывает, откуда взял ответ.</li>
+                    <li><b>Передача человеку.</b> Если тема вне базы или вопрос сложный, диалог уходит вам или менеджеру.</li>
+                </ol>
+                <p class="works-aside-note">
+                    В демо показан пример диалога. Набор функций и стоимость зависят
+                    от объёма базы знаний и места, где ассистент должен работать.
+                </p>
+            </aside>
         </div>
     </div>
 </section>
 
-@if (Model.OtherWorks.Any())
-{
-    <section class="page-section" id="other">
-        <div class="container">
-            <div class="page-section-head">
-                <p class="page-kicker">ещё</p>
-                <h2>Другие работы</h2>
-                <p>Программы и учебные проекты, которые не относятся к трём направлениям выше.</p>
-            </div>
-
-            <div class="portfolio-grid">
-                @foreach (var item in Model.OtherWorks)
-                {
-                    <partial name="_WorkCard" model="item" />
-                }
-            </div>
-        </div>
-    </section>
-}
-
 @* ==================== CTA ==================== *@
-<section class="page-section" id="contact">
+<section class="works-cta-section">
     <div class="container">
-        <div class="page-cta portfolio-cta">
+        <div class="works-cta reveal">
             <div>
-                <p class="page-kicker">следующий шаг</p>
-                <h2>Нужен похожий проект?</h2>
+                <p class="plain-kicker">следующий шаг</p>
+                <h2>Нужен сайт в таком же духе —<br />или совсем другой?</h2>
                 <p>
-                    Расскажите задачу — предложу решение, цену и срок.
-                    Если можно сделать дешевле, скажу об этом сразу.
+                    Расскажите, что за бизнес и какая задача. Предложу структуру,
+                    скажу цену и срок. Если задача решается проще — так и скажу.
                 </p>
             </div>
 
-            <div class="page-cta-actions">
+            <div class="works-cta-actions">
                 <a class="main-button" href="/#contact">Обсудить проект</a>
+                <a class="g-ghost" asp-page="/Create">Что я создаю <span aria-hidden="true">↗</span></a>
             </div>
         </div>
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/gallery.js" asp-append-version="true"></script>
+}
