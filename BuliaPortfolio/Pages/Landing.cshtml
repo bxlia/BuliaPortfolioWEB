@@ -1,424 +1,506 @@
 @page "/Landing"
-@model LandingModel
-
 @{
-    ViewData["Title"] = "Пример лендинга для бизнеса: структура, блоки и цена | Bulynx";
-    ViewData["Description"] = "Готовый пример лендинга: первый экран, услуги с ценами, шаги работы, галерея и форма заявки. Показываю структуру, которая собирает обращения.";
-    ViewData["CanonicalPath"] = "/Landing";
-    ViewData["BodyClass"] = "lp-page";
+    Layout = null;
+    var baseUrl = $"{HttpContext.Request.Scheme}://{HttpContext.Request.Host}";
+    var pageUrl = baseUrl + "/Landing";
+    var telegramUrl = SiteInfo.TelegramUrl("Здравствуйте! Хочу обсудить проект: сайт или бота в MAX.");
+    var telegramCalcUrl = SiteInfo.TelegramUrl("Здравствуйте! Хочу обсудить проект. Ориентир по калькулятору на /Landing:");
 }
-
-@section Styles {
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сайты и бот в MAX под ключ — цены и сроки | Bulynx</title>
+    <meta name="description" content="Сайт-визитка или лендинг от 15 000 ₽ за 5–7 дней, сайт с каталогом от 30 000 ₽, бот в MAX по задаче. Калькулятор стоимости, этапы работы и ответы на вопросы." />
+    <link rel="canonical" href="@pageUrl" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Сайты и бот в MAX под ключ — Bulynx" />
+    <meta property="og:description" content="Визитка от 15 000 ₽, каталог от 30 000 ₽, бот в MAX по задаче. Калькулятор стоимости и понятные этапы работы." />
+    <meta property="og:url" content="@pageUrl" />
+    <meta property="og:image" content="@(baseUrl)/images/shots/landing-hero.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/images/bulynx/bulynx-favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="~/images/bulynx/bulynx-favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="~/images/bulynx/bulynx-icon-180.png" />
+    <script>document.documentElement.classList.add("ln-js");</script>
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/landing-extra.css" asp-append-version="true" />
-}
+    <partial name="_Metrika" />
+</head>
+<body class="ln-body">
+    <a class="ln-skip" href="#main">К содержанию</a>
 
-@* ==================== ПЕРВЫЙ ЭКРАН ==================== *@
-<section class="lp-hero">
-    <div class="lp-hero-inner">
-        <p class="lp-badge">Пример лендинга для любого бизнеса</p>
-
-        <h1>Сайт, который приводит заявки,<br /> а не просто красиво выглядит</h1>
-
-        <p class="lp-lead">
-            Лендинг для услуг, товаров или мастерской. Показывает, как
-            выглядит страница, которая решает главную задачу бизнеса —
-            превращает посетителя в заявку.
-        </p>
-
-        <p class="lp-note">
-            Это демонстрационная страница: услуги и цены ниже — пример наполнения,
-            а не действующий прайс. Актуальные условия — на главной странице Bulynx.
-        </p>
-
-        <div class="lp-hero-actions">
-            <a class="lp-btn" href="#lp-request">Заказать лендинг</a>
-            <a class="lp-btn lp-btn-ghost" href="#lp-work">Посмотреть этапы</a>
-        </div>
-
-        <ul class="lp-numbers reveal">
-            <li><strong><span data-count="7">7</span> дней</strong><span>от старта до запуска</span></li>
-            <li><strong><span data-count="15000" data-suffix=" ₽">15 000 ₽</span></strong><span>сайт-визитка под ключ</span></li>
-            <li><strong><span data-count="100" data-suffix=" %">100 %</span></strong><span>файлы и доступы ваши</span></li>
-        </ul>
-
-        @* Живая картинка вместо пустого места под текстом. *@
-        <div class="lp-hero-visual reveal reveal-d2">
-            <img src="~/images/demo/landing-hero.jpg"
-                 alt="Ноутбук на рабочем столе — здесь собираются сайты"
-                 width="1200" height="720" decoding="async" />
-
-            <div class="lp-hero-badge lp-hero-badge-a">
-                Собираю вручную
-                <small>HTML, CSS, C# — без конструкторов</small>
-            </div>
-
-            <div class="lp-hero-badge lp-hero-badge-b">
-                Проверяю на телефоне
-                <small>до того, как отдать сайт</small>
-            </div>
-        </div>
-    </div>
-</section>
-
-@* ==================== ПРОБЛЕМА И РЕШЕНИЕ ==================== *@
-<section class="lp-section">
-    <h2 class="lp-title">Что не так с обычным сайтом</h2>
-
-    <div class="lp-split">
-        <div class="lp-card lp-card-bad">
-            <h3>Так бывает без нормального сайта</h3>
-            <ul>
-                <li>Посетитель не понимает, чем вы занимаетесь, и уходит</li>
-                <li>Заявки приходят в личные сообщения и теряются</li>
-                <li>Невозможно посмотреть цены и примеры работ</li>
-                <li>На телефоне всё разъезжается</li>
-            </ul>
-        </div>
-
-        <div class="lp-card lp-card-good">
-            <h3>Так становится, когда сайт сделан для продаж</h3>
-            <ul>
-                <li>С первого экрана ясно, что вы предлагаете</li>
-                <li>Заявка уходит в форму и сразу попадает к вам</li>
-                <li>Цены и гарантии видны без переписки</li>
-                <li>Одинаково работает на телефоне и компьютере</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-@* ==================== УСЛУГИ ==================== *@
-<section class="lp-section lp-section-soft">
-    <h2 class="lp-title">Что можно заказать</h2>
-    <p class="lp-subtitle">Набор блоков подходит бизнесу в любой сфере — просто меняются тексты, цены и фотографии.</p>
-
-    <div class="lp-grid">
-        @foreach (var service in Model.Services)
-        {
-            <article class="lp-tile">
-                <h3>@service.Title</h3>
-                <p>@service.Text</p>
-                <span class="lp-tile-price">@service.Price</span>
-            </article>
-        }
-    </div>
-</section>
-
-@* ==================== ЭТАПЫ РАБОТЫ ==================== *@
-<section class="lp-section" id="lp-work">
-    <h2 class="lp-title">Как проходит работа</h2>
-    <p class="lp-subtitle">Понятный порядок, без сюрпризов и «сюрприз, это ещё пять тысяч».</p>
-
-    <ol class="lp-steps">
-        <li>
-            <span class="lp-step-num">1</span>
-            <h3>Обсуждаем задачу</h3>
-            <p>Вы рассказываете, чем занимаетесь и кто ваш клиент. Я задаю вопросы и предлагаю структуру.</p>
-        </li>
-        <li>
-            <span class="lp-step-num">2</span>
-            <h3>Согласуем тексты и цену</h3>
-            <p>Фиксируем объём, срок и стоимость. Перед началом вы точно понимаете, что получите.</p>
-        </li>
-        <li>
-            <span class="lp-step-num">3</span>
-            <h3>Рисую и собираю страницу</h3>
-            <p>Показываю, как будет выглядеть сайт, до того как он полностью готов. Вы вносите правки на каждом шаге.</p>
-        </li>
-        <li>
-            <span class="lp-step-num">4</span>
-            <h3>Запускаю и передаю</h3>
-            <p>Публикую сайт, проверяю на телефоне, отдаю файлы и доступы. Две недели правок бесплатно.</p>
-        </li>
-    </ol>
-</section>
-
-@* ==================== ЦЕНЫ ==================== *@
-<section class="lp-section lp-section-soft">
-    <h2 class="lp-title">Сколько стоит</h2>
-    <p class="lp-subtitle">Три варианта. Цена окончательная — не растёт в процессе.</p>
-
-    <div class="lp-prices">
-        @foreach (var price in Model.Prices)
-        {
-            var isMiddle = price.Name == "С каталогом";
-
-            <article class="lp-price @(isMiddle ? "lp-price-best" : "")">
-                @if (isMiddle)
-                {
-                    <span class="lp-price-flag">Чаще всего выбирают</span>
-                }
-
-                <h3>@price.Name</h3>
-                <p class="lp-price-cost">@price.Cost</p>
-                <p class="lp-price-desc">@price.Description</p>
-
-                <ul class="lp-price-list">
-                    @foreach (var item in price.Included)
-                    {
-                        <li>@item</li>
-                    }
-                </ul>
-
-                <a class="lp-btn @(isMiddle ? "" : "lp-btn-ghost")" href="#lp-request">
-                    Выбрать
-                </a>
-            </article>
-        }
-    </div>
-</section>
-
-@* ==================== КАЛЬКУЛЯТОР ЦЕНЫ ==================== *@
-<section class="lp-section" id="lp-calc">
-    <h2 class="lp-title">Калькулятор цены</h2>
-    <p class="lp-subtitle">
-        Отметьте, что нужно, — покажу предварительную цену. Это не квитанция:
-        точную назову после обсуждения задачи.
-    </p>
-
-    <div class="calc">
-        <div class="calc-main">
-            <fieldset class="calc-block">
-                <legend>Что нужно сделать</legend>
-
-                @foreach (var service in Model.CalculatorServices)
-                {
-                    <label class="calc-choice">
-                        <input type="radio" name="calc-service" value="@service.Key" checked="@(service.Key == "site")" />
-                        <span class="calc-choice-text">
-                            <span class="calc-choice-title">@service.Title</span>
-                            <span class="calc-choice-price">от @service.Price.ToString("N0") ₽</span>
-                        </span>
-                    </label>
-                }
-            </fieldset>
-
-            <fieldset class="calc-block" data-only="site fix">
-                <legend>Объём страниц</legend>
-
-                @foreach (var volume in Model.CalculatorVolumes)
-                {
-                    <label class="calc-choice">
-                        <input type="radio" name="calc-volume" value="@volume.Key" checked="@(volume.Key == "few")" data-price="@volume.Price" />
-                        <span class="calc-choice-text">
-                            <span class="calc-choice-title">@volume.Title</span>
-                            @if (volume.Price > 0)
-                            {
-                                <span class="calc-choice-price">+@volume.Price.ToString("N0") ₽</span>
-                            }
-                        </span>
-                    </label>
-                }
-            </fieldset>
-
-            <fieldset class="calc-block">
-                <legend>Что ещё нужно</legend>
-
-                <label class="calc-choice">
-                    <input type="checkbox" name="calc-db" data-price="@Model.DatabasePrice" />
-                    <span class="calc-choice-text">
-                        <span class="calc-choice-title">База данных и отчёты</span>
-                        <span class="calc-choice-price">+@Model.DatabasePrice.ToString("N0") ₽</span>
-                    </span>
-                </label>
-
-                <label class="calc-choice">
-                    <input type="checkbox" name="calc-admin" data-price="@Model.AdminPrice" />
-                    <span class="calc-choice-text">
-                        <span class="calc-choice-title">Панель, где видны заявки</span>
-                        <span class="calc-choice-price">+@Model.AdminPrice.ToString("N0") ₽</span>
-                    </span>
-                </label>
-
-                <label class="calc-choice">
-                    <input type="checkbox" name="calc-urgent" data-percent="@Model.UrgentPercent" />
-                    <span class="calc-choice-text">
-                        <span class="calc-choice-title">Нужно срочно</span>
-                        <span class="calc-choice-price">+@Model.UrgentPercent%</span>
-                    </span>
-                </label>
-            </fieldset>
-        </div>
-
-        <aside class="calc-result">
-            <p class="calc-result-label">Предварительно выходит</p>
-            <p class="calc-result-price" data-calc-price>30 000 ₽</p>
-
-            <p class="calc-result-note">
-                Цена может измениться, если задача окажется сложнее.
-                Назову точную после короткого разговора.
-            </p>
-
-            <a class="lp-btn calc-result-btn" asp-page="/Index" asp-fragment="contact">
-                Оставить заявку
+    @* ==================== ШАПКА ==================== *@
+    <header class="ln-header" data-header>
+        <div class="ln-wrap ln-header-in">
+            <a class="ln-logo" href="#top" aria-label="Bulynx — наверх">
+                <span class="ln-logo-mark" aria-hidden="true">B</span>
+                <span class="ln-logo-text">Bulynx<small>сайты · бот в MAX</small></span>
             </a>
 
-            <p class="calc-result-hint">
-                Работаю по предоплате 50%, две недели правок бесплатно.
-                Не нравится риск — оформляем через фриланс-биржу.
-            </p>
-        </aside>
-    </div>
-</section>
+            <nav class="ln-nav" aria-label="Разделы страницы">
+                <a href="#formats">Что можно заказать</a>
+                <a href="#calc">Калькулятор</a>
+                <a href="#process">Этапы</a>
+                <a href="#faq">Вопросы</a>
+            </nav>
 
-@* ==================== ОТЗЫВЫ ==================== *@
-<section class="lp-section">
-    <h2 class="lp-title">Отзывы</h2>
-    <p class="lp-subtitle lp-note">Реальные отзывы появятся после сдачи проектов. Придуманные отзывы и чужие имена здесь не публикую.</p>
+            <a class="ln-btn ln-btn-fill ln-btn-sm ln-header-cta" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Написать</a>
+        </div>
+    </header>
 
-    <div class="lp-reviews">
-        <article class="lp-review">
-            <p class="lp-review-text">
-                Здесь появятся отзывы клиентов, когда будут готовые проекты
-                и разрешение на публикацию. Пока — только пример структуры страницы.
-            </p>
-            <p class="lp-review-author">Bulynx</p>
-        </article>
-    </div>
-</section>
+    <main id="main">
+        @* ==================== ПЕРВЫЙ ЭКРАН ==================== *@
+        <section class="ln-hero" id="top">
+            <div class="ln-hero-lines" aria-hidden="true"></div>
 
-@* ==================== ВОПРОСЫ ==================== *@
-<section class="lp-section lp-section-soft">
-    <h2 class="lp-title">Частые вопросы</h2>
+            <div class="ln-wrap ln-hero-grid">
+                <div class="ln-hero-copy">
+                    <p class="ln-kicker ln-in"><i aria-hidden="true"></i> сайты под ключ · бот в MAX</p>
 
-    <div class="lp-faq">
-        @foreach (var item in Model.Questions)
-        {
-            <details class="lp-faq-item">
-                <summary>@item.Question</summary>
-                <p>@item.Answer</p>
-            </details>
-        }
-    </div>
-</section>
+                    <h1 class="ln-in ln-in-2">Сайт, который<br />понятно <em>объясняет</em><br />и собирает заявки</h1>
 
-@* ==================== ФОРМА ЗАЯВКИ ==================== *@
-<section class="lp-section lp-request" id="lp-request">
-    <div class="lp-request-card">
-        <div class="lp-request-text">
-            <h2 class="lp-title">Расскажите о вашей задаче</h2>
-            <p class="lp-subtitle">
-                Отвечу в течение дня и подскажу, что можно сделать
-                быстрее и дешевле.
-            </p>
-            <p class="lp-note">Заявка откроется в рабочей форме на главной странице.</p>
+                    <p class="ln-lead ln-in ln-in-3">
+                        Визитка, лендинг или каталог — вручную на ASP.NET Core, без конструкторов
+                        и готовых шаблонов. А если заявки удобнее принимать в мессенджере,
+                        собираю бота в MAX.
+                    </p>
+
+                    <div class="ln-actions ln-in ln-in-4">
+                        <a class="ln-btn ln-btn-fill ln-btn-lg" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Обсудить проект <i aria-hidden="true">→</i></a>
+                        <a class="ln-btn ln-btn-line ln-btn-lg" href="#calc">Рассчитать стоимость</a>
+                    </div>
+
+                    <dl class="ln-facts ln-in ln-in-4">
+                        <div>
+                            <dt>визитка</dt>
+                            <dd>от 15 000 ₽</dd>
+                            <small>5–7 дней</small>
+                        </div>
+                        <div>
+                            <dt>каталог</dt>
+                            <dd>от 30 000 ₽</dd>
+                            <small>10–14 дней</small>
+                        </div>
+                        <div>
+                            <dt>бот в MAX</dt>
+                            <dd>по задаче</dd>
+                            <small>от 5–7 дней</small>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="ln-hero-visual ln-in ln-in-3" aria-hidden="true">
+                    <div class="ln-mock">
+                        <div class="ln-mock-bar">
+                            <span class="ln-mock-dots"><i></i><i></i><i></i></span>
+                            <span class="ln-mock-url">ваш будущий сайт</span>
+                            <span class="ln-mock-tag">без конструкторов</span>
+                        </div>
+
+                        <div class="ln-mock-page">
+                            <div class="ln-mock-nav">
+                                <b>ваш проект</b>
+                                <span><i></i><i></i><i></i></span>
+                            </div>
+
+                            <div class="ln-mock-hero">
+                                <p>услуги · цены · контакты</p>
+                                <strong>С первого экрана<br />ясно, что вы<br /><em>предлагаете</em></strong>
+                                <span class="ln-mock-lines"><i></i><i></i><i></i></span>
+                                <div class="ln-mock-btns"><b>Оставить заявку</b><span>Смотреть цены</span></div>
+                            </div>
+
+                            <div class="ln-mock-cards">
+                                <div><small>услуга 01</small><b>Заголовок</b><i></i></div>
+                                <div><small>услуга 02</small><b>Заголовок</b><i></i></div>
+                                <div><small>услуга 03</small><b>Заголовок</b><i></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ln-sticker ln-sticker-a">
+                        <b>вручную</b>
+                        <span>структура · дизайн · код</span>
+                    </div>
+
+                    <div class="ln-float-card ln-sticker-b">
+                        <div><span>срок</span><b>5–7 дней</b></div>
+                        <div><span>адаптив</span><b>телефон · пк</b></div>
+                        <div><span>правки</span><b>2 недели</b></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @* ==================== БЕГУЩАЯ СТРОКА ==================== *@
+        <div class="ln-ticker" aria-hidden="true">
+            <div class="ln-ticker-track">
+                <span>сайт-визитка</span><i>✦</i>
+                <span>лендинг</span><i>✦</i>
+                <span>каталог</span><i>✦</i>
+                <span>бот в MAX</span><i>✦</i>
+                <span>адаптив</span><i>✦</i>
+                <span>формы заявок</span><i>✦</i>
+                <span>сайт-визитка</span><i>✦</i>
+                <span>лендинг</span><i>✦</i>
+                <span>каталог</span><i>✦</i>
+                <span>бот в MAX</span><i>✦</i>
+                <span>адаптив</span><i>✦</i>
+                <span>формы заявок</span><i>✦</i>
+            </div>
         </div>
 
-        <div class="lp-cta">
-            <a class="lp-btn" asp-page="/Index" asp-fragment="contact">Оставить заявку</a>
-            <p class="lp-cta-note">Напишу, что можно сделать быстрее и дешевле, и назову точную цену.</p>
+        @* ==================== ЧТО МОЖНО ЗАКАЗАТЬ ==================== *@
+        <section class="ln-section ln-formats" id="formats">
+            <div class="ln-wrap">
+                <header class="ln-head ln-reveal">
+                    <p class="ln-label">что можно заказать</p>
+                    <h2>Три формата —<br />один <em>подход</em></h2>
+                    <p class="ln-head-note">
+                        Цена фиксируется после короткого брифа и не растёт по ходу работы.
+                        Новые задачи, если появятся, обсуждаем отдельно.
+                    </p>
+                </header>
+
+                <div class="ln-formats-grid">
+                    <article class="ln-format ln-reveal">
+                        <div class="ln-format-top">
+                            <span class="ln-format-num">01</span>
+                            <span class="ln-format-term">5–7 дней</span>
+                        </div>
+                        <h3>Сайт-визитка<br /><em>или лендинг</em></h3>
+                        <p class="ln-format-text">Одна страница, которая с первого экрана объясняет, чем вы полезны, и ведёт к заявке.</p>
+                        <p class="ln-format-price">от 15 000 <small>₽</small></p>
+                        <ul class="ln-list">
+                            <li>Структура и текст под вашу задачу</li>
+                            <li>Дизайн с нуля, а не готовый шаблон</li>
+                            <li>Адаптив: телефон, планшет, компьютер</li>
+                            <li>Форма заявки на почту и в MAX</li>
+                        </ul>
+                        <a class="ln-btn ln-btn-line ln-format-btn" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Обсудить визитку <i aria-hidden="true">↗</i></a>
+                    </article>
+
+                    <article class="ln-format ln-format-featured ln-reveal" style="--d:.08s">
+                        <span class="ln-format-flag">чаще всего выбирают</span>
+                        <div class="ln-format-top">
+                            <span class="ln-format-num">02</span>
+                            <span class="ln-format-term">10–14 дней</span>
+                        </div>
+                        <h3>Сайт<br /><em>с каталогом</em></h3>
+                        <p class="ln-format-text">До пяти страниц: карточки товаров или услуг, разделы и фильтры, чтобы посетитель сам нашёл нужное.</p>
+                        <p class="ln-format-price">от 30 000 <small>₽</small></p>
+                        <ul class="ln-list">
+                            <li>Всё из сайта-визитки</li>
+                            <li>Каталог с карточками и разделами</li>
+                            <li>Фильтры и понятная навигация</li>
+                            <li>Отдельные страницы под направления</li>
+                        </ul>
+                        <a class="ln-btn ln-btn-lemon ln-format-btn" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Обсудить каталог <i aria-hidden="true">↗</i></a>
+                    </article>
+
+                    <article class="ln-format ln-reveal" style="--d:.16s">
+                        <div class="ln-format-top">
+                            <span class="ln-format-num">03</span>
+                            <span class="ln-format-term">от 5–7 дней</span>
+                        </div>
+                        <h3>Бот<br /><em>в MAX</em></h3>
+                        <p class="ln-format-text">Задаёт вопросы по сценарию, собирает ответы и присылает готовую заявку вам в чат MAX.</p>
+                        <p class="ln-format-price">по задаче</p>
+                        <ul class="ln-list">
+                            <li>Сценарий под ваш процесс</li>
+                            <li>Ответы складываются в одну заявку</li>
+                            <li>Уведомление приходит в чат MAX</li>
+                            <li>Нестандартный вопрос уходит человеку</li>
+                        </ul>
+                        <a class="ln-btn ln-btn-line ln-format-btn" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Обсудить бота <i aria-hidden="true">↗</i></a>
+                    </article>
+                </div>
+
+                <div class="ln-addons ln-reveal">
+                    <p class="ln-addons-title">вдобавок к проекту</p>
+                    <div class="ln-addon">
+                        <div>
+                            <h3>Поддержка</h3>
+                            <p>Правки, новые блоки, домен и почта — в рабочее время.</p>
+                        </div>
+                        <p class="ln-addon-price">3 000 ₽<small>/ мес</small></p>
+                    </div>
+                    <div class="ln-addon">
+                        <div>
+                            <h3>Доработка</h3>
+                            <p>Исправления, новые блоки, адаптация под телефон.</p>
+                        </div>
+                        <p class="ln-addon-price">от 3 000 ₽</p>
+                    </div>
+                    <p class="ln-addons-note">Две недели после сдачи мелкие правки — бесплатно.</p>
+                </div>
+            </div>
+        </section>
+
+        @* ==================== КАЛЬКУЛЯТОР ==================== *@
+        <section class="ln-calc" id="calc">
+            <div class="ln-wrap">
+                <header class="ln-calc-head ln-reveal">
+                    <div>
+                        <p class="ln-label ln-label-light">калькулятор</p>
+                        <h2>Прикиньте бюджет<br /><em>за минуту</em></h2>
+                    </div>
+                    <p class="ln-calc-lead">
+                        Отметьте, что нужно, — покажу ориентир. Это не счёт:
+                        точную сумму назову после короткого описания задачи.
+                    </p>
+                </header>
+
+                <div class="ln-calc-grid ln-reveal">
+                    <div class="ln-calc-controls">
+                        <fieldset class="ln-fieldset">
+                            <legend>Что нужно сделать</legend>
+                            <div class="ln-options ln-options-col">
+                                <label class="ln-opt">
+                                    <input type="radio" name="ln-service" value="site" data-price="15000" checked />
+                                    <span class="ln-opt-ui">
+                                        <i class="ln-opt-dot" aria-hidden="true"></i>
+                                        <span class="ln-opt-copy"><b>Визитка или лендинг</b><small>одна страница, форма, адаптив</small></span>
+                                        <span class="ln-opt-price">15 000 ₽</span>
+                                    </span>
+                                </label>
+                                <label class="ln-opt">
+                                    <input type="radio" name="ln-service" value="catalog" data-price="30000" />
+                                    <span class="ln-opt-ui">
+                                        <i class="ln-opt-dot" aria-hidden="true"></i>
+                                        <span class="ln-opt-copy"><b>Сайт с каталогом</b><small>до 5 страниц, карточки, фильтры</small></span>
+                                        <span class="ln-opt-price">30 000 ₽</span>
+                                    </span>
+                                </label>
+                                <label class="ln-opt">
+                                    <input type="radio" name="ln-service" value="fix" data-price="3000" />
+                                    <span class="ln-opt-ui">
+                                        <i class="ln-opt-dot" aria-hidden="true"></i>
+                                        <span class="ln-opt-copy"><b>Доработка сайта</b><small>правки, новые блоки, адаптация</small></span>
+                                        <span class="ln-opt-price">от 3 000 ₽</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="ln-fieldset">
+                            <legend>Дополнительно</legend>
+                            <div class="ln-options ln-options-row">
+                                <label class="ln-opt">
+                                    <input type="checkbox" name="ln-extra" value="panel" data-price="4000" />
+                                    <span class="ln-opt-ui">
+                                        <i class="ln-opt-check" aria-hidden="true"></i>
+                                        <span class="ln-opt-copy"><b>Панель заявок</b><small>все обращения в одном месте</small></span>
+                                        <span class="ln-opt-price">+4 000 ₽</span>
+                                    </span>
+                                </label>
+                                <label class="ln-opt">
+                                    <input type="checkbox" name="ln-extra" value="urgent" data-percent="30" />
+                                    <span class="ln-opt-ui">
+                                        <i class="ln-opt-check" aria-hidden="true"></i>
+                                        <span class="ln-opt-copy"><b>Нужно срочно</b><small>делаю вне очереди</small></span>
+                                        <span class="ln-opt-price">+30%</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <aside class="ln-calc-result" aria-live="polite">
+                        <p class="ln-result-label">предварительно выходит</p>
+                        <output class="ln-result-price" data-ln-total>15 000 ₽</output>
+                        <p class="ln-result-format" data-ln-summary>Визитка или лендинг · 5–7 дней</p>
+
+                        <p class="ln-result-note">
+                            Цена может измениться, если задача окажется сложнее.
+                            Точную назову после короткого разговора и зафиксирую до старта.
+                        </p>
+
+                        <div class="ln-result-actions">
+                            <a class="ln-btn ln-btn-lemon ln-btn-block" href="@telegramCalcUrl" target="_blank" rel="noopener noreferrer" data-ln-send>Обсудить смету в Telegram <i aria-hidden="true">↗</i></a>
+                            <a class="ln-result-link" href="/#contact">Или оставить заявку на сайте</a>
+                        </div>
+
+                        <p class="ln-result-hint">
+                            Предоплата 50%, остаток после сдачи. Можно оформить
+                            через безопасную сделку на фриланс-бирже.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        @* ==================== ЭТАПЫ РАБОТЫ ==================== *@
+        <section class="ln-section ln-process" id="process">
+            <div class="ln-wrap">
+                <header class="ln-head ln-reveal">
+                    <p class="ln-label">как проходит работа</p>
+                    <h2>От первого сообщения<br /><em>до запуска</em></h2>
+                    <p class="ln-head-note">
+                        Один процесс для сайта и бота в MAX. На каждом этапе понятно,
+                        что происходит сейчас и что нужно от вас.
+                    </p>
+                </header>
+
+                <ol class="ln-steps">
+                    <li class="ln-step ln-reveal">
+                        <span class="ln-step-num">01</span>
+                        <div class="ln-step-body">
+                            <h3>Обсуждаем задачу</h3>
+                            <p>Вы пишете, что нужно. Задаю уточняющие вопросы и предлагаю объём. Если задачу можно решить проще и дешевле — скажу сразу.</p>
+                            <span class="ln-step-out"><i>на выходе</i> понятная задача и вилка по цене</span>
+                        </div>
+                    </li>
+                    <li class="ln-step ln-reveal">
+                        <span class="ln-step-num">02</span>
+                        <div class="ln-step-body">
+                            <h3>Фиксируем объём, цену и срок</h3>
+                            <p>Согласуем страницы, функции, материалы и дату. Цена и срок фиксируются; новые задачи, если появятся, обсуждаем отдельно.</p>
+                            <span class="ln-step-out"><i>на выходе</i> список работ и дата запуска</span>
+                        </div>
+                    </li>
+                    <li class="ln-step ln-reveal">
+                        <span class="ln-step-num">03</span>
+                        <div class="ln-step-body">
+                            <h3>Показываю первый экран</h3>
+                            <p>До того как собирать всё, показываю дизайн первого экрана: вы видите настроение и структуру, а правки на этом этапе обходятся дешевле.</p>
+                            <span class="ln-step-out"><i>на выходе</i> согласованный стиль</span>
+                        </div>
+                    </li>
+                    <li class="ln-step ln-reveal">
+                        <span class="ln-step-num">04</span>
+                        <div class="ln-step-body">
+                            <h3>Собираю и проверяю</h3>
+                            <p>Верстаю страницы, подключаю формы и интеграции. Проверяю на телефоне, планшете и компьютере, тестирую отправку заявок.</p>
+                            <span class="ln-step-out"><i>на выходе</i> готовый сайт на тестовом адресе</span>
+                        </div>
+                    </li>
+                    <li class="ln-step ln-reveal">
+                        <span class="ln-step-num">05</span>
+                        <div class="ln-step-body">
+                            <h3>Запускаю и передаю</h3>
+                            <p>Помогаю с доменом и хостингом, передаю файлы и доступы. Две недели после сдачи правлю тексты, цены и мелкие детали бесплатно.</p>
+                            <span class="ln-step-out"><i>на выходе</i> работающий сайт и все доступы у вас</span>
+                        </div>
+                    </li>
+                </ol>
+
+                <dl class="ln-terms ln-reveal">
+                    <div>
+                        <dt>оплата</dt>
+                        <dd>Предоплата 50%, остаток после сдачи. Или безопасная сделка через фриланс-биржу.</dd>
+                    </div>
+                    <div>
+                        <dt>сроки</dt>
+                        <dd>Визитка — 5–7 дней, каталог — 10–14 дней. Бот в MAX — обычно от 5–7 дней.</dd>
+                    </div>
+                    <div>
+                        <dt>правки</dt>
+                        <dd>Две недели после сдачи — бесплатно. Дальше по договорённости, без сюрпризов в сумме.</dd>
+                    </div>
+                    <div>
+                        <dt>останется у вас</dt>
+                        <dd>Файлы, доступы и домен. Сайт не привязан к исполнителю.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        @* ==================== ВОПРОСЫ ==================== *@
+        <section class="ln-section ln-faq" id="faq">
+            <div class="ln-wrap ln-faq-grid">
+                <div class="ln-faq-intro ln-reveal">
+                    <p class="ln-label">вопросы</p>
+                    <h2>Частые<br /><em>вопросы</em></h2>
+                    <p>Не нашли свой? Напишите в Telegram — отвечу в рабочее время.</p>
+                    <a class="ln-btn ln-btn-line" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Задать вопрос <i aria-hidden="true">↗</i></a>
+                </div>
+
+                <div class="ln-faq-list ln-reveal" style="--d:.08s">
+                    <details class="ln-faq-item">
+                        <summary>Сайт и бот можно заказать вместе?</summary>
+                        <p>Да, и так чаще всего получается. Сайт приводит заявку, бот в MAX её принимает и уведомляет вас. Считаю как один проект — без двойной работы.</p>
+                    </details>
+                    <details class="ln-faq-item">
+                        <summary>Сколько стоит?</summary>
+                        <p>Визитка или лендинг — от 15 000 ₽, каталог — от 30 000 ₽. Бот в MAX считается по задаче. Точную сумму называю после короткого описания.</p>
+                    </details>
+                    <details class="ln-faq-item">
+                        <summary>Сколько времени займёт?</summary>
+                        <p>Визитка — 5–7 дней, каталог — 10–14 дней. Бот в MAX — обычно от 5–7 дней. Срок зависит от готовности материалов и сценария.</p>
+                    </details>
+                    <details class="ln-faq-item">
+                        <summary>Насколько точна цена из калькулятора?</summary>
+                        <p>Это ориентир по базовым работам. Итоговая смета зависит от объёма, интеграций и материалов — фиксирую её после брифа, до начала работы.</p>
+                    </details>
+                    <details class="ln-faq-item">
+                        <summary>Что нужно от меня?</summary>
+                        <p>Описание задачи, примеры материалов и доступ к MAX. Если чего-то нет — помогу собрать и сформулировать.</p>
+                    </details>
+                    <details class="ln-faq-item">
+                        <summary>Кому принадлежит результат?</summary>
+                        <p>Вам. Отдаю файлы, доступы и домен. Привязки к исполнителю нет.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        @* ==================== ФИНАЛЬНЫЙ ПРИЗЫВ ==================== *@
+        <section class="ln-cta" id="contact">
+            <div class="ln-wrap">
+                <div class="ln-cta-card ln-reveal">
+                    <div class="ln-cta-burst" aria-hidden="true">✦</div>
+                    <p class="ln-label ln-label-light">следующий шаг</p>
+                    <h2>Расскажите задачу —<br /><em>предложу решение</em></h2>
+                    <p class="ln-cta-lead">Отвечу в рабочее время, скажу стоимость и срок. Без обязательств.</p>
+
+                    <div class="ln-cta-actions">
+                        <a class="ln-btn ln-btn-lemon ln-btn-lg" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Написать в Telegram <i aria-hidden="true">↗</i></a>
+                        <a class="ln-btn ln-btn-ghost ln-btn-lg" href="/#contact">Оставить заявку на сайте</a>
+                        <a class="ln-cta-link" href="/Works">Сначала посмотреть работы <i aria-hidden="true">↗</i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    @* ==================== ПОДВАЛ ==================== *@
+    <footer class="ln-footer">
+        <div class="ln-wrap ln-footer-in">
+            <div class="ln-footer-brand">
+                <a class="ln-logo" href="#top" aria-label="Bulynx — наверх">
+                    <span class="ln-logo-mark" aria-hidden="true">B</span>
+                    <span class="ln-logo-text">Bulynx<small>сайты · бот в MAX</small></span>
+                </a>
+                <p>Визитки, лендинги, каталоги и боты в MAX. Вручную, без конструкторов.</p>
+            </div>
+
+            <nav class="ln-footer-nav" aria-label="Страницы сайта">
+                <a href="/">Главная</a>
+                <a href="/Works">Работы</a>
+                <a href="/Create">Услуги и процесс</a>
+                <a href="/Create#site">Сайты для бизнеса</a>
+                <a href="/Landing" aria-current="page">Лендинг</a>
+            </nav>
+
+            <div class="ln-footer-contacts">
+                <a href="@telegramUrl" target="_blank" rel="noopener noreferrer">Telegram @@@SiteInfo.Telegram</a>
+                <a href="@SiteInfo.MaxUrl" target="_blank" rel="noopener noreferrer">Профиль в MAX</a>
+            </div>
         </div>
+        <div class="ln-wrap ln-footer-bottom">
+            <span>© 2026 Bulynx</span>
+            <span>Сделано вручную на ASP.NET Core</span>
+        </div>
+    </footer>
+
+    @* ==================== МОБИЛЬНАЯ КНОПКА ==================== *@
+    <div class="ln-mobar">
+        <a href="#calc">Смета</a>
+        <a class="ln-btn ln-btn-fill" href="@telegramUrl" target="_blank" rel="noopener noreferrer">Обсудить проект</a>
     </div>
-</section>
 
-@* ==================== КОНТАКТЫ ==================== *@
-<footer class="lp-footer">
-    <div class="lp-footer-inner">
-        <p>Пример лендинга. Сделан как демонстрация навыков вёрстки и сборки страниц.</p>
-        <p class="lp-footer-links">
-            <a asp-page="/Index">← Вернуться в портфолио</a>
-        </p>
-    </div>
-</footer>
-
-@section Scripts {
-    <script>
-        (function () {
-            "use strict";
-
-            var calculator = document.querySelector(".calc");
-
-            if (!calculator) {
-                return;
-            }
-
-            var priceNode = calculator.querySelector("[data-calc-price]");
-
-            // Цена базовой услуи спрятана в data-price у первого переключателя.
-            var serviceInputs = calculator.querySelectorAll("input[name='calc-service']");
-            var volumeInputs = calculator.querySelectorAll("input[name='calc-volume']");
-            var extraInputs = calculator.querySelectorAll("input[name='calc-db'], input[name='calc-admin']");
-            var urgentInput = calculator.querySelector("input[name='calc-urgent']");
-
-            var volumes = calculator.querySelectorAll("[data-only]");
-            var serviceMap = {
-                landing: @Model.CalculatorServices.First(x => x.Key == "landing").Price,
-                site: @Model.CalculatorServices.First(x => x.Key == "site").Price,
-                fix: @Model.CalculatorServices.First(x => x.Key == "fix").Price,
-                program: @Model.CalculatorServices.First(x => x.Key == "program").Price,
-                database: @Model.CalculatorServices.First(x => x.Key == "database").Price,
-                bot: @Model.CalculatorServices.First(x => x.Key == "bot").Price
-            };
-            var minPrice = @Model.CalculatorMinPrice;
-            var round = @Model.CalculatorRound;
-
-            function formatMoney(value) {
-                return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
-            }
-
-            function chosen(list) {
-                for (var i = 0; i < list.length; i++) {
-                    if (list[i].checked) {
-                        return list[i];
-                    }
-                }
-                return null;
-            }
-
-            // Показываем блок объёма только там, где он имеет смысл.
-            function syncVisibility() {
-                var current = chosen(serviceInputs);
-                var key = current ? current.value : "";
-
-                for (var i = 0; i < volumes.length; i++) {
-                    var allowed = (volumes[i].getAttribute("data-only") || "").split(" ");
-
-                    volumes[i].hidden = allowed.indexOf(key) === -1;
-                }
-            }
-
-            function recalc() {
-                syncVisibility();
-
-                var current = chosen(serviceInputs);
-                var total = current ? serviceMap[current.value] : 0;
-
-                var visibleVolume = null;
-
-                for (var i = 0; i < volumes.length; i++) {
-                    if (!volumes[i].hidden) {
-                        visibleVolume = chosen(volumes[i].querySelectorAll("input[name='calc-volume']"));
-                    }
-                }
-
-                if (visibleVolume) {
-                    total += parseInt(visibleVolume.getAttribute("data-price") || "0", 10);
-                }
-
-                for (var j = 0; j < extraInputs.length; j++) {
-                    if (extraInputs[j].checked) {
-                        total += parseInt(extraInputs[j].getAttribute("data-price") || "0", 10);
-                    }
-                }
-
-                if (urgentInput && urgentInput.checked) {
-                    total += Math.round(total * (parseInt(urgentInput.getAttribute("data-percent") || "0", 10) / 100));
-                }
-
-                if (total < minPrice) {
-                    total = minPrice;
-                }
-
-                // округляем до сотен, чтобы цифра выглядела опрятно
-                total = Math.round(total / round) * round;
-
-                priceNode.textContent = formatMoney(total);
-            }
-
-            calculator.addEventListener("change", recalc);
-
-            recalc();
-        })();
-    </script>
-}
+    <script src="~/js/landing.js" asp-append-version="true"></script>
+</body>
+</html>

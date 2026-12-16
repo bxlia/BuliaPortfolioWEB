@@ -99,21 +99,22 @@ public static class WorkCatalog
 
         new WorkItem(
             "landing",
-            "Лендинг для бизнеса: светлая тема",
-            "Универсальный лендинг для услуг: оффер, выгоды, этапы, цены, отзывы, вопросы и форма заявки. Светлая тема в противовес тёмному портфолио.",
+            "Лендинг Bulynx: сайты и бот в MAX",
+            "Самостоятельная светлая страница сервиса: оффер, три формата с ценами, калькулятор сметы, пять этапов работы и ответы на вопросы. Открывается отдельно от портфолио.",
             "sites",
-            ["C#", "ASP.NET Core", "HTML5", "CSS3"],
+            ["C#", "ASP.NET Core", "HTML5", "CSS3", "JavaScript"],
             [
                 "/images/shots/landing-hero.webp",
-                "/images/shots/landing-benefits.webp",
-                "/images/shots/landing-form.webp"
+                "/images/shots/landing-formats.webp",
+                "/images/shots/landing-calc.webp"
             ],
-            "Светлый лендинг для бизнеса: первый экран",
+            "Светлый лендинг Bulynx: сайты и бот в MAX",
             "/Landing",
             "Открыть лендинг",
             "https://github.com/bxlia/BuliaPortfolioWEB",
-            "демо",
-            "demo"),
+            "лендинг",
+            "own",
+            "скриншоты страницы"),
 
         new WorkItem(
             "bulynx",
