@@ -33,7 +33,7 @@
 
 .as-body img { display: block; max-width: 100%; }
 .as-body a { color: inherit; }
-.as-body h1, .as-body h2, .as-body h3, .as-body p { margin: 0; }
+.as-body :where(h1, h2, h3, p, figure) { margin: 0; }
 
 .as-wrap {
     width: min(1240px, 100% - 48px);

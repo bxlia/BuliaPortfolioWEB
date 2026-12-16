@@ -34,7 +34,7 @@
 
 .hm-body img { display: block; max-width: 100%; }
 .hm-body a { color: inherit; }
-.hm-body h1, .hm-body h2, .hm-body h3, .hm-body p { margin: 0; }
+.hm-body :where(h1, h2, h3, p, figure) { margin: 0; }
 
 .hm-wrap {
     width: min(1240px, 100% - 48px);
