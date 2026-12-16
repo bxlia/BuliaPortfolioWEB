@@ -1,66 +1,81 @@
 # Аудит изображений Bulynx
 
-Проверка: все файлы в `wwwroot/images`, ссылки в `Pages`, `wwwroot/css`, `wwwroot/js` и записи проектов в базе.
-Дата: 07.12.2026.
+Проверка: все файлы в `wwwroot/images`, ссылки в `Pages`, `Services`,
+`wwwroot/css`, `wwwroot/js` и документации. Дата: 16.12.2026.
 
-## Таблица
+## Скриншоты работ (`wwwroot/images/shots`)
 
-| Файл | Где используется | Вердикт |
+Все файлы — WebP 1200×750, quality 82. Используются в каталоге работ
+(`Services/WorkCatalog.cs`), на `/Create` и в Open Graph демо-страниц.
+
+| Файл | Где используется | Что на нём |
 | --- | --- | --- |
-| `bulynx/bulynx-favicon-16.png` | favicon в `_Layout.cshtml` | Свой бренд-ассет. Ок. |
-| `bulynx/bulynx-favicon-32.png` | favicon в `_Layout.cshtml` | Свой бренд-ассет. Ок. |
-| `bulynx/bulynx-icon-180.png` | apple-touch-icon | Свой бренд-ассет. Ок. |
-| `bulynx/bulynx-favicon-64.png`, `bulynx-favicon-108.png` | не подключены | Свои исходники. Можно оставить. |
-| `bulynx/bulynx-icon-64.png`, `bulynx-icon-512.png` | не подключены | Свои исходники. Можно оставить. |
-| `bulynx/bulynx-lockup-dark.png` | логотип в шапке и подвале | Свой бренд-ассет. Ок. |
-| `bulynx/bulynx-lockup-light.png` | второй логотип в шапке и подвале (скрыт стилями) | Свой бренд-ассет. Ок. |
-| `bulynx/bulynx-mark.png`, `bulynx-mark-light.png`, `bulynx-mark-amber.png`, `bulynx-mark-amber-tile.png` | не подключены | Свои исходники знака. Можно оставить. |
-| `bulynx/bulynx-word-dark.png`, `bulynx-word-light.png` | не подключены | Свои исходники. Можно оставить. |
-| `og-preview.jpg` | Open Graph и Twitter Card во всех страницах | Своя обложка, 1200×630. Логотип — официальный wordmark `bulynx`, как в шапке и подвале, поэтому нижний регистр здесь не ошибка. Ок. |
-| `new-orange/works/home-1280.webp` | карточка «Bulynx — этот сайт» на `/Works` | Свой скриншот. Переснят после правок. |
-| `new-orange/works/home-390.webp` | отчёт и проверка мобильной версии | Свой скриншот. Ок. |
-| `new-orange/works/home-1280-hero.webp` | блок примеров на `/Sites` | Свой скриншот главного экрана. Ок. |
-| `new-orange/works/works-1280.webp`, `works-390.webp` | отчёт | Свои скриншоты. Ок. |
-| `new-orange/works/sites-1280.webp`, `sites-390.webp` | отчёт | Свои скриншоты. Ок. |
-| `new-orange/works/ai-1280.webp` | карточка «Bulynx — страница ИИ-решений» на `/Works` | Свой скриншот. Переснят после правок. |
-| `new-orange/works/ai-390.webp` | отчёт | Свой скриншот. Ок. |
-| `new-orange/works/case-1280.webp`, `case-390.webp` | отчёт | Свои скриншоты. Ок. |
-| `new-orange/works/landing-1280.webp`, `landing-390.webp` | отчёт | Свои скриншоты. Ок. |
-| `new-orange/works/landing-1280-hero.webp` | блок примеров на `/Sites` | Свой скриншот первого экрана демо-лендинга. Ок. |
-| `works/form-site.webp` | блок примеров на `/Sites` | Свой скриншот формы. Ок. |
-| `works/max-bot.webp` | `/Ai` и карточка бота на `/Works` | Свой скриншот теста интеграции. Данные тестовые. Ок. |
-| `works/7-beauty-demo.webp` | карточка демо-салона на `/Works` | Свой скриншот демо-сайта. Ок. |
-| `demo/landing-hero.jpg` | первый экран `/Landing` | Собственная графика: макет окна браузера, нарисован в проекте. Прав третьих лиц нет. |
-| `demo/auto-hero.jpg`, `demo/auto-hero.webp` | демо-сайт автосервиса, `/Works` | Собственная графика: автомобиль, нарисован в проекте. Дубль JPG + WebP нужен, пока демо-страницы ссылаются на JPG. |
-| `demo/auto-wheel-o.jpg` | демо-сайт автосервиса | Собственная графика: колесо, нарисовано в проекте. |
-| `demo/him-hero.jpg`, `demo/him-hero.webp` | демо-сайт химии, Open Graph, `/Works` | Собственная графика: бочки, нарисованы в проекте. Дубль JPG + WebP. |
-| `demo/him-warehouse.jpg` | демо-сайт химии | Собственная графика: стеллажи, нарисованы в проекте. |
-| `demo/agro-hero.jpg`, `demo/agro-hero.webp` | демо-сайт сельхозтехники, Open Graph, `/Works` | Собственная графика: техника в поле, нарисована в проекте. Дубль JPG + WebP. |
-| `demo/agro-sunset.jpg` | демо-сайт сельхозтехники | Собственная графика: поле на закате, нарисовано в проекте. |
-| `projects/ADO.png` | карточка проекта из базы (`ImageUrl`) | Скриншот проекта из базы, стоковых фото нет. |
-| `projects/buliaPortfolio.png` | карточка проекта из базы | Скриншот проекта из базы, стоковых фото нет. |
-| `projects/Landing.png` | карточка проекта из базы | Скриншот проекта из базы, стоковых фото нет. |
-| `projects/SQLAcademy.png` | карточка проекта из базы | Скриншот проекта из базы, стоковых фото нет. |
-| `projects/StorageServer.png` | карточка проекта из базы | Скриншот проекта из базы, стоковых фото нет. |
-| `projects/WEB.png` | карточка проекта из базы | Скриншот проекта из базы, стоковых фото нет. |
+| `autoservice-hero.webp`, `autoservice-services.webp`, `autoservice-booking.webp` | WorkCatalog, `/Create`, OG `/Demo/Autoservice` | Демо автосервиса: первый экран, услуги, запись |
+| `him-hero.webp`, `him-catalog.webp`, `him-delivery.webp` | WorkCatalog, OG `/Demo/Him` | Демо поставщика химии: первый экран, каталог, доставка |
+| `agro-hero.webp`, `agro-catalog.webp`, `agro-parts.webp` | WorkCatalog, OG `/Demo/Agro` | Демо магазина техники: первый экран, каталог, запчасти |
+| `beauty-hero.webp`, `beauty-services.webp`, `beauty-booking.webp` | WorkCatalog | Демо студии красоты (без изменений) |
+| `landing-hero.webp`, `landing-formats.webp`, `landing-calc.webp` | WorkCatalog, OG `/Landing` | Новый `/Landing`: первый экран, форматы, калькулятор |
+| `bulynx-home.webp`, `bulynx-create.webp`, `bulynx-works.webp` | WorkCatalog | Текущие главная, `/Create`, `/Works` |
 
-## Удалено при аудите
+Удалены как устаревшие: `ai-dialog.webp`, `ai-flow.webp`, `bot-dialog.webp`,
+`bot-flow.webp`, `landing-benefits.webp`, `landing-form.webp`.
 
-| Файл | Причина |
+## Полностраничные скриншоты (`wwwroot/images/new-orange/works`)
+
+Обновлены 16.12.2026 под текущий дизайн. Полностраничные снимки — WebP
+quality 75, герои — 1280×750, quality 82.
+
+| Файл | Размер | Где используется | Что на нём |
+| --- | --- | --- | --- |
+| `home-1280-hero.webp` | 1280×750 | `Sites.cshtml` | Первый экран главной |
+| `landing-1280-hero.webp` | 1280×750 | `Sites.cshtml`, OG-картинки в метаданных | Первый экран `/Landing` |
+| `home-1280.webp`, `home-390.webp` | 1280 и 390 по ширине | Архив в репозитории | Главная целиком |
+| `works-1280.webp`, `works-390.webp` | 1280 и 390 по ширине | Архив в репозитории | `/Works` целиком |
+| `case-1280.webp`, `case-390.webp` | 1280 и 390 по ширине | Архив в репозитории | `/Case` целиком |
+| `landing-1280.webp`, `landing-390.webp` | 1280 и 390 по ширине | Архив в репозитории | `/Landing` целиком |
+
+Удалены: `ai-1280.webp`, `ai-390.webp` (страницы `/AI` больше нет),
+`sites-1280.webp`, `sites-390.webp` (старая страница `/Sites`, сейчас 301
+на `/Create#site`).
+
+## Социальные превью и обложки
+
+| Файл | Размер | Где используется | Статус |
+| --- | --- | --- | --- |
+| `og-preview.jpg` | 1200×630 | `_Layout.cshtml`, OG `/Demo/Beauty` | Обновлён: первый экран текущей главной |
+| `works/max-bot.webp` | 800×694 | WorkCatalog, `/Create` | Бот в MAX, актуально |
+| `works/form-site.webp` | 900×630 | `Sites.cshtml` | Обновлён: форма заявки с текущей главной |
+| `works/7-beauty-demo.webp` | — | Удалён | Не используется |
+
+## Логотипы и иконки (`wwwroot/images/bulynx`)
+
+| Файл | Где используется |
 | --- | --- |
-| `works/site-bulia.png` | Устаревший скриншот главной: старое меню с «Игра», старый текст. Заменён на актуальный скриншот. |
-| `works/1-lending.webp` | Устаревший скриншот лендинга: в шапке пункт «Игра», старый регистр бренда. Заменён на актуальный скриншот. |
-| `ai/ai-chatbot.webp` | На картинке цены «от 5 000 ₽» и «3–5 дней», которые не подтверждены. |
-| `ai/ai-assistant.png` | На картинке цена «от 8 000 ₽». |
-| `ai/ai-automation.png` | На картинке цена «от 3 000 ₽» и срок «2–4 дня». |
-| `ai/ai-integration.png` | На картинке цена «от 2 000 ₽». |
+| `bulynx-favicon-16.png`, `bulynx-favicon-32.png` | Favicon в `_Layout.cshtml` и `Landing.cshtml` |
+| `bulynx-icon-180.png` | Apple Touch Icon |
+| `bulynx-lockup-dark.png`, `bulynx-lockup-light.png` | Логотип в шапке и подвале `_Layout.cshtml` |
 
-`images/old-red` в проекте отсутствует, ссылок на него нет.
+Запас бренд-кита без ссылок в коде: `bulynx-favicon-64.png`,
+`bulynx-favicon-108.png`, `bulynx-icon-64.png`, `bulynx-icon-512.png`,
+`bulynx-mark.png`, `bulynx-mark-light.png`, `bulynx-mark-amber.png`,
+`bulynx-mark-amber-tile.png`, `bulynx-word-dark.png`, `bulynx-word-light.png`.
+Оставлены как исходники для иконок и обложек.
 
-## Итог
+## Удалено
 
-- Стоковых фотографий на сайте больше нет. Все `demo/*` — собственная
-  графика, нарисованная фигурами в проекте, поэтому лицензия не нужна.
-- `projects/*` — скриншоты своих и учебных проектов, не сток.
-- Дубли JPG + WebP в `demo/*` оставлены намеренно: демо-страницы ссылаются
-  на JPG, а карточки и Open Graph — на WebP.
+- `wwwroot/images/projects/` — скриншоты старых учебных проектов
+  (ADO, SQLAcademy, StorageServer, WEB, Landing, buliaPortfolio);
+  на сайте не используются.
+- `wwwroot/images/demo/` — старые иллюстрации демо, заменены CSS-визуалами.
+- `wwwroot/images/new-orange/works/ai-*`, `sites-*` — несуществующие
+  и перенаправленные страницы.
+
+## Как обновлять
+
+1. Поднять сайт локально (`http://localhost:5091`).
+2. Снять страницы в Edge/Chromium через Playwright с `reducedMotion: 'reduce'`,
+   прокрутить страницу до конца, чтобы загрузились lazy-изображения.
+3. Для `shots` — уменьшить до 1200×750 и сохранить WebP quality 82.
+   Для полностраничных — WebP quality 75, для героев — 1280×750 quality 82.
+4. Проверить, что нигде не осталось ссылок на удалённые файлы и что
+   `IMAGE-AUDIT.md` соответствует списку файлов.
