@@ -8,7 +8,7 @@
     if (!galleries.length) return;
 
     galleries.forEach(gallery => {
-        const count = Number(gallery.dataset.count) || 0;
+        const count = Number(gallery.dataset.galleryCount) || 0;
         if (count < 2) return;
 
         const slides = Array.from(gallery.querySelectorAll('.work-slide'));

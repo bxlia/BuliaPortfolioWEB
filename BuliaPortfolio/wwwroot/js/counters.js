@@ -4,7 +4,11 @@
 (function () {
     "use strict";
 
-    var counters = document.querySelectorAll("[data-count]");
+    // Счётчики — только пустые текстовые узлы, не контейнеры (у галерей свой data-gallery-count).
+    var counters = Array.prototype.filter.call(
+        document.querySelectorAll("[data-count]"),
+        function (node) { return node.children.length === 0; }
+    );
 
     if (counters.length === 0) {
         return;
