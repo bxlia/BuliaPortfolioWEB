@@ -4,10 +4,11 @@
 @using BuliaPortfolio.Services
 
 @{
-    ViewData["Title"] = "Сайты для бизнеса под ключ — от 15 000 ₽ | Bulynx";
-    ViewData["Description"] = "Визитка за 5–7 дней, каталог за 10–14. Без конструкторов, с формой заявок и адаптивом. Посмотрите работы и цены, напишите о задаче.";
+    ViewData["Title"] = "Сайты, боты и ИИ для бизнеса — под ключ | Bulynx";
+    ViewData["Description"] = "Создаю сайты, Telegram-ботов и ИИ-ассистентов для бизнеса. Один подрядчик, один процесс: от структуры и дизайна до запуска и поддержки.";
+    ViewData["BodyClass"] = "page-home";
 
-    var contactTgUrl = SiteInfo.TelegramUrl("Здравствуйте! Пишу с сайта по поводу сайта.");
+    var contactTgUrl = SiteInfo.TelegramUrl("Здравствуйте! Пишу с сайта по поводу проекта.");
     var bestWorks = Model.Projects.Take(3).ToList();
 
     var techTags = new Func<Project, List<string>>(project =>
@@ -19,110 +20,140 @@
 }
 
 @* ==================== ГЛАВНЫЙ ЭКРАН ==================== *@
-<section id="home" class="hero">
-    <div class="hero-grid">
-        <div class="hero-copy">
-            <p class="hero-label reveal">открыт для новых проектов</p>
+<section id="home" class="g-hero">
+    <div class="g-aurora" aria-hidden="true">
+        <i class="g-aurora-a"></i>
+        <i class="g-aurora-b"></i>
+        <i class="g-aurora-c"></i>
+    </div>
 
-            <h1 class="reveal reveal-d1">Делаю <em>сайты</em> для малого бизнеса</h1>
+    <div class="container g-hero-inner">
+        <div class="g-hero-copy">
+            <p class="g-eyebrow reveal"><span class="g-pulse"></span> свободен для проектов · 2026</p>
 
-            <p class="hero-text reveal reveal-d2">
-                Сайт-визитка, лендинг или каталог — вручную, без конструкторов.
-                Показываю этапы и отдаю все файлы. Обычно 5–7 дней.
+            <h1 class="reveal reveal-d1">
+                Сайты, боты и ИИ,<br />
+                которые <em>работают</em><br />
+                на бизнес
+            </h1>
+
+            <p class="g-lead reveal reveal-d2">
+                Один подрядчик вместо трёх. Собираю сайт, подключаю бота,
+                добавляю ИИ-ассистента — и всё это живёт в одной системе.
             </p>
 
-            <div class="hero-actions reveal reveal-d3">
+            <div class="g-actions reveal reveal-d3">
                 <a class="main-button" href="#contact">Обсудить проект</a>
-                <a class="main-button secondary-button" href="#prices">Цены и сроки</a>
+                <a class="g-ghost" asp-page="/Create">Что я создаю <span aria-hidden="true">↗</span></a>
             </div>
 
-            <dl class="hero-stats">
-                <div class="hero-stat reveal">
-                    <dt>сайт-визитка</dt>
-                    <dd>от 15 000 ₽</dd>
+            <dl class="g-proof reveal">
+                <div>
+                    <dt>формат</dt>
+                    <dd>сайт + бот + ИИ</dd>
                 </div>
-                <div class="hero-stat reveal reveal-d1">
-                    <dt>срок</dt>
-                    <dd>5–7 дней</dd>
+                <div>
+                    <dt>запуск</dt>
+                    <dd>от 5 дней</dd>
                 </div>
-                <div class="hero-stat reveal reveal-d2">
-                    <dt>правки</dt>
-                    <dd>2 недели</dd>
+                <div>
+                    <dt>после сдачи</dt>
+                    <dd>2 недели правок</dd>
                 </div>
             </dl>
         </div>
 
-        @* Макет окна с «сайтом»: показывает, что именно я делаю *@
-        <div class="hero-visual reveal reveal-d2" aria-hidden="true">
-            <div class="hv-window">
-                <div class="hv-bar">
-                    <i></i><i></i><i></i>
-                    <em>Bulynx — новый проект</em>
+        @* Живая стеклянная сцена: метаболы на canvas + стеклянная карточка *@
+        <div class="g-stage reveal reveal-d2" id="liquidStage" aria-hidden="true">
+            <canvas id="liquidCanvas"></canvas>
+            <div class="g-stage-rim"></div>
+
+            <div class="g-stage-glass">
+                <div class="g-stage-top">
+                    <span class="g-live"></span>
+                    система в работе
                 </div>
 
-                <div class="hv-screen">
-                    <div class="hv-eyebrow"></div>
-                    <div class="hv-title"></div>
-                    <div class="hv-title sm"></div>
-                    <div class="hv-copy"></div>
-                    <div class="hv-copy sm"></div>
+                <div class="g-stage-flow">
+                    <span>сайт</span>
+                    <i></i>
+                    <span>бот</span>
+                    <i></i>
+                    <span>ИИ</span>
+                </div>
 
-                    <div class="hv-btns">
-                        <span></span>
-                        <span></span>
-                    </div>
+                <p>
+                    Заявка с сайта попадает в бота, бот — в CRM.
+                    Ассистент отвечает, пока вы заняты.
+                </p>
 
-                    <div class="hv-grid">
-                        <div class="hv-card"></div>
-                        <div class="hv-card"></div>
-                        <div class="hv-card"></div>
-                    </div>
+                <div class="g-stage-metrics">
+                    <div><b>24/7</b><small>на связи</small></div>
+                    <div><b>0</b><small>потерянных заявок</small></div>
                 </div>
             </div>
 
-            <div class="hv-chip hv-chip-1">
-                <b>15 000 ₽</b>
-                <small>визитка за 5–7 дней</small>
-            </div>
-
-            <div class="hv-chip hv-chip-2">
-                <b>заявки в Telegram</b>
-                <small>форма + уведомления</small>
-            </div>
+            <span class="g-float g-float-a">заявка → CRM</span>
+            <span class="g-float g-float-b">ответ за 2 сек</span>
+            <span class="g-float g-float-c">+1 клиент</span>
         </div>
     </div>
 </section>
 
-@* ==================== ТРИ УСЛУГИ ==================== *@
-<section id="services" class="services">
-    <span class="section-kicker">01 / услуги</span>
-    <h2 class="section-title">Чем могу помочь</h2>
+@* ==================== ЧТО СОЗДАЮ ==================== *@
+<section id="services" class="g-section g-bento-section">
+    <div class="container">
+        <div class="g-section-head">
+            <span class="section-kicker">01 / что создаю</span>
+            <h2 class="section-title">Не три услуги,<br />а одна система</h2>
+            <p class="g-section-lead">
+                Можно взять по отдельности. Но сильнее всего это работает вместе:
+                сайт приводит, бот принимает, ассистент отвечает.
+            </p>
+        </div>
 
-    <div class="service-list">
-        <article class="service-card reveal">
-            <h3>Сайт для бизнеса</h3>
-            <p>Визитка, лендинг или каталог: услуги, цены, фото и форма заявки.</p>
-            <p class="service-meta">от 15 000 ₽ · 5–7 дней</p>
-        </article>
+        <div class="g-bento">
+            <a class="g-card g-card-site reveal" asp-page="/Create" asp-fragment="site">
+                <span class="g-card-tag">01 · сайт</span>
+                <h3>Сайт, который<br />приводит заявки</h3>
+                <p>Визитка, лендинг или каталог. Структура, тексты, дизайн, адаптив и форма — под ключ.</p>
+                <span class="g-card-foot">от 15 000 ₽ · 5–14 дней <i>↗</i></span>
+                <span class="g-card-art g-art-site" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                </span>
+            </a>
 
-        <article class="service-card reveal reveal-d1">
-            <h3>Telegram-бот</h3>
-            <p>Бот принимает заявки, задаёт вопросы и присылает их вам в Telegram.</p>
-            <p class="service-meta">цена по задаче · от 5 дней</p>
-        </article>
+            <a class="g-card g-card-bot reveal reveal-d1" asp-page="/Create" asp-fragment="bot">
+                <span class="g-card-tag">02 · бот</span>
+                <h3>Бот, который<br />не спит</h3>
+                <p>Принимает заявки, задаёт вопросы, отправляет уведомления в Telegram или MAX.</p>
+                <span class="g-card-foot">цена по задаче · от 5 дней <i>↗</i></span>
+                <span class="g-card-art g-art-bot" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                </span>
+            </a>
 
-        <article class="service-card reveal reveal-d2">
-            <h3>ИИ-решения</h3>
-            <p>Помощник отвечает на частые вопросы и передаёт заявки в CRM или мессенджер.</p>
-            <p class="service-meta">цена по задаче · от 7 дней</p>
-        </article>
+            <a class="g-card g-card-ai reveal reveal-d1" asp-page="/Create" asp-fragment="ai">
+                <span class="g-card-tag">03 · ИИ</span>
+                <h3>Ассистент,<br />который знает продукт</h3>
+                <p>Отвечает по базе знаний, снимает рутину и передаёт сложное человеку.</p>
+                <span class="g-card-foot">цена по задаче <i>↗</i></span>
+            </a>
+
+            <a class="g-card g-card-support reveal reveal-d2" href="#contact">
+                <span class="g-card-tag">04 · поддержка</span>
+                <h3>Доработка и сопровождение</h3>
+                <p>Правки, новые блоки, домен, почта, формы. От 3 000 ₽ или 3 000 ₽/мес.</p>
+                <span class="g-card-foot">обсудить задачу <i>↗</i></span>
+            </a>
+        </div>
     </div>
 </section>
 
 @* ==================== ЛУЧШИЕ РАБОТЫ ==================== *@
 @if (bestWorks.Count > 0)
 {
-    <section id="projects" class="projects">
+    <section id="projects" class="projects g-works">
         <span class="section-kicker">02 / работы</span>
         <h2 class="section-title">Последние работы</h2>
 
@@ -208,7 +239,7 @@
 }
 
 @* ==================== ЦЕНЫ ==================== *@
-<section id="prices" class="prices">
+<section id="prices" class="prices g-prices">
     <span class="section-kicker">03 / цены</span>
     <h2 class="section-title">Сколько стоит</h2>
 
@@ -296,7 +327,7 @@
 </section>
 
 @* ==================== КАК Я РАБОТАЮ ==================== *@
-<section id="process" class="process">
+<section id="process" class="process g-process">
     <span class="section-kicker">04 / как я работаю</span>
     <h2 class="section-title">Как я работаю</h2>
 
@@ -371,11 +402,16 @@
 </section>
 
 @* ==================== FAQ ==================== *@
-<section id="faq" class="faq">
-    <span class="section-kicker">05 / вопросы</span>
-    <h2 class="section-title">Частые вопросы</h2>
+<section id="faq" class="faq g-faq g-home-faq">
+    <div class="container g-faq-grid">
+        <div class="g-faq-intro">
+            <span class="section-kicker">05 / вопросы</span>
+            <h2 class="section-title">Частые вопросы</h2>
+            <p>Собрал то, что спрашивают чаще всего. Если вашего вопроса нет — просто напишите.</p>
+            <a class="g-ghost" href="#contact">Задать вопрос <span aria-hidden="true">↗</span></a>
+        </div>
 
-    <div class="faq-list">
+        <div class="faq-list">
         <details class="faq-item reveal">
             <summary>Сколько стоит сайт?</summary>
             <p>Визитка — от 15 000 ₽, сайт с каталогом — от 30 000 ₽. Точную цену называю после короткого описания задачи.</p>
@@ -405,11 +441,12 @@
             <summary>Кому принадлежит сайт после сдачи?</summary>
             <p>Вам. Отдаю все файлы, доступы и домен. Привязки ко мне нет.</p>
         </details>
+        </div>
     </div>
 </section>
 
 @* ==================== КОНТАКТЫ И ФОРМА ЗАЯВКИ ==================== *@
-<section id="contact" class="contact">
+<section id="contact" class="contact g-contact">
     <span class="section-kicker">06 / контакты</span>
     <h2 class="section-title">Написать мне</h2>
 
@@ -523,4 +560,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/liquid.js" asp-append-version="true"></script>
 }
