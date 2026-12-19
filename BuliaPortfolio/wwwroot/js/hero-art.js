@@ -17,8 +17,10 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const TAU = Math.PI * 2;
-    const SEGMENTS = 132;
-    const BINS = 5;
+    const SEGMENTS = 112;
+    const BINS = 4;
+    const DUST = 32;
+    const MAX_DPR = 1.5;
 
     const COLORS = {
         coral: "255, 126, 72",
@@ -46,6 +48,13 @@
         grad: null
     }));
 
+    /* Спрайты рисуются один раз при изменении размера:
+       сфера и сияние не пересоздают градиенты каждый кадр. */
+    let ribbonGrads = [];
+    let glows = [];
+    let sphereSprite = null;
+    let spherePad = 0;
+
     const state = {
         t: 0,
         px: 0,
@@ -59,8 +68,14 @@
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let dprCap = MAX_DPR;
     let raf = 0;
     let last = 0;
+    let lastPaint = 0;
+
+    /* Адаптация под слабые машины: если кадры стабильно дольше ~22 мс,
+       снижаем разрешение полотна и рисуем через кадр (~30 fps). */
+    const perf = { frames: 0, sum: 0, degraded: false };
 
     function rgba(color, alpha) {
         return "rgba(" + color + ", " + alpha + ")";
@@ -74,8 +89,7 @@
         const host = canvas.parentElement || canvas;
         const nextWidth = Math.max(1, host.clientWidth);
         const nextHeight = Math.max(1, host.clientHeight);
-        const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-
+        const nextDpr = Math.min(window.devicePixelRatio || 1, dprCap);
         if (nextWidth === width && nextHeight === height && nextDpr === dpr) return;
 
         width = nextWidth;
@@ -87,24 +101,83 @@
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+        buildSprites();
+
         if (reduceMotion.matches) {
             state.t = 2.4;
             paint();
         }
     }
 
-    function drawGlow(x, y, radius, color, alpha) {
-        const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
-        glow.addColorStop(0, rgba(color, alpha));
-        glow.addColorStop(0.5, rgba(color, alpha * 0.38));
-        glow.addColorStop(1, rgba(color, 0));
+    function makeGlowSprite(radius, color) {
+        const size = Math.max(2, Math.ceil(radius * 2 * dpr));
+        const sprite = document.createElement("canvas");
+        sprite.width = size;
+        sprite.height = size;
 
+        const sctx = sprite.getContext("2d");
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const gradient = sctx.createRadialGradient(radius, radius, 0, radius, radius, radius);
+        gradient.addColorStop(0, rgba(color, 1));
+        gradient.addColorStop(0.5, rgba(color, 0.38));
+        gradient.addColorStop(1, rgba(color, 0));
+
+        sctx.fillStyle = gradient;
+        sctx.beginPath();
+        sctx.arc(radius, radius, radius, 0, TAU);
+        sctx.fill();
+
+        return sprite;
+    }
+
+    function buildSprites() {
+        const base = Math.min(width, height);
+        const R = base * 0.37;
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+
+        ribbonGrads = BANDS.map((band) => {
+            const grad = ctx.createLinearGradient(cx - R * 1.12, cy - R * 1.05, cx + R * 1.12, cy + R * 1.05);
+            grad.addColorStop(0, rgba(band.c1, 1));
+            grad.addColorStop(0.5, rgba(band.c2, 1));
+            grad.addColorStop(1, rgba(band.c1, 1));
+            return grad;
+        });
+
+        glows = [
+            { sprite: makeGlowSprite(R * 1.32, COLORS.coral), r: R * 1.32, dx: -R * 0.05, dy: R * 0.05, alpha: 0.1 },
+            { sprite: makeGlowSprite(R * 0.95, COLORS.blue), r: R * 0.95, dx: R * 0.5, dy: R * 0.32, alpha: 0.11 },
+            { sprite: makeGlowSprite(R * 0.85, COLORS.rose), r: R * 0.85, dx: -R * 0.42, dy: -R * 0.36, alpha: 0.08 }
+        ];
+
+        const Rs = R * 0.43;
+        spherePad = Rs * 0.05;
+        const span = (Rs + spherePad) * 2;
+        const size = Math.max(2, Math.ceil(span * dpr));
+        const sprite = document.createElement("canvas");
+        sprite.width = size;
+        sprite.height = size;
+
+        const sctx = sprite.getContext("2d");
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        paintSphere(sctx, Rs + spherePad, Rs + spherePad, Rs);
+
+        sphereSprite = sprite;
+    }
+
+    function drawGlows(cx, cy) {
         ctx.globalCompositeOperation = "lighter";
+
+        for (let i = 0; i < glows.length; i++) {
+            const g = glows[i];
+            const alpha = g.alpha + (i === 0 ? state.pulse * 0.05 : 0);
+
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(g.sprite, cx + g.dx - g.r, cy + g.dy - g.r, g.r * 2, g.r * 2);
+        }
+
         ctx.globalAlpha = 1;
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, TAU);
-        ctx.fill();
     }
 
     function buildRibbons(t, view) {
@@ -138,11 +211,7 @@
                 data.z[i] = z3;
             }
 
-            const grad = ctx.createLinearGradient(cx - R * 1.12, cy - R * 1.05, cx + R * 1.12, cy + R * 1.05);
-            grad.addColorStop(0, rgba(band.c1, 1));
-            grad.addColorStop(0.5, rgba(band.c2, 1));
-            grad.addColorStop(1, rgba(band.c1, 1));
-            data.grad = grad;
+            data.grad = ribbonGrads[r] || data.grad;
         }
     }
 
@@ -193,104 +262,119 @@
             const alpha = band.alpha * (near ? 0.64 + 0.36 * level : 0.62 - 0.26 * level);
             const lineWidth = Math.max(1.2, baseWidth * widthScale);
 
-            /* Мягкое свечение вокруг ленты. */
-            ctx.globalCompositeOperation = "lighter";
-            ctx.strokeStyle = data.grad;
-            ctx.globalAlpha = alpha * 0.18;
-            ctx.lineWidth = lineWidth * 2.4;
-            ctx.stroke();
+            /* Дальние ленты — только плотное тело: экономит десятки широких штрихов. */
+            if (near) {
+                /* Мягкое свечение вокруг ленты. */
+                ctx.globalCompositeOperation = "lighter";
+                ctx.strokeStyle = data.grad;
+                ctx.globalAlpha = alpha * 0.18;
+                ctx.lineWidth = lineWidth * 2.4;
+                ctx.stroke();
+            }
 
             /* Тело ленты: плотный цвет, чтобы пересечения не выгорали в белый. */
             ctx.globalCompositeOperation = "source-over";
             ctx.globalAlpha = alpha;
+            ctx.strokeStyle = data.grad;
             ctx.lineWidth = lineWidth;
             ctx.stroke();
 
-            /* Шёлковый блик по кромке. */
-            ctx.globalAlpha = alpha * 0.46;
-            ctx.strokeStyle = "rgba(255, 236, 215, 1)";
-            ctx.lineWidth = Math.max(0.75, lineWidth * 0.13);
-            ctx.stroke();
+            if (near) {
+                /* Шёлковый блик по кромке. */
+                ctx.globalAlpha = alpha * 0.46;
+                ctx.strokeStyle = "rgba(255, 236, 215, 1)";
+                ctx.lineWidth = Math.max(0.75, lineWidth * 0.13);
+                ctx.stroke();
+            }
         }
     }
 
-    function drawSphere(t, view) {
-        const { cx, cy, R } = view;
-        const Rs = R * 0.43;
-        const pulse = state.pulse;
-
+    /* Сфера рисуется один раз в отдельный спрайт: в каждом кадре — только drawImage. */
+    function paintSphere(c, cx, cy, Rs) {
         /* Тёмная обсидиановая сфера. */
-        ctx.globalCompositeOperation = "source-over";
-        ctx.globalAlpha = 1;
+        c.globalCompositeOperation = "source-over";
+        c.globalAlpha = 1;
 
-        const base = ctx.createRadialGradient(cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.04, cx, cy, Rs * 1.04);
+        const base = c.createRadialGradient(cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.04, cx, cy, Rs * 1.04);
         base.addColorStop(0, "#332226");
         base.addColorStop(0.26, "#1c131b");
         base.addColorStop(0.6, "#0a0810");
         base.addColorStop(0.88, "#05050a");
         base.addColorStop(1, "#08070d");
 
-        ctx.fillStyle = base;
-        ctx.beginPath();
-        ctx.arc(cx, cy, Rs, 0, TAU);
-        ctx.fill();
+        c.fillStyle = base;
+        c.beginPath();
+        c.arc(cx, cy, Rs, 0, TAU);
+        c.fill();
 
         /* Внутренние блики — строго внутри сферы. */
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, Rs, 0, TAU);
-        ctx.clip();
-        ctx.globalCompositeOperation = "lighter";
+        c.save();
+        c.beginPath();
+        c.arc(cx, cy, Rs, 0, TAU);
+        c.clip();
+        c.globalCompositeOperation = "lighter";
 
-        const inner = ctx.createRadialGradient(cx + Rs * 0.42, cy + Rs * 0.4, Rs * 0.02, cx + Rs * 0.42, cy + Rs * 0.4, Rs * 0.96);
-        inner.addColorStop(0, rgba(COLORS.coral, 0.3 + pulse * 0.22));
+        const inner = c.createRadialGradient(cx + Rs * 0.42, cy + Rs * 0.4, Rs * 0.02, cx + Rs * 0.42, cy + Rs * 0.4, Rs * 0.96);
+        inner.addColorStop(0, rgba(COLORS.coral, 0.3));
         inner.addColorStop(0.42, rgba(COLORS.rose, 0.1));
         inner.addColorStop(1, rgba(COLORS.rose, 0));
-        ctx.fillStyle = inner;
-        ctx.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
+        c.fillStyle = inner;
+        c.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
 
-        const spec = ctx.createRadialGradient(cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.01, cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.62);
+        const spec = c.createRadialGradient(cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.01, cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.62);
         spec.addColorStop(0, "rgba(255, 246, 235, 0.66)");
         spec.addColorStop(0.16, "rgba(255, 232, 212, 0.36)");
         spec.addColorStop(0.42, "rgba(255, 224, 196, 0.08)");
         spec.addColorStop(1, "rgba(255, 224, 196, 0)");
-        ctx.fillStyle = spec;
-        ctx.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
+        c.fillStyle = spec;
+        c.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
 
-        const cool = ctx.createRadialGradient(cx - Rs * 0.36, cy + Rs * 0.55, 0, cx - Rs * 0.36, cy + Rs * 0.55, Rs * 0.5);
+        const cool = c.createRadialGradient(cx - Rs * 0.36, cy + Rs * 0.55, 0, cx - Rs * 0.36, cy + Rs * 0.55, Rs * 0.5);
         cool.addColorStop(0, rgba(COLORS.blue, 0.16));
         cool.addColorStop(1, rgba(COLORS.blue, 0));
-        ctx.fillStyle = cool;
-        ctx.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
+        c.fillStyle = cool;
+        c.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
 
-        ctx.restore();
+        c.restore();
 
         /* Светящаяся кромка: тёплая слева сверху, холодная справа снизу. */
-        ctx.globalCompositeOperation = "lighter";
+        c.globalCompositeOperation = "lighter";
 
-        const rim = ctx.createLinearGradient(cx - Rs, cy - Rs, cx + Rs, cy + Rs);
+        const rim = c.createLinearGradient(cx - Rs, cy - Rs, cx + Rs, cy + Rs);
         rim.addColorStop(0, "rgba(255, 228, 198, 0.85)");
         rim.addColorStop(0.3, "rgba(255, 150, 100, 0.28)");
         rim.addColorStop(0.55, "rgba(142, 162, 255, 0.06)");
         rim.addColorStop(0.82, "rgba(142, 162, 255, 0.34)");
         rim.addColorStop(1, "rgba(180, 196, 255, 0.74)");
 
-        ctx.strokeStyle = rim;
-        ctx.lineWidth = Math.max(1.1, Rs * 0.022);
-        ctx.beginPath();
-        ctx.arc(cx, cy, Rs * 0.995, 0, TAU);
-        ctx.stroke();
+        c.strokeStyle = rim;
+        c.lineWidth = Math.max(1.1, Rs * 0.022);
+        c.beginPath();
+        c.arc(cx, cy, Rs * 0.995, 0, TAU);
+        c.stroke();
 
-        ctx.strokeStyle = "rgba(255, 240, 220, 0.62)";
-        ctx.lineWidth = Math.max(0.8, Rs * 0.012);
-        ctx.beginPath();
-        ctx.arc(cx, cy, Rs * 0.972, -2.62, -1.58);
-        ctx.stroke();
+        c.strokeStyle = "rgba(255, 240, 220, 0.62)";
+        c.lineWidth = Math.max(0.8, Rs * 0.012);
+        c.beginPath();
+        c.arc(cx, cy, Rs * 0.972, -2.62, -1.58);
+        c.stroke();
 
-        ctx.strokeStyle = rgba(COLORS.rose, 0.4);
-        ctx.beginPath();
-        ctx.arc(cx, cy, Rs * 0.965, 0.35, 1.25);
-        ctx.stroke();
+        c.strokeStyle = rgba(COLORS.rose, 0.4);
+        c.beginPath();
+        c.arc(cx, cy, Rs * 0.965, 0.35, 1.25);
+        c.stroke();
+    }
+
+    function drawSphere(view) {
+        if (!sphereSprite) return;
+
+        const { cx, cy, R } = view;
+        const Rs = R * 0.43;
+        const span = (Rs + spherePad) * 2;
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        ctx.drawImage(sphereSprite, cx - Rs - spherePad, cy - Rs - spherePad, span, span);
     }
 
     function drawDust(t, near, view) {
@@ -299,7 +383,7 @@
         ctx.globalCompositeOperation = "lighter";
         ctx.lineCap = "round";
 
-        for (let i = 0; i < 46; i++) {
+        for (let i = 0; i < DUST; i++) {
             const seed = i * 2.399963 + 0.7;
             const orbit = R * (0.5 + ((i * 29) % 100) / 100 * 0.78);
             const direction = i % 2 === 0 ? 1 : -1;
@@ -329,7 +413,7 @@
             const radius = (0.9 + (i % 4) * 0.55) * perspective;
             const color = i % 4 === 0 ? COLORS.cream : (i % 4 === 1 ? COLORS.blue : (i % 4 === 2 ? COLORS.coral : COLORS.rose));
 
-            if (i % 8 === 0) {
+            if (near && i % 8 === 0) {
                 ctx.globalAlpha = alpha * 0.13;
                 ctx.fillStyle = rgba(color, 1);
                 ctx.beginPath();
@@ -393,9 +477,7 @@
         ctx.clearRect(0, 0, width, height);
 
         /* Цветное сияние вокруг объекта — без прямоугольных границ. */
-        drawGlow(cx - R * 0.05, cy + R * 0.05, R * 1.32, COLORS.coral, 0.1 + state.pulse * 0.05);
-        drawGlow(cx + R * 0.5, cy + R * 0.32, R * 0.95, COLORS.blue, 0.11);
-        drawGlow(cx - R * 0.42, cy - R * 0.36, R * 0.85, COLORS.rose, 0.08);
+        drawGlows(cx, cy);
 
         buildRibbons(t, view);
 
@@ -404,7 +486,7 @@
         for (let i = 0; i < ribbons.length; i++) drawRibbonSide(ribbons[i], false, view);
 
         /* Ядро-сфера перекрывает то, что прошло за ней. */
-        drawSphere(t, view);
+        drawSphere(view);
 
         /* Ближняя часть: ленты и пыль перед сферой. */
         for (let i = 0; i < ribbons.length; i++) drawRibbonSide(ribbons[i], true, view);
@@ -415,13 +497,33 @@
         ctx.globalAlpha = 1;
     }
 
+    function degrade() {
+        if (perf.degraded) return;
+        perf.degraded = true;
+        dprCap = 1;
+        width = 0;
+        resize();
+    }
+
     function frame(now) {
         if (!state.visible || reduceMotion.matches) return;
 
         if (!last) last = now;
 
-        let dt = (now - last) / 1000;
+        const rawDt = now - last;
+        let dt = rawDt / 1000;
         last = now;
+
+        if (!perf.degraded) {
+            perf.frames++;
+            perf.sum += rawDt;
+
+            if (perf.frames >= 45) {
+                if (perf.sum / perf.frames > 22) degrade();
+                perf.frames = 0;
+                perf.sum = 0;
+            }
+        }
 
         if (dt > 0.06) dt = 0.06;
         if (dt < 0) dt = 0;
@@ -433,7 +535,10 @@
         state.py += (state.ty - state.py) * ease;
         state.pulse = Math.max(0, state.pulse - dt * 1.15);
 
-        paint();
+        if (!perf.degraded || now - lastPaint >= 28) {
+            paint();
+            lastPaint = now;
+        }
 
         raf = window.requestAnimationFrame(frame);
     }
@@ -458,6 +563,13 @@
         state.tx = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
         state.ty = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
 
+        if (!reduceMotion.matches) {
+            stage.style.setProperty("--rx", (-state.ty * 6).toFixed(2) + "deg");
+            stage.style.setProperty("--ry", (state.tx * 7).toFixed(2) + "deg");
+            stage.style.setProperty("--mx", ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + "%");
+            stage.style.setProperty("--my", ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + "%");
+        }
+
         if (reduceMotion.matches) {
             state.px = state.tx;
             state.py = state.ty;
@@ -469,6 +581,11 @@
     function onPointerLeave() {
         state.tx = 0;
         state.ty = 0;
+
+        stage.style.setProperty("--rx", "0deg");
+        stage.style.setProperty("--ry", "0deg");
+        stage.style.setProperty("--mx", "50%");
+        stage.style.setProperty("--my", "20%");
 
         if (reduceMotion.matches) {
             state.px = 0;
