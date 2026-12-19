@@ -232,63 +232,26 @@
     50% { transform: translateY(-9px); }
 }
 
-/* Абстрактная сцена: большой живой портал из световых лент.
-   Внутри — только генеративное полотно, без интерфейсов и переписок. */
+/* Абстрактный объект: парящая сфера в объятиях объёмных световых лент.
+   Никакой карточки и рамки — прозрачное полотно живёт прямо в сцене. */
 .hs-deck {
     position: absolute;
     left: 50%;
     top: 50%;
     z-index: 2;
     width: 100%;
-    height: calc(100% - 2.2em);
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 2.9em;
-    background:
-        radial-gradient(120% 100% at 76% 4%, rgba(255, 122, 61, 0.14), transparent 56%),
-        radial-gradient(110% 110% at 8% 96%, rgba(126, 148, 255, 0.14), transparent 58%),
-        linear-gradient(158deg, #19161f 0%, #0a090f 46%, #100d16 100%);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.34),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.045),
-        0 64px 120px -46px rgba(0, 0, 0, 0.98),
-        0 0 130px -60px rgba(255, 122, 61, 0.6);
+    height: 100%;
     transform: translate(-50%, -50%) rotateX(var(--rx)) rotateY(var(--ry));
     transition: transform 0.22s ease-out;
     will-change: transform;
-}
-
-/* Отклик на курсор: мягкий световой блик по стеклу. */
-.hs-deck::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(24em circle at var(--mx) var(--my), rgba(255, 205, 170, 0.14), transparent 62%);
-    mix-blend-mode: screen;
-}
-
-/* Внутренняя стеклянная кромка. */
-.hs-deck::after {
-    content: "";
-    position: absolute;
-    inset: 0.55em;
-    z-index: 4;
-    border-radius: calc(2.9em - 0.55em);
-    border: 1px solid rgba(255, 255, 255, 0.07);
     pointer-events: none;
 }
 
 .hs-art {
     position: absolute;
-    inset: 0;
+    inset: -8%;
     z-index: 1;
-    overflow: hidden;
-    border-radius: inherit;
-    background: #08070d;
+    background: none;
 }
 
 #heroArtCanvas {
@@ -303,105 +266,6 @@
 
 @keyframes hs-art-in {
     to { opacity: 1; }
-}
-
-/* Глубина: виньетка и тёплый нижний свет. */
-.hs-art-veil {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background:
-        radial-gradient(74% 62% at 50% 44%, transparent 36%, rgba(5, 5, 9, 0.14) 74%, rgba(4, 4, 8, 0.66) 100%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 16% 76%, rgba(0, 0, 0, 0.34));
-}
-
-/* Стеклянный отсвет и медленный блик по поверхности. */
-.hs-art-sheen {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    overflow: hidden;
-    pointer-events: none;
-    background: linear-gradient(118deg, rgba(255, 255, 255, 0.12), transparent 28% 62%, rgba(255, 255, 255, 0.045) 82%, transparent);
-    mix-blend-mode: soft-light;
-    opacity: 0.85;
-}
-
-.hs-art-sheen::after {
-    content: "";
-    position: absolute;
-    top: -45%;
-    left: -70%;
-    width: 45%;
-    height: 190%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-    transform: rotate(14deg);
-    animation: hs-sheen 9s ease-in-out infinite;
-}
-
-@keyframes hs-sheen {
-    0%, 58% { transform: translateX(0) rotate(14deg); opacity: 0; }
-    66% { opacity: 1; }
-    100% { transform: translateX(430%) rotate(14deg); opacity: 0; }
-}
-
-/* Тонкая зернистость — как на дорогом стекле. */
-.hs-art-grain {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0.16;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-}
-
-/* Уголки-риски: рама, которая держит композицию. */
-.hs-art-frame {
-    position: absolute;
-    inset: 1.6em;
-    z-index: 3;
-    pointer-events: none;
-}
-
-.hs-art-frame i {
-    position: absolute;
-    width: 1.45em;
-    height: 1.45em;
-    border: 0 solid rgba(255, 255, 255, 0.32);
-}
-
-.hs-art-frame i:nth-child(1) {
-    top: 0;
-    left: 0;
-    border-top-width: 1px;
-    border-left-width: 1px;
-    border-top-left-radius: 0.55em;
-}
-
-.hs-art-frame i:nth-child(2) {
-    top: 0;
-    right: 0;
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-top-right-radius: 0.55em;
-}
-
-.hs-art-frame i:nth-child(3) {
-    bottom: 0;
-    left: 0;
-    border-bottom-width: 1px;
-    border-left-width: 1px;
-    border-bottom-left-radius: 0.55em;
-}
-
-.hs-art-frame i:nth-child(4) {
-    bottom: 0;
-    right: 0;
-    border-bottom-width: 1px;
-    border-right-width: 1px;
-    border-bottom-right-radius: 0.55em;
 }
 
 /* ==========================================================
@@ -566,22 +430,8 @@
         margin-top: 4px;
     }
 
-    .hs-deck {
-        border-radius: 2.1em;
-    }
-
-    .hs-deck::after {
-        inset: 0.4em;
-        border-radius: calc(2.1em - 0.4em);
-    }
-
-    .hs-art-frame {
-        inset: 1.05em;
-    }
-
-    .hs-art-frame i {
-        width: 1.1em;
-        height: 1.1em;
+    .hs-art {
+        inset: -5%;
     }
 
     .hs-orbit {
@@ -620,11 +470,6 @@
     #heroArtCanvas {
         animation: none !important;
         opacity: 1;
-    }
-
-    .hs-art-sheen::after {
-        animation: none !important;
-        opacity: 0;
     }
 
     .hs-deck {

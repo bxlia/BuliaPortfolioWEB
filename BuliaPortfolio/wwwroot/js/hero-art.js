@@ -1,7 +1,8 @@
 /* ==========================================================
-   Bulynx — абстрактный герой-портал.
-   Генеративное полотно: световые ленты, контурная топография,
-   тёмное ядро и орбитальная пыль. Без интерфейсов и текста.
+   Bulynx — абстрактный герой-объект.
+   Парящая тёмная сфера в объятиях объёмных световых лент.
+   Полотно прозрачное: никакой карточки, рамки или фона —
+   объект живёт прямо в сцене.
    ========================================================== */
 (() => {
     "use strict";
@@ -9,13 +10,16 @@
     const canvas = document.getElementById("heroArtCanvas");
     if (!canvas) return;
 
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const stage = canvas.closest(".hero-stage") || canvas.parentElement;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const TAU = Math.PI * 2;
+    const SEGMENTS = 132;
+    const BINS = 5;
+
     const COLORS = {
         coral: "255, 126, 72",
         rose: "255, 94, 124",
@@ -24,14 +28,23 @@
         mint: "132, 232, 178"
     };
 
-    /* Ленты: радиус, амплитуда, гармоники, скорость, фаза, толщина, цвет. */
+    /* Объёмные ленты: радиус кольца, вертикальная волна, гармоники,
+       скорость, фаза, толщина и цвет. */
     const BANDS = [
-        { radius: 0.46, amp: 0.075, f: [4, 6, 3], speed: 0.16, phase: 3.1, width: 0.055, c1: COLORS.rose, c2: COLORS.coral, alpha: 0.18 },
-        { radius: 0.63, amp: 0.105, f: [3, 5, 9], speed: -0.12, phase: 0.4, width: 0.075, c1: COLORS.coral, c2: COLORS.rose, alpha: 0.16 },
-        { radius: 0.80, amp: 0.125, f: [2, 5, 7], speed: 0.1, phase: 2.1, width: 0.09, c1: COLORS.blue, c2: COLORS.rose, alpha: 0.14 },
-        { radius: 0.98, amp: 0.145, f: [3, 7, 4], speed: -0.075, phase: 4.0, width: 0.11, c1: COLORS.cream, c2: COLORS.coral, alpha: 0.11 },
-        { radius: 1.16, amp: 0.12, f: [5, 3, 8], speed: 0.06, phase: 1.2, width: 0.07, c1: COLORS.blue, c2: COLORS.cream, alpha: 0.1 }
+        { radius: 0.56, vert: 0.18, f: 1, speed: 0.26, wave: 0.04, f2: 3, phase: 5.1, width: 0.042, c1: COLORS.coral, c2: COLORS.cream, alpha: 0.72 },
+        { radius: 0.68, vert: 0.30, f: 2, speed: 0.21, wave: 0.075, f2: 3, phase: 0.4, width: 0.09, c1: COLORS.coral, c2: COLORS.rose, alpha: 0.95 },
+        { radius: 0.80, vert: 0.22, f: 3, speed: -0.17, wave: 0.065, f2: 2, phase: 2.1, width: 0.07, c1: COLORS.blue, c2: COLORS.cream, alpha: 0.88 },
+        { radius: 0.93, vert: 0.28, f: 2, speed: 0.13, wave: 0.085, f2: 4, phase: 4.0, width: 0.11, c1: COLORS.cream, c2: COLORS.coral, alpha: 0.86 },
+        { radius: 1.05, vert: 0.15, f: 3, speed: 0.08, wave: 0.06, f2: 2, phase: 3.3, width: 0.038, c1: COLORS.blue, c2: COLORS.rose, alpha: 0.55 }
     ];
+
+    const ribbons = BANDS.map((band) => ({
+        band,
+        x: new Float32Array(SEGMENTS + 1),
+        y: new Float32Array(SEGMENTS + 1),
+        z: new Float32Array(SEGMENTS + 1),
+        grad: null
+    }));
 
     const state = {
         t: 0,
@@ -46,7 +59,6 @@
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let stars = [];
     let raf = 0;
     let last = 0;
 
@@ -56,24 +68,6 @@
 
     function clamp(value, min, max) {
         return Math.min(max, Math.max(min, value));
-    }
-
-    function seedStars() {
-        const count = Math.round(clamp((width * height) / 5200, 60, 170));
-        stars = [];
-
-        for (let i = 0; i < count; i++) {
-            const rnd = Math.random();
-            stars.push({
-                x: Math.random(),
-                y: Math.random(),
-                radius: 0.4 + Math.random() * 1.25,
-                alpha: 0.16 + Math.random() * 0.5,
-                speed: 0.25 + Math.random() * 0.9,
-                phase: Math.random() * TAU,
-                color: rnd > 0.86 ? COLORS.cream : (rnd > 0.68 ? COLORS.blue : COLORS.coral)
-            });
-        }
     }
 
     function resize() {
@@ -92,7 +86,6 @@
         canvas.height = Math.round(height * dpr);
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        seedStars();
 
         if (reduceMotion.matches) {
             state.t = 2.4;
@@ -100,227 +93,10 @@
         }
     }
 
-    function radiusAt(angle, band, t, R) {
-        const flow = t * band.speed;
-        const wobble =
-            Math.sin(band.f[0] * angle + flow + band.phase) +
-            0.62 * Math.sin(band.f[1] * angle - flow * 0.7 + band.phase * 1.7) +
-            0.34 * Math.sin(band.f[2] * angle + flow * 1.3 + band.phase * 0.4);
-        const pointer = (state.px * Math.cos(angle) + state.py * Math.sin(angle)) * 0.05;
-
-        return Math.max(R * 0.16, R * band.radius * (1 + band.amp * wobble + pointer));
-    }
-
-    function traceBand(band, t, cx, cy, R) {
-        const steps = 168;
-
-        ctx.beginPath();
-
-        for (let i = 0; i <= steps; i++) {
-            const angle = (i / steps) * TAU;
-            const radius = radiusAt(angle, band, t, R);
-            const x = cx + Math.cos(angle) * radius * 1.06;
-            const y = cy + Math.sin(angle) * radius * 0.94;
-
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        }
-
-        ctx.closePath();
-    }
-
-    function drawBand(band, t, cx, cy, R, gradient) {
-        traceBand(band, t, cx, cy, R);
-
-        ctx.globalCompositeOperation = "lighter";
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-
-        /* Мягкое свечение вокруг ленты. */
-        ctx.globalAlpha = 0.34;
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = Math.max(2, band.width * R * 2.1);
-        ctx.stroke();
-
-        /* Тело ленты. */
-        ctx.globalAlpha = 0.95;
-        ctx.lineWidth = Math.max(1.2, band.width * R);
-        ctx.stroke();
-
-        /* Светлая кромка — эффект шёлкового блика. */
-        ctx.globalAlpha = 0.5;
-        ctx.strokeStyle = rgba(COLORS.cream, 1);
-        ctx.lineWidth = Math.max(0.8, band.width * R * 0.07);
-        ctx.stroke();
-    }
-
-    function drawContours(t, cx, cy, R) {
-        const count = 30;
-
-        ctx.globalCompositeOperation = "lighter";
-        ctx.lineCap = "round";
-
-        for (let i = 0; i < count; i++) {
-            const color = i % 3 === 0 ? COLORS.cream : (i % 3 === 1 ? COLORS.blue : COLORS.coral);
-            const band = {
-                radius: 0.52 + i * 0.026,
-                amp: 0.028 + (i % 4) * 0.007,
-                f: [3 + (i % 3), 5 + (i % 4), 2 + (i % 5)],
-                speed: (i % 2 === 0 ? 1 : -1) * (0.05 + (i % 5) * 0.008),
-                phase: i * 1.37,
-                width: 0,
-                c1: color,
-                c2: color,
-                alpha: 0
-            };
-
-            traceBand(band, t, cx, cy, R);
-
-            ctx.globalAlpha = 0.055 + (i % 4) * 0.012;
-            ctx.strokeStyle = rgba(color, 1);
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-        }
-    }
-
-    function drawStars(t, cx, cy, R) {
-        ctx.globalCompositeOperation = "lighter";
-
-        for (let i = 0; i < stars.length; i++) {
-            const star = stars[i];
-            const twinkle = 0.55 + 0.45 * Math.sin(t * star.speed + star.phase);
-            const x = star.x * width + Math.cos(t * 0.12 + star.phase) * 2.4;
-            const y = star.y * height + Math.sin(t * 0.1 + star.phase) * 2.4;
-            const dx = x - cx;
-            const dy = y - cy;
-
-            /* Пыль у самого ядра почти не видна — оставляем объём по краям. */
-            if (dx * dx + dy * dy < R * R * 0.34) continue;
-
-            ctx.globalAlpha = star.alpha * twinkle;
-            ctx.fillStyle = rgba(star.color, 1);
-            ctx.beginPath();
-            ctx.arc(x, y, star.radius, 0, TAU);
-            ctx.fill();
-        }
-    }
-
-    function drawOrbitalDust(t, cx, cy, R) {
-        const count = 34;
-
-        ctx.globalCompositeOperation = "lighter";
-        ctx.lineCap = "round";
-
-        for (let i = 0; i < count; i++) {
-            const seed = i * 2.399963;
-            const speed = 0.035 + (i % 7) * 0.009;
-            const angle = seed + t * speed * (i % 2 === 0 ? 1 : -1);
-            const orbit = 0.42 + ((i * 13) % 100) / 100 * 0.78;
-            const wobble = Math.sin(t * 0.42 + seed) * 0.028;
-            const radius = R * (orbit + wobble);
-            const x = cx + Math.cos(angle) * radius * 1.06;
-            const y = cy + Math.sin(angle) * radius * 0.94;
-            const color = i % 4 === 0 ? COLORS.cream : (i % 4 === 1 ? COLORS.blue : COLORS.coral);
-            const alpha = 0.22 + 0.46 * (0.5 + 0.5 * Math.sin(t * 0.9 + seed));
-            const trail = 0.035 + (i % 5) * 0.006;
-
-            ctx.globalAlpha = alpha * 0.75;
-            ctx.strokeStyle = rgba(color, 1);
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius * 1.0, angle - trail, angle);
-            ctx.stroke();
-
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = rgba(color, 1);
-            ctx.beginPath();
-            ctx.arc(x, y, 1 + (i % 3) * 0.45, 0, TAU);
-            ctx.fill();
-        }
-    }
-
-    function drawCore(t, cx, cy, R) {
-        /* Тёмное ядро-линза, вокруг которого закручиваются ленты. */
-        ctx.globalCompositeOperation = "source-over";
-        ctx.globalAlpha = 1;
-
-        const core = ctx.createRadialGradient(cx, cy, R * 0.02, cx, cy, R * 0.56);
-        core.addColorStop(0, "rgba(4, 4, 8, 0.985)");
-        core.addColorStop(0.55, "rgba(7, 6, 12, 0.94)");
-        core.addColorStop(0.79, "rgba(9, 8, 14, 0.66)");
-        core.addColorStop(1, "rgba(9, 8, 14, 0)");
-
-        ctx.fillStyle = core;
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * 0.56, 0, TAU);
-        ctx.fill();
-
-        /* Тёплый обод с одной стороны и холодный — с другой. */
-        ctx.globalCompositeOperation = "lighter";
-
-        const warm = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 0.58);
-        warm.addColorStop(0, rgba(COLORS.coral, 0));
-        warm.addColorStop(0.72, rgba(COLORS.coral, 0.09));
-        warm.addColorStop(0.9, rgba(COLORS.cream, 0.24));
-        warm.addColorStop(1, rgba(COLORS.coral, 0));
-
-        ctx.fillStyle = warm;
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * 0.58, 0, TAU);
-        ctx.fill();
-
-        ctx.lineCap = "round";
-
-        const arcs = [
-            { from: -0.9, to: 1.05, color: COLORS.cream, alpha: 0.52, width: 1.5 },
-            { from: 1.22, to: 2.45, color: COLORS.rose, alpha: 0.36, width: 1.1 },
-            { from: 2.7, to: 3.5, color: COLORS.blue, alpha: 0.34, width: 1 },
-            { from: 3.8, to: 5.35, color: COLORS.coral, alpha: 0.3, width: 1 }
-        ];
-
-        for (let i = 0; i < arcs.length; i++) {
-            const arc = arcs[i];
-            const shift = Math.sin(t * 0.18 + i * 1.7) * 0.06;
-
-            ctx.globalAlpha = arc.alpha;
-            ctx.strokeStyle = rgba(arc.color, 1);
-            ctx.lineWidth = arc.width;
-            ctx.beginPath();
-            ctx.arc(cx, cy, R * 0.505, arc.from + shift, arc.to + shift);
-            ctx.stroke();
-        }
-
-        /* Едва заметная холодная дымка у нижней кромки ядра. */
-        const haze = ctx.createRadialGradient(cx, cy + R * 0.2, 0, cx, cy + R * 0.2, R * 0.42);
-        haze.addColorStop(0, rgba(COLORS.blue, 0.07));
-        haze.addColorStop(1, rgba(COLORS.blue, 0));
-
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = haze;
-        ctx.beginPath();
-        ctx.arc(cx, cy + R * 0.2, R * 0.42, 0, TAU);
-        ctx.fill();
-    }
-
-    function drawPulse(cx, cy, R) {
-        if (state.pulse <= 0) return;
-
-        const progress = 1 - state.pulse;
-        const radius = R * (0.38 + progress * 1.02);
-
-        ctx.globalCompositeOperation = "lighter";
-        ctx.globalAlpha = state.pulse * 0.42;
-        ctx.strokeStyle = rgba(COLORS.cream, 1);
-        ctx.lineWidth = 1.2 + state.pulse * 1.8;
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, TAU);
-        ctx.stroke();
-    }
-
     function drawGlow(x, y, radius, color, alpha) {
         const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
         glow.addColorStop(0, rgba(color, alpha));
-        glow.addColorStop(0.55, rgba(color, alpha * 0.34));
+        glow.addColorStop(0.5, rgba(color, alpha * 0.38));
         glow.addColorStop(1, rgba(color, 0));
 
         ctx.globalCompositeOperation = "lighter";
@@ -331,54 +107,309 @@
         ctx.fill();
     }
 
+    function buildRibbons(t, view) {
+        const { cx, cy, R, cam, cosX, sinX, cosZ, sinZ, cosY, sinY } = view;
+
+        for (let r = 0; r < ribbons.length; r++) {
+            const data = ribbons[r];
+            const band = data.band;
+
+            for (let i = 0; i <= SEGMENTS; i++) {
+                const u = (i / SEGMENTS) * TAU;
+                const wave = 1 + band.wave * Math.sin(band.f2 * u + t * band.speed * 0.45 + band.phase * 1.4);
+                const radius = R * band.radius * wave;
+
+                const ox = radius * Math.cos(u);
+                const oz = radius * Math.sin(u);
+                const oy =
+                    R * band.vert * Math.sin(band.f * u + t * band.speed + band.phase) +
+                    R * 0.055 * Math.sin(2 * u - t * 0.1 + band.phase * 0.6);
+
+                const y1 = oy * cosX - oz * sinX;
+                const z1 = oy * sinX + oz * cosX;
+                const x2 = ox * cosZ - y1 * sinZ;
+                const y2 = ox * sinZ + y1 * cosZ;
+                const x3 = x2 * cosY + z1 * sinY;
+                const z3 = -x2 * sinY + z1 * cosY;
+                const perspective = cam / (cam + z3);
+
+                data.x[i] = cx + x3 * perspective;
+                data.y[i] = cy + y2 * perspective;
+                data.z[i] = z3;
+            }
+
+            const grad = ctx.createLinearGradient(cx - R * 1.12, cy - R * 1.05, cx + R * 1.12, cy + R * 1.05);
+            grad.addColorStop(0, rgba(band.c1, 1));
+            grad.addColorStop(0.5, rgba(band.c2, 1));
+            grad.addColorStop(1, rgba(band.c1, 1));
+            data.grad = grad;
+        }
+    }
+
+    function drawRibbonSide(data, near, view) {
+        const band = data.band;
+        const R = view.R;
+        const baseWidth = band.width * R;
+
+        ctx.globalCompositeOperation = "lighter";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        for (let bin = 0; bin < BINS; bin++) {
+            ctx.beginPath();
+            let started = false;
+            let any = false;
+
+            for (let i = 0; i < SEGMENTS; i++) {
+                const zMid = (data.z[i] + data.z[i + 1]) * 0.5;
+                const segmentNear = zMid < 0;
+
+                if (segmentNear !== near) {
+                    started = false;
+                    continue;
+                }
+
+                const depth = Math.min(1, Math.abs(zMid) / (R * 1.05));
+                const segmentBin = Math.min(BINS - 1, Math.floor(depth * BINS));
+
+                if (segmentBin !== bin) {
+                    started = false;
+                    continue;
+                }
+
+                if (!started) {
+                    ctx.moveTo(data.x[i], data.y[i]);
+                    started = true;
+                }
+
+                ctx.lineTo(data.x[i + 1], data.y[i + 1]);
+                any = true;
+            }
+
+            if (!any) continue;
+
+            const level = (bin + 0.5) / BINS;
+            const widthScale = near ? 0.78 + 0.42 * level : 0.76 - 0.3 * level;
+            const alpha = band.alpha * (near ? 0.64 + 0.36 * level : 0.62 - 0.26 * level);
+            const lineWidth = Math.max(1.2, baseWidth * widthScale);
+
+            /* Мягкое свечение вокруг ленты. */
+            ctx.globalCompositeOperation = "lighter";
+            ctx.strokeStyle = data.grad;
+            ctx.globalAlpha = alpha * 0.18;
+            ctx.lineWidth = lineWidth * 2.4;
+            ctx.stroke();
+
+            /* Тело ленты: плотный цвет, чтобы пересечения не выгорали в белый. */
+            ctx.globalCompositeOperation = "source-over";
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+
+            /* Шёлковый блик по кромке. */
+            ctx.globalAlpha = alpha * 0.46;
+            ctx.strokeStyle = "rgba(255, 236, 215, 1)";
+            ctx.lineWidth = Math.max(0.75, lineWidth * 0.13);
+            ctx.stroke();
+        }
+    }
+
+    function drawSphere(t, view) {
+        const { cx, cy, R } = view;
+        const Rs = R * 0.43;
+        const pulse = state.pulse;
+
+        /* Тёмная обсидиановая сфера. */
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+
+        const base = ctx.createRadialGradient(cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.04, cx, cy, Rs * 1.04);
+        base.addColorStop(0, "#332226");
+        base.addColorStop(0.26, "#1c131b");
+        base.addColorStop(0.6, "#0a0810");
+        base.addColorStop(0.88, "#05050a");
+        base.addColorStop(1, "#08070d");
+
+        ctx.fillStyle = base;
+        ctx.beginPath();
+        ctx.arc(cx, cy, Rs, 0, TAU);
+        ctx.fill();
+
+        /* Внутренние блики — строго внутри сферы. */
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, Rs, 0, TAU);
+        ctx.clip();
+        ctx.globalCompositeOperation = "lighter";
+
+        const inner = ctx.createRadialGradient(cx + Rs * 0.42, cy + Rs * 0.4, Rs * 0.02, cx + Rs * 0.42, cy + Rs * 0.4, Rs * 0.96);
+        inner.addColorStop(0, rgba(COLORS.coral, 0.3 + pulse * 0.22));
+        inner.addColorStop(0.42, rgba(COLORS.rose, 0.1));
+        inner.addColorStop(1, rgba(COLORS.rose, 0));
+        ctx.fillStyle = inner;
+        ctx.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
+
+        const spec = ctx.createRadialGradient(cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.01, cx - Rs * 0.36, cy - Rs * 0.4, Rs * 0.62);
+        spec.addColorStop(0, "rgba(255, 246, 235, 0.66)");
+        spec.addColorStop(0.16, "rgba(255, 232, 212, 0.36)");
+        spec.addColorStop(0.42, "rgba(255, 224, 196, 0.08)");
+        spec.addColorStop(1, "rgba(255, 224, 196, 0)");
+        ctx.fillStyle = spec;
+        ctx.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
+
+        const cool = ctx.createRadialGradient(cx - Rs * 0.36, cy + Rs * 0.55, 0, cx - Rs * 0.36, cy + Rs * 0.55, Rs * 0.5);
+        cool.addColorStop(0, rgba(COLORS.blue, 0.16));
+        cool.addColorStop(1, rgba(COLORS.blue, 0));
+        ctx.fillStyle = cool;
+        ctx.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
+
+        ctx.restore();
+
+        /* Светящаяся кромка: тёплая слева сверху, холодная справа снизу. */
+        ctx.globalCompositeOperation = "lighter";
+
+        const rim = ctx.createLinearGradient(cx - Rs, cy - Rs, cx + Rs, cy + Rs);
+        rim.addColorStop(0, "rgba(255, 228, 198, 0.85)");
+        rim.addColorStop(0.3, "rgba(255, 150, 100, 0.28)");
+        rim.addColorStop(0.55, "rgba(142, 162, 255, 0.06)");
+        rim.addColorStop(0.82, "rgba(142, 162, 255, 0.34)");
+        rim.addColorStop(1, "rgba(180, 196, 255, 0.74)");
+
+        ctx.strokeStyle = rim;
+        ctx.lineWidth = Math.max(1.1, Rs * 0.022);
+        ctx.beginPath();
+        ctx.arc(cx, cy, Rs * 0.995, 0, TAU);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255, 240, 220, 0.62)";
+        ctx.lineWidth = Math.max(0.8, Rs * 0.012);
+        ctx.beginPath();
+        ctx.arc(cx, cy, Rs * 0.972, -2.62, -1.58);
+        ctx.stroke();
+
+        ctx.strokeStyle = rgba(COLORS.rose, 0.4);
+        ctx.beginPath();
+        ctx.arc(cx, cy, Rs * 0.965, 0.35, 1.25);
+        ctx.stroke();
+    }
+
+    function drawDust(t, near, view) {
+        const { cx, cy, R, cam, cosX, sinX, cosZ, sinZ, cosY, sinY } = view;
+
+        ctx.globalCompositeOperation = "lighter";
+        ctx.lineCap = "round";
+
+        for (let i = 0; i < 46; i++) {
+            const seed = i * 2.399963 + 0.7;
+            const orbit = R * (0.5 + ((i * 29) % 100) / 100 * 0.78);
+            const direction = i % 2 === 0 ? 1 : -1;
+            const angle = seed + t * (0.045 + (i % 5) * 0.012) * direction;
+
+            const ox = orbit * Math.cos(angle);
+            const oz = orbit * Math.sin(angle);
+            const oy = R * (0.42 * Math.sin(t * 0.3 + seed * 1.3) + (i % 7 - 3) * 0.045);
+
+            const y1 = oy * cosX - oz * sinX;
+            const z1 = oy * sinX + oz * cosX;
+            const x2 = ox * cosZ - y1 * sinZ;
+            const y2 = ox * sinZ + y1 * cosZ;
+            const x3 = x2 * cosY + z1 * sinY;
+            const z3 = -x2 * sinY + z1 * cosY;
+
+            if ((z3 < 0) !== near) continue;
+
+            const perspective = cam / (cam + z3);
+            const sx = cx + x3 * perspective;
+            const sy = cy + y2 * perspective;
+            const depth = near
+                ? 0.56 + 0.44 * clamp(-z3 / (R * 1.1), 0, 1)
+                : 0.4 - 0.14 * clamp(z3 / (R * 1.1), 0, 1);
+            const twinkle = 0.55 + 0.45 * Math.sin(t * (0.7 + (i % 5) * 0.17) + seed * 2.1);
+            const alpha = clamp(depth * twinkle, 0, 1);
+            const radius = (0.9 + (i % 4) * 0.55) * perspective;
+            const color = i % 4 === 0 ? COLORS.cream : (i % 4 === 1 ? COLORS.blue : (i % 4 === 2 ? COLORS.coral : COLORS.rose));
+
+            if (i % 8 === 0) {
+                ctx.globalAlpha = alpha * 0.13;
+                ctx.fillStyle = rgba(color, 1);
+                ctx.beginPath();
+                ctx.arc(sx, sy, radius * 4.2, 0, TAU);
+                ctx.fill();
+            }
+
+            ctx.globalAlpha = alpha * 0.9;
+            ctx.fillStyle = rgba(color, 1);
+            ctx.beginPath();
+            ctx.arc(sx, sy, radius, 0, TAU);
+            ctx.fill();
+        }
+    }
+
+    function drawPulse(view) {
+        if (state.pulse <= 0) return;
+
+        const { cx, cy, R } = view;
+        const progress = 1 - state.pulse;
+        const radius = R * (0.5 + progress * 1.15);
+
+        ctx.globalCompositeOperation = "lighter";
+        ctx.strokeStyle = rgba(COLORS.cream, 1);
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, TAU);
+
+        ctx.globalAlpha = state.pulse * 0.38;
+        ctx.lineWidth = 1.4 + state.pulse * 2.4;
+        ctx.stroke();
+
+        ctx.globalAlpha = state.pulse * 0.15;
+        ctx.lineWidth = 7 + state.pulse * 10;
+        ctx.stroke();
+    }
+
     function paint() {
         if (!width || !height) return;
 
         const t = state.t;
-        const cx = width * 0.5 + state.px * 16;
-        const cy = height * 0.47 + state.py * 13;
         const base = Math.min(width, height);
-        const R = base * 0.37 * (1 + Math.sin(t * 0.42) * 0.012);
+        const R = base * 0.37;
+        const cx = width * 0.5 + state.px * base * 0.018;
+        const cy = height * 0.5 + Math.sin(t * 0.55) * base * 0.012 + state.py * base * 0.014;
+
+        const yaw = 0.24 * Math.sin(t * 0.12) + 0.16 * Math.sin(t * 0.073 + 1.3) + state.px * 0.3;
+        const tiltX = 0.56 + state.py * 0.16 + Math.sin(t * 0.08) * 0.04;
+        const rollZ = -0.2 + Math.sin(t * 0.06) * 0.035 + state.px * 0.05;
+
+        const view = {
+            cx, cy, R,
+            cam: R * 6.2,
+            cosX: Math.cos(tiltX), sinX: Math.sin(tiltX),
+            cosZ: Math.cos(rollZ), sinZ: Math.sin(rollZ),
+            cosY: Math.cos(yaw), sinY: Math.sin(yaw)
+        };
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+        ctx.clearRect(0, 0, width, height);
 
-        /* Глубокий фон. */
-        const bg = ctx.createRadialGradient(cx, cy - base * 0.06, base * 0.02, cx, cy, base * 1.02);
-        bg.addColorStop(0, "#18141f");
-        bg.addColorStop(0.42, "#0d0b14");
-        bg.addColorStop(1, "#05050a");
+        /* Цветное сияние вокруг объекта — без прямоугольных границ. */
+        drawGlow(cx - R * 0.05, cy + R * 0.05, R * 1.32, COLORS.coral, 0.1 + state.pulse * 0.05);
+        drawGlow(cx + R * 0.5, cy + R * 0.32, R * 0.95, COLORS.blue, 0.11);
+        drawGlow(cx - R * 0.42, cy - R * 0.36, R * 0.85, COLORS.rose, 0.08);
 
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, width, height);
+        buildRibbons(t, view);
 
-        /* Цветной туман по краям. */
-        drawGlow(cx + R * 0.58, cy - R * 0.48, R * 1.55, COLORS.coral, 0.13);
-        drawGlow(cx - R * 0.68, cy + R * 0.52, R * 1.5, COLORS.blue, 0.12);
-        drawGlow(cx, cy, R * 0.92, COLORS.rose, 0.045);
+        /* Дальняя часть: пыль и ленты за сферой. */
+        drawDust(t, false, view);
+        for (let i = 0; i < ribbons.length; i++) drawRibbonSide(ribbons[i], false, view);
 
-        drawStars(t, cx, cy, R);
+        /* Ядро-сфера перекрывает то, что прошло за ней. */
+        drawSphere(t, view);
 
-        /* Контурная топография. */
-        drawContours(t, cx, cy, R);
-
-        /* Шёлковые ленты. */
-        for (let i = 0; i < BANDS.length; i++) {
-            const band = BANDS[i];
-            const gradient = ctx.createLinearGradient(cx - R * 1.12, cy - R, cx + R * 1.12, cy + R * 0.92);
-
-            gradient.addColorStop(0, rgba(band.c1, 0));
-            gradient.addColorStop(0.26, rgba(band.c1, band.alpha * 0.9));
-            gradient.addColorStop(0.54, rgba(band.c2, band.alpha * 1.15));
-            gradient.addColorStop(0.8, rgba(band.c1, band.alpha * 0.55));
-            gradient.addColorStop(1, rgba(band.c2, 0));
-
-            drawBand(band, t, cx, cy, R, gradient);
-        }
-
-        drawOrbitalDust(t, cx, cy, R);
-        drawCore(t, cx, cy, R);
-        drawPulse(cx, cy, R);
+        /* Ближняя часть: ленты и пыль перед сферой. */
+        for (let i = 0; i < ribbons.length; i++) drawRibbonSide(ribbons[i], true, view);
+        drawDust(t, true, view);
+        drawPulse(view);
 
         ctx.globalCompositeOperation = "source-over";
         ctx.globalAlpha = 1;
