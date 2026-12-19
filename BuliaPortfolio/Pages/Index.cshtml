@@ -60,9 +60,10 @@
             </dl>
         </div>
 
-        @* Сцена: жидкость на canvas, орбиты и стеклянная карточка бренда *@
+        @* Сцена: большой абстрактный стеклянный портал из световых лент.
+           Внутри только генеративное полотно; подписи-орбиты лежат поверх (z-index выше). *@
         <div class="hero-stage reveal reveal-d2" id="liquidStage" role="img"
-             aria-label="Bulynx: сайты для бизнеса и бот для заявок в MAX. Стек: ASP.NET Core, C#, JavaScript, SQL Server.">
+             aria-label="Bulynx: запуск под ключ — сайт, бот в MAX и код. Стек: ASP.NET Core, C#, JavaScript, SQL Server.">
             <canvas id="liquidCanvas" aria-hidden="true"></canvas>
             <div class="hs-aura" aria-hidden="true"></div>
 
@@ -70,35 +71,22 @@
                 <i class="hs-ring hs-ring-a"></i>
                 <i class="hs-ring hs-ring-b"></i>
                 <i class="hs-ring hs-ring-c"></i>
-                <span class="hs-orbit hs-orbit-site">сайты</span>
-                <span class="hs-orbit hs-orbit-bot">бот в MAX</span>
-                <span class="hs-orbit hs-orbit-ai">дизайн</span>
-                <span class="hs-orbit hs-orbit-design">запуск</span>
             </div>
 
-            <div class="hs-card">
-                <div class="hs-card-head">
-                    <span class="hs-brand">Bulynx</span>
-                    <span class="hs-status"><i></i> на связи</span>
-                </div>
-
-                <div class="hs-monogram" aria-hidden="true">
-                    <span>B</span>
-                </div>
-
-                <p class="hs-name">Bulynx</p>
-                <p class="hs-role">сайты · интерфейсы ·<br />бот в MAX</p>
-
-                <div class="hs-stack" aria-hidden="true">
-                    <span>ASP.NET Core</span>
-                    <span>C#</span>
-                    <span>JavaScript</span>
-                    <span>SQL Server</span>
+            <div class="hs-deck" aria-hidden="true">
+                <div class="hs-art">
+                    <canvas id="heroArtCanvas"></canvas>
+                    <span class="hs-art-veil"></span>
+                    <span class="hs-art-sheen"></span>
+                    <span class="hs-art-grain"></span>
+                    <span class="hs-art-frame"><i></i><i></i><i></i><i></i></span>
                 </div>
             </div>
 
-            <div class="hs-foot hs-foot-a"><b>01</b> от задачи до запуска</div>
-            <div class="hs-foot hs-foot-b"><b>02</b> дизайн, код и запуск</div>
+            <span class="hs-orbit hs-orbit-site" aria-hidden="true">сайт</span>
+            <span class="hs-orbit hs-orbit-bot" aria-hidden="true">бот в MAX</span>
+            <span class="hs-orbit hs-orbit-ai" aria-hidden="true">дизайн</span>
+            <span class="hs-orbit hs-orbit-design" aria-hidden="true">запуск</span>
         </div>
     </div>
 </section>
@@ -446,5 +434,6 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/liquid.js" asp-append-version="true"></script>
+    <script src="~/js/hero-art.js" asp-append-version="true"></script>
     <script src="~/js/gallery.js" asp-append-version="true"></script>
 }
